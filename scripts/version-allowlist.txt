@@ -245,7 +245,7 @@ index.html v0.2.37 1 audited-at-wolf=0.2.42
 index.html v0.2.38 1 audited-at-wolf=0.2.42
 index.html v0.2.39 1 audited-at-wolf=0.2.42
 index.html v0.2.40 1 audited-at-wolf=0.2.42
-install/index.html 0.1.58 2 audited-at-lupin=0.1.63
+install/index.html 0.1.58 3 audited-at-lupin=0.1.63
 install/index.html 0.1.60 1 audited-at-lupin=0.1.63
 install/index.html v0.2.37 3 audited-at-wolf=0.2.42
 install/index.html v0.2.38 1 audited-at-wolf=0.2.42
@@ -270,7 +270,7 @@ spec/index.html v0.2.40 1 audited-at-wolf=0.2.42
 # advertised release, now named on the front page, in /install/, in /play/ and in /spec/.
 index.html v0.2.41 1 audited-at-wolf=0.2.42
 install/index.html v0.2.41 2 audited-at-wolf=0.2.42
-play/index.html v0.2.41 3 audited-at-wolf=0.2.42
+play/index.html v0.2.41 4 audited-at-wolf=0.2.42
 spec/index.html v0.2.41 3 audited-at-wolf=0.2.42
 
 # ------------------------------------------------------------------------
