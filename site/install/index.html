@@ -231,7 +231,13 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   <code>connect_within_refused.lu</code> dial with a budget, and the
   interpreter does not resolve <code>net_connect_within</code> yet: at a
   terminal each stops at that call, and the tab declines each earlier, at
-  its first socket. The programs that waited at the previous pins,
+  its first socket. Two more wait on it, both the newest release's, and
+  both ask the machine's name: <code>corpus/os/hostname_rows.lu</code> and
+  <code>corpus/memory/region_os_hostname_charged.lu</code>. The interpreter
+  does not resolve <code>os_hostname</code> yet, so at a terminal each
+  stops at that call, and the tab declines each earlier, at
+  <code>os_name</code>, because a page has no <code>uname</code> to read.
+  The programs that waited at earlier pins,
   <code>corpus/os/arg0.lu</code>, <code>args_bytes.lu</code> and
   <code>core_limit_rows.lu</code>, print what their headers say now, in
   the tab and at a terminal.
@@ -322,7 +328,15 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   publishes, both built from the same interpreter revision, and compares
   what each prints: all 830 print the same. Under the module this build
   publishes 611 programs exit, 57 trap and 162 are declined, where the
-  corpus at v0.2.41's pin gave 586, 55 and 160 of 801.</p>
+  corpus at v0.2.41's pin gave 586, 55 and 160 of 801. At that pin the
+  walk set lupin 0.1.58's module, which this site served until then, beside
+  the one that build published, and five programs printed differently, each
+  declined or trapped under the old module and printing its header's lines
+  under the new one: the three that had waited on the mirror,
+  <code>corpus/os/arg0.lu</code>, <code>args_bytes.lu</code> and
+  <code>core_limit_rows.lu</code>,
+  <code>corpus/lints/binder_variant_else.lu</code> and
+  <code>corpus/memory/region_outer_write_push_copy_call.lu</code>.</p>
 
   <p>At v0.2.36's pin the release brought eight programs into the corpus's
   running set, and lupin 0.1.58 answered each as its header says or
