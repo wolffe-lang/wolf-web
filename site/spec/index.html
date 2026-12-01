@@ -111,7 +111,7 @@
       a pattern's binding read as a <code>let</code>
       (<code>[gram.pat.let]</code>), a variant or a field declared twice
       (<code>[gram.item.type.names]</code>) and a tag a row spells twice
-      (<code>[gram.type.row.dup]</code>). v__WOLF_VERSION__ widened the grammar once
+      (<code>[gram.type.row.dup]</code>). v0.2.41 widened the grammar once
       more: a braced <code>if</code> or <code>while</code> may open with a
       binding header, <code>if let x = e; cond</code>, whose name scopes over
       the whole conditional chain or one loop test and its body
@@ -269,7 +269,13 @@
       a loop whose turn builds temporaries can open a region per turn. A
       value whose type reaches no storage, a struct of scalars among them, is
       no site for the region rules at all (<code>[mem.region.scalar]</code>).
-      Anchors <code>[mem.*]</code>.</dd>
+      v__WOLF_VERSION__ states that a hit of <code>get</code>, <code>first</code>
+      or <code>last</code> answers a value of its own, copied out whole when
+      the element reaches heap storage, and what that copy costs
+      (<code>[mem.model.value]</code>); that a slice copies each such element
+      whole, as <code>copy</code> would; and that a piece a <code>let</code>
+      or <code>var</code> pattern takes from a <code>read</code> parameter is
+      lent like the parameter. Anchors <code>[mem.*]</code>.</dd>
 
     <dt><a href="/spec/03-concurrency.md">03. Concurrency</a> (__KIB_spec/03-concurrency.md__ KiB)</dt>
     <dd>Structured tasks, supervised procs, channels with region transfer,
@@ -413,11 +419,15 @@
       <code>unsupported</code> by name (<code>[abi.c.variadic.checked]</code>).
       <code>[abi.target.main]</code> makes the C <code>main</code> the
       compiler emits around wolf's, and the three arguments it hands the
-      runtime, part of the ABI. v__WOLF_VERSION__ lets a kernel give each processor
+      runtime, part of the ABI. v0.2.41 lets a kernel give each processor
       its own ambient region through a load and a store the program may
       define (<code>[abi.target.none.ambient.storage]</code>), and states
       what two processors may do at once and what stays undefined
-      (<code>[abi.target.none.ambient.concurrent]</code>). Anchors
+      (<code>[abi.target.none.ambient.concurrent]</code>). v__WOLF_VERSION__
+      names the native convention <code>wolf-abi-3</code> and versions the
+      runtime's entry points by their names: an entry whose contract changes
+      is renamed, so an object compiled against one contract fails to link
+      against a runtime of the other (<code>[abi.native]</code>). Anchors
       <code>[abi.*]</code>.</dd>
 
     <dt><a href="/spec/05-conformance.md">05. Conformance</a> (__KIB_spec/05-conformance.md__ KiB)</dt>
@@ -811,10 +821,14 @@
       <code>[os.ready.set]</code>, <code>[os.ready.facts]</code>,
       <code>[os.ready.note]</code>), a send that answers what the host took
       (<code>[os.net.write.some]</code>) and a Unix peer's credentials
-      (<code>[os.net.peer.cred]</code>). v__WOLF_VERSION__ added a dial with a budget
+      (<code>[os.net.peer.cred]</code>). v0.2.41 added a dial with a budget
       (<code>[os.net.connect.within]</code>) and a subreaper that reaps the
       orphans it adopts (<code>[os.proc.subreaper]</code>,
-      <code>[os.proc.poll.adopted]</code>). Anchors <code>[os.*]</code>.</dd>
+      <code>[os.proc.poll.adopted]</code>). v__WOLF_VERSION__ added the name of
+      the machine the program runs on, read from the kernel on every call
+      (<code>[os.hostname]</code>), and counts a pseudo-terminal's name as
+      built in the region it was asked in, as the working directory's is.
+      Anchors <code>[os.*]</code>.</dd>
   </dl>
 </section>
 
