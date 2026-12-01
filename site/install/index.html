@@ -184,7 +184,7 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   That is a development revision of the compiler's trunk rather than a
   release tag, a commit the compiler made after v0.2.36 and before v0.2.37,
   so the newest release whose text the interpreter carries whole is
-  five releases behind the compiler you are installing,
+  six releases behind the compiler you are installing,
   __COUNT_speccommits_word__ commits back. lupin 0.1.60 moved its pin there,
   and every interpreter release since has kept it, mirroring instead what
   each compiler release added. That is the shape the gap had once before:
@@ -283,11 +283,11 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   were dropped, and the program was declined, naming the function that does
   not resolve (wolf-web#55).</p>
 
-  <p>The five releases since v0.2.36 brought 71 programs into the corpus's
-  running set: 22 at v0.2.37, 16 at v0.2.38, 14 at v0.2.39, 1 at v0.2.40
-  and 18 at v__WOLF_VERSION__. At a terminal, measured with the interpreter's macOS
-  arm64 release archive, 57 print what their headers say and 13 are
-  declined by name. The held-directory calls of
+  <p>The six releases since v0.2.36 brought 100 programs into the corpus's
+  running set: 22 at v0.2.37, 16 at v0.2.38, 14 at v0.2.39, 1 at v0.2.40,
+  18 at v0.2.41 and 29 at v__WOLF_VERSION__. At a terminal, measured with the interpreter's macOS
+  arm64 release archive, 84 print what their headers say or trap as they
+  say, and 15 are declined by name. The held-directory calls of
   <code>corpus/fs/at_rows.lu</code>, <code>link_at.lu</code>,
   <code>mkdir_at.lu</code> and <code>symlink_at.lu</code>,
   <code>corpus/fs/statfs_rows.lu</code>,
@@ -297,28 +297,32 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   <code>corpus/os/ready_rows.lu</code> are each answered for their shapes
   and declined where the call would reach the host; the three
   <code>corpus/net/connect_within_*.lu</code> programs stop at a call that
-  does not resolve, above. In the tab 52 print what their headers say and
-  18 are declined: the filesystem, process and socket tiers decline the
-  programs above that reach them, and
+  does not resolve, above, and so do the two of v__WOLF_VERSION__'s that ask the
+  machine's name, <code>corpus/os/hostname_rows.lu</code> and
+  <code>corpus/memory/region_os_hostname_charged.lu</code>, at
+  <code>os_hostname</code>. In the tab 79 print what their headers say or
+  trap as they say, and 20 are declined: the filesystem, process and socket
+  tiers decline the programs above that reach them, and
   <code>corpus/fs/mode_fd.lu</code>, <code>open_directory.lu</code> and
   <code>corpus/os/term_lf_rows.lu</code> too, which print their headers'
   lines at a terminal; <code>corpus/os/pty_rows.lu</code>,
-  <code>session_rows.lu</code> and <code>ready_rows.lu</code> stop first
-  at <code>os_name</code>, because a page has no <code>uname</code> to
-  read; and <code>corpus/lints/binder_variant_imported/main.lu</code> spans
+  <code>session_rows.lu</code>, <code>ready_rows.lu</code> and the two
+  that ask the machine's name stop first at <code>os_name</code>, because a
+  page has no <code>uname</code> to read; and
+  <code>corpus/lints/binder_variant_imported/main.lu</code> spans
   sibling files, which the tab, one buffer, cannot hold. The one left over
-  in both places is the reset program above. The census counts verdicts;
-  a second walk feeds every running program in the corpus to both modules,
-  lupin 0.1.58's, which this site served until now, and the one this build
-  publishes, and compares what each prints. Under the new module 586
-  programs exit, 55 trap and 160 are declined, where the old one gave 581,
-  56 and 164. Five programs print differently under the two, each declined
-  or trapped under the old module and printing its header's lines under
-  this one: the three that waited on the mirror,
-  <code>corpus/lints/binder_variant_else.lu</code> and
-  <code>corpus/memory/region_outer_write_push_copy_call.lu</code>. Every
-  other program prints the same, and is declined, where it is declined,
-  for the same reason.</p>
+  in both places is the reset program above. Of v__WOLF_VERSION__'s 29, the 27
+  that run in both places are the programs whose <code>for</code> binding,
+  <code>get</code>, slice, pool <code>init</code> or pushed value holds a
+  value of its own, a <code>read</code> parameter taken apart by a pattern,
+  and the release tier's range programs; the interpreter already gave those
+  answers, and it was the compiler that changed. The census counts
+  verdicts; a second walk feeds every running program in the corpus to two
+  modules, the one lupp.us served until now and the one this build
+  publishes, each lupin 0.1.63's built from the same revision, and compares
+  what each prints: all 830 print the same. Under the module this build
+  publishes 611 programs exit, 57 trap and 162 are declined, where the
+  corpus at v0.2.41's pin gave 586, 55 and 160 of 801.</p>
 
   <p>At v0.2.36's pin the release brought eight programs into the corpus's
   running set, and lupin 0.1.58 answered each as its header says or
