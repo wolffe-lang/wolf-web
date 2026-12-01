@@ -20,6 +20,46 @@ at one set of pins, and no later pin can make that false. The audits are not
 asking you to re-read them. They are making you derive a number, and check a
 version, before you serve it.
 
+## The site at 0.2.42 (the machine's name, values of their own) — 2026-12-01
+
+Two gitlinks move: the compiler to wolf 0.2.42 and the standard library to
+wolf-std `20e8daba`, whose own compiler pin is the site's. The interpreter
+stays at lupin 0.1.63, the release the compiler was tested against, and the
+book at wolf-book `28103d9b`.
+
+**The lag widens to six releases, on the same development revision.** lupin
+0.1.63 is built to `5f1f1c9`, 1,135 commits back now; no interpreter
+release came beside the compiler's. Both pages' lag paragraphs were
+rewritten.
+
+**What the tab and a terminal answer, measured again.** Every `phase: run`
+program in the pinned corpus went through the module this build publishes
+and the one lupp.us served until now, both built from the interpreter's one
+revision: 830 programs, 611 exit, 57 trap and 162 declined under each, and
+a second walk found all 830 printing the same. 0.2.42's 29 running
+programs were held to their headers in the tab and, with the interpreter's
+macOS arm64 release archive, at a terminal: 27 answer as their headers say
+in both places. The 2 that ask the machine's name,
+`corpus/os/hostname_rows.lu` and
+`corpus/memory/region_os_hostname_charged.lu`, are declined: the tab
+declines each at `os_name`, because a page has no `uname` to read, and at a
+terminal each stops at `os_hostname`, which the interpreter does not
+resolve yet.
+
+**The front page advertises 0.2.42,** and 0.2.41 is written as history.
+/spec/ lists the clauses 0.2.42 added: the machine's name, a
+pseudo-terminal's name counted as a region-escape site, a list read that
+answers a value of its own, a slice that copies such elements whole, the
+pieces a pattern takes from a `read` parameter lent, and the native
+convention's new name with the rule that renames an entry whose contract
+changes.
+
+**The standard-library reference runs ahead of the archives' library.** It
+is generated from wolf-std `20e8daba`, past the `d58f9e1c` the 0.2.42
+archives carry, so it documents, among others, `connect_within` in
+`std.net` and the deadline helpers in `std.time`, which a toolchain
+unpacked from those archives does not carry yet.
+
 ## The site at 0.2.41 (sessions, pseudo-terminals, one wait, a subreaper) — 2026-11-26
 
 All four gitlinks move: the compiler to wolf 0.2.41, the interpreter to
