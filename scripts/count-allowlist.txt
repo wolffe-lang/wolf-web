@@ -264,7 +264,7 @@ CHANGELOG.md twenty-six 1 counted=0
 CHANGELOG.md Forty 1 counted=0
 index.html five 3 counted=3 audited-at-wolf=0.2.42
 index.html ten 1 counted=1 audited-at-wolf=0.2.42
-index.html eighteen 1 counted=1 audited-at-book=28103d9
+index.html eighteen 1 counted=1 audited-at-book=98006e3
 index.html seven 1 counted=1 audited-at-wolf=0.2.42
 index.html twenty 1 counted=0
 # At the 0.2.42 bump every wolf-clock count below was re-read against what it counts: the
@@ -353,8 +353,13 @@ play/index.html eight 1 counted=1 audited-at-wolf=0.2.42
 play/index.html thirteen 2 counted=0
 play/index.html twelve 1 counted=0
 spec/index.html ten 1 counted=1 audited-at-wolf=0.2.42
-reading/index.html Six 1 counted=1 audited-at-book=28103d9
-reading/index.html Thirty-two 1 counted=1 audited-at-book=28103d9
-reading/index.html five 1 counted=1 audited-at-book=28103d9
+# At the book bump 28103d9 -> 98006e3 (the book's move to wolf 0.2.42) the four book-clock
+# counts reddened and none had moved: that change touches chapters 1, 22, 27, 28 and 34, the
+# colophon and the solutions, and the eighteen cores (chapter 13), the chapters written through
+# (the summary, chapters 21, 25 and 29), chapter 21's five sections and the projects' six
+# programs all sit outside it.
+reading/index.html Six 1 counted=1 audited-at-book=98006e3
+reading/index.html Thirty-two 1 counted=1 audited-at-book=98006e3
+reading/index.html five 1 counted=1 audited-at-book=98006e3
 spec/index.html eleven 1 counted=0
 spec/index.html seven 3 counted=0

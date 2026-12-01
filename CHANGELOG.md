@@ -22,10 +22,10 @@ version, before you serve it.
 
 ## The site at 0.2.42 (the machine's name, values of their own) — 2026-12-01
 
-Two gitlinks move: the compiler to wolf 0.2.42 and the standard library to
+Three gitlinks move: the compiler to wolf 0.2.42, the book to wolf-book
+`98006e3e`, its move to the same release, and the standard library to
 wolf-std `20e8daba`, whose own compiler pin is the site's. The interpreter
-stays at lupin 0.1.63, the release the compiler was tested against, and the
-book at wolf-book `28103d9b`.
+stays at lupin 0.1.63, the release the compiler was tested against.
 
 **The lag widens to six releases, on the same development revision.** lupin
 0.1.63 is built to `5f1f1c9`, 1,135 commits back now; no interpreter
