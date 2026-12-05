@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""masthead-identical: every page outside the book wears the same masthead.
+"""masthead-identical: every page the site writes wears the same masthead.
 
     python3 scripts/check-masthead.py DIST
 
-For every HTML page under DIST but the book, holds three things:
+For every HTML page under DIST but the book and /docs/api/ (pages the site
+serves and does not write; see site_chrome.NOT_OURS), holds three things:
 
 - the page carries exactly one `<header class="masthead">`, and it is
   site/_masthead.html byte for byte once its single `aria-current="page"` is
@@ -97,7 +98,7 @@ def check(dist, out=print):
         if links != [want_href]:
             fail(rel, 'links %s, needs exactly %s' % (', '.join(links) or 'no stylesheet', want_href))
 
-    out('masthead-identical: %d pages outside /book/, %d finding(s)' % (len(pages), len(findings)))
+    out('masthead-identical: %d pages outside /book/ and /docs/api/, %d finding(s)' % (len(pages), len(findings)))
     return 1 if findings else 0
 
 

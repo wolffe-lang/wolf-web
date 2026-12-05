@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The parts every lupp.us page outside the book shares: masthead, footer line, stylesheet.
+"""The parts every page lupp.us writes shares: masthead, footer line, stylesheet.
 
     python3 scripts/site_chrome.py DIST
 
@@ -30,6 +30,10 @@ STYLE_INCLUDE = '/* shared: include site/shared.css */\n'
 SHARED_BEGIN = '/* shared: begin */'
 SHARED_END = '/* shared: end */'
 BARE_STYLE = 'href="/style.css"'
+# Pages the site serves but does not write: the book (mdBook's markup, in the
+# book's own theme) and /docs/api/ (the compiler's `wolf doc` sample output,
+# copied verbatim with its own stylesheet). Neither wears the masthead.
+NOT_OURS = ('book/', 'docs/api/')
 
 
 def partial(name):
@@ -86,11 +90,11 @@ def shared_block(css):
 
 
 def pages(dist):
-    """Every HTML page under DIST outside the book, as (path, dist-relative posix path)."""
+    """Every HTML page under DIST the site writes, as (path, dist-relative posix path)."""
     out = []
     for page in sorted(dist.rglob('*.html')):
         rel = page.relative_to(dist).as_posix()
-        if rel.split('/')[0] != 'book':
+        if not rel.startswith(NOT_OURS):
             out.append((page, rel))
     return out
 

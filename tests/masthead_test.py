@@ -37,8 +37,10 @@ class Site:
             page = self.dist / rel
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_text(PAGE % rel)
-        # The book keeps its own theme: no marks, no masthead.
+        # The book and the compiler's wolf doc sample keep their own themes.
         (self.dist / 'book/index.html').write_text('<!doctype html><title>book</title>\n')
+        (self.dist / 'docs/api').mkdir(parents=True)
+        (self.dist / 'docs/api/index.html').write_text('<!doctype html><title>api</title>\n')
         chrome.stamp(self.dist, out=lambda line: None)
 
     def edit(self, rel, old, new):
@@ -103,7 +105,7 @@ class Row(unittest.TestCase):
     def test_a_stamped_site_holds(self):
         code, lines = self.site.run()
         self.assertEqual(code, 0, '\n'.join(lines))
-        self.assertIn('masthead-identical: 6 pages outside /book/, 0 finding(s)', lines)
+        self.assertIn('masthead-identical: 6 pages outside /book/ and /docs/api/, 0 finding(s)', lines)
         self.assertEqual((self.site.dist / '404.html').read_text().count('aria-current'), 0)
 
     def assertFinding(self, rel, words):
@@ -120,7 +122,6 @@ class Row(unittest.TestCase):
 
     def test_a_missing_masthead_reds(self):
         page = self.site.dist / 'docs/index.html'
-        page.parent.mkdir()
         page.write_text(PAGE.replace('<!-- masthead -->\n', '') % 'docs')
         chrome.stamp(self.site.dist, out=lambda line: None)
         self.assertFinding('docs/index.html', 'carries 0 masthead blocks')
