@@ -11,10 +11,10 @@ commit`, `one release`, `two releases`, `three releases`, `four releases`,
 `five releases`, `six releases`, `seven releases`, `eight releases`, `nine releases`, `ten releases`, `eleven releases` — and the rule is that the page carries the phrase for the
 counted gap and NONE of the others, anywhere on the page.
 
-The rule is not new. It has been enforced since ww13, correctly, in PowerShell,
+The rule is not new. It has been enforced since wolf-web#10, correctly, in PowerShell,
 inside the `the specification pin lag the site records` step of
 .github/workflows/windows.yml — on a runner nobody runs locally, in a job the
-linux `CI` workflow does not depend on. At ww27 that cost the site a full
+linux `CI` workflow does not depend on. At wolf-web#37 that cost the site a full
 round trip: a new /play/ paragraph quoted the phrase for a gap of zero while
 the gap was one, the local gauntlet was green (eleven gates, exit 0, twice),
 the linux `CI` workflow was green, and `windows learner path` was the only
@@ -37,7 +37,7 @@ THE ARITHMETIC. Both ends of the distance are gitlinks, which cannot be worded
 differently: the interpreter records the specification checkout it was built to
 as a submodule, and this site records the compiler it advertises the same way.
 The gap is counted by ANCESTRY in the compiler's own history — the newest
-release tag that is an ancestor of the interpreter's pin — because since ww20
+release tag that is an ancestor of the interpreter's pin — because since wolf-web#20
 the interpreter's pin has not always been a tag at all (lupin 0.1.29 was built
 to `e9a17cb`, a development revision of trunk). A pin that is not a tag gets
 its own half of the rule: `a development revision` is reserved vocabulary
@@ -70,33 +70,33 @@ PHRASES = {
     1: "one release",
     2: "two releases",
     3: "three releases",
-    # ww41: lupin 0.1.51 kept 0.1.49's v0.2.24 pin while the compiler tagged
+    # wolf-web#60: lupin 0.1.51 kept 0.1.49's v0.2.24 pin while the compiler tagged
     # 0.2.27 and 0.2.28, so the gap reached four; this entry was written after
     # both pages' sentences, as the refusal below asks.
     4: "four releases",
-    # ww42: lupin 0.1.52 kept the same pin while the compiler tagged 0.2.29,
+    # wolf-web#61: lupin 0.1.52 kept the same pin while the compiler tagged 0.2.29,
     # so the gap reached five; written after both pages' sentences again.
     5: "five releases",
-    # ww43: lupin 0.1.53 kept it through 0.2.30, so the gap reached six;
-    # written after both pages' sentences, as at ww41 and ww42.
+    # wolf-web#62: lupin 0.1.53 kept it through 0.2.30, so the gap reached six;
+    # written after both pages' sentences, as at wolf-web#60 and wolf-web#61.
     6: "six releases",
-    # ww44: lupin 0.1.54 kept it while the compiler tagged 0.2.31 and 0.2.32,
+    # wolf-web#63: lupin 0.1.54 kept it while the compiler tagged 0.2.31 and 0.2.32,
     # and this site skipped 0.2.31, so the gap jumped from six to eight. Eight
     # was written after both pages' sentences; seven joins beside it so that a
     # page left saying seven is refused rather than passed — no sentence on
     # either page ever carried it.
     7: "seven releases",
     8: "eight releases",
-    # ww45: the compiler tagged 0.2.33 and lupin did not release at all, so
+    # wolf-web#64: the compiler tagged 0.2.33 and lupin did not release at all, so
     # the same 0.1.54 on the same v0.2.24 pin is a step further behind and
-    # the gap reached nine; written after both pages' sentences, as at ww41
-    # to ww44.
+    # the gap reached nine; written after both pages' sentences, as at wolf-web#60
+    # to wolf-web#63.
     9: "nine releases",
-    # ww46: the compiler tagged 0.2.34 and lupin 0.1.55 released beside it,
+    # wolf-web#66: the compiler tagged 0.2.34 and lupin 0.1.55 released beside it,
     # still on the v0.2.24 pin, so the gap reached ten; written after both
-    # pages' sentences, as at ww41 to ww45.
+    # pages' sentences, as at wolf-web#60 to wolf-web#64.
     10: "ten releases",
-    # ww47: wolf 0.2.35 and lupin 0.1.56 again pair on v0.2.24, so the
+    # wolf-web#69: wolf 0.2.35 and lupin 0.1.56 again pair on v0.2.24, so the
     # compiler moves another release beyond that pin. Both pages wrote eleven
     # first; this closes the set after them.
     11: "eleven releases",
