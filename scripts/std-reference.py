@@ -157,8 +157,8 @@ def shipped_std(compiler):
 def extract(std, compiler):
     std_pin = git(std, 'rev-parse', 'HEAD')
     compiler_pin = git(compiler, 'rev-parse', 'HEAD')
-    if shipped_std(compiler) != std_pin:
-        raise ValueError('std pin differs from the std the advertised release ships (%s)' % STD_PIN)
+    if git(std, 'ls-tree', 'HEAD', 'upstream').split()[2] != compiler_pin:
+        raise ValueError('std toolchain pin differs from the site compiler pin')
     for path in (std, compiler):
         if git(path, 'status', '--porcelain', '--untracked-files=no'):
             raise ValueError('dirty reference input: %s' % path)
