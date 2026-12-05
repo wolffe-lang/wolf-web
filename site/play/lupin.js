@@ -231,8 +231,8 @@ const expand = (text) => text.replace(/\t/g, "    ");
 
 /**
  * The 1-based `line:col` of a byte offset, columns counted in characters —
- * the interpreter's own location grammar (`diag::line_col`, is27's
- * `[conf.trap.render]`), so the panel and lupin's stderr spell one place one
+ * the interpreter's own location grammar (`diag::line_col`, the conformance
+ * clause `[conf.trap.render]`), so the panel and lupin's stderr spell one place one
  * way. Spans on the wire stay byte offsets; this is only how they read.
  */
 function lineColOf(source, offset) {
@@ -256,7 +256,7 @@ function lineColOf(source, offset) {
  *
  * Spans on the wire are byte offsets into the UTF-8 source, so the arithmetic
  * happens in bytes and only the slices that get displayed are decoded. The
- * footer leads with the human `line:col` (is27); the byte offsets stay, in
+ * footer leads with the human `line:col`; the byte offsets stay, in
  * parentheses, because they are what the record and the protocol carry.
  */
 function locate(source, span) {
@@ -509,7 +509,7 @@ async function boot() {
   dom.bannerText.textContent =
     `${version.impl} ${version.impl_version}, compiled to WebAssembly, ` +
     `running in this tab against spec and corpus pin ${version.upstream_pin.slice(0, 7)}` +
-    /* Ruling #37 = B (wolf-web#55): the bridge reads `cfg(target = …)` as
+    /* As decided in wolf-web#55, the bridge reads `cfg(target = …)` as
      * lupin's bundle target, not the wasm triple; a module that predates the
      * field says nothing rather than guessing. */
     (version.target ? `, reading cfg as ${version.target}.` : ".");
