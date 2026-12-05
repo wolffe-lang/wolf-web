@@ -20,6 +20,58 @@ at one set of pins, and no later pin can make that false. The audits are not
 asking you to re-read them. They are making you derive a number, and check a
 version, before you serve it.
 
+## The site at 0.2.44 (the std a release ships, a spawn through a file) — 2026-12-05
+
+One gitlink moves: the compiler to wolf 0.2.44. The standard library stays at
+wolf-std `20e8daba`, now because it is the std the 0.2.44 archives carry; the
+interpreter stays at lupin 0.1.63, the release 0.2.44 was tested against; and
+the book stays at wolf-book `98006e3e`, its move to 0.2.42, the newest it has
+made.
+
+**The standard-library reference describes the std the advertised release
+ships.** The reference used to be generated only from a wolf-std commit whose
+own record of the compiler it was tested against equals the site's compiler
+pin. It is generated now from the commit the compiler's release names as the
+std its archives carry, and generation refuses any other. At 0.2.42 the two
+rules picked different commits and /std/ ran ahead of the archives' library;
+at 0.2.44 they agree, and the macOS arm64 archive's `std/` is wolf-std
+`20e8daba` file for file. Each page's note says what was checked: the library
+the advertised release ships, where it said the library's own toolchain pin
+had been verified against the advertised compiler, which a release need not
+make true.
+
+**The lag widens to eight releases, on the same development revision.**
+lupin 0.1.63 is built to `5f1f1c9`, 1,297 commits back now; no interpreter
+release came beside 0.2.43 or 0.2.44. Both pages' lag paragraphs were
+rewritten.
+
+**What the tab and a terminal answer, measured again.** Every `phase: run`
+program in the pinned corpus went through the module this build publishes and
+the one lupp.us served until now, both built from the interpreter's one
+revision: 830 programs, 611 exit, 57 trap and 162 declined under each, and a
+second walk found all 830 printing the same. Neither release brought a
+program into the running set. 0.2.43 lengthened two that run,
+`corpus/memory/read_lend_frame.lu` and `read_lend_value_semantics.lu`, and
+both still print their headers' lines in the tab and, with the interpreter's
+macOS arm64 release archive, at a terminal. 0.2.43's network calls have no
+program in the corpus; each, made alone, stops at the call in both places,
+because the interpreter does not resolve it.
+
+**The front page advertises 0.2.44,** and 0.2.43 and 0.2.42 are written as
+history. /spec/ lists the clauses 0.2.43 added: a list's 32-byte header and
+the runtime's list entries, a resolver bounded in time, a dial over numeric
+addresses under one end, and byte reads and writes against an absolute end.
+0.2.44 changed no document of the specification.
+
+**Four sentences no pin moved, corrected.** Three on /install/ and /play/
+still said, in the present tense, that the interpreter does not resolve the
+calls for a program's name, its arguments as bytes and the core limit, and
+/play/'s counted three programs waiting on a mirror for them. The interpreter
+has resolved those calls since lupin 0.1.59, and the sentences now say when it
+did not. The fourth, on /install/, counted three programs waiting on the
+interpreter's next mirror after 0.2.42 had added two more; it now names them
+by what they wait on.
+
 ## The site at 0.2.42 (the machine's name, values of their own) — 2026-12-01
 
 Three gitlinks move: the compiler to wolf 0.2.42, the book to wolf-book
