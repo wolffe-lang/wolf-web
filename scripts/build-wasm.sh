@@ -112,7 +112,7 @@ rm -rf "$STAGE/crates/lupin-wasm/target"
 # the build directory's ancestors, and the staged interpreter is a sibling of
 # the crate we build, so the pin goes at the staging root where it covers both.
 # Without this the build runs on whatever the box's default toolchain is, which
-# is how almanta tried to compile a 1.97.1 tree with 1.89.0.
+# is how the web host tried to compile a 1.97.1 tree with 1.89.0.
 if [[ -f "$STAGE/upstream/wolf-interp/rust-toolchain.toml" ]]; then
   cp "$STAGE/upstream/wolf-interp/rust-toolchain.toml" "$STAGE/rust-toolchain.toml"
   note "staged the interpreter's toolchain pin: $(grep -oE '[0-9]+\.[0-9]+\.[0-9]+' "$STAGE/rust-toolchain.toml" | head -1)"
