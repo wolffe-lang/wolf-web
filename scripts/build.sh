@@ -152,14 +152,6 @@ if grep -rl '__WOLF_VERSION__\|__LUPIN_VERSION__' "$DIST"; then
 fi
 echo "  version prose stamped: wolf $WOLF_VER, lupin $LUPIN_VER"
 
-# The masthead and the footer line every page shares, from one partial each,
-# and the stylesheet: site/style.css with site/shared.css (the block the
-# package site shares byte for byte) put in at its include line, referenced
-# with its content hash so a returning reader never pairs a new page with an
-# old sheet. The std and changelog renderers emit the same parts themselves;
-# scripts/check-masthead.py holds every page outside the book to them.
-python3 scripts/site_chrome.py "$DIST"
-
 # The other class of claim that rots without failing anything: how big a
 # document is. The spec and docs pages print a size beside every link so a
 # reader knows what one costs before following it, and those numbers were
@@ -177,6 +169,16 @@ python3 scripts/stamp-sizes.py "$DIST" upstream/wolf-lang
 # alone: the rendered changelogs below are full of revisions and every one of
 # them is history.
 python3 scripts/stamp-revisions.py "$DIST" upstream/wolf-lang upstream/wolf-interp
+
+# The masthead and the footer line every page shares, from one partial each,
+# and the stylesheet: site/style.css with site/shared.css (the block the
+# package site shares byte for byte) put in at its include line, referenced
+# with its content hash so a returning reader never pairs a new page with an
+# old sheet. The std and changelog renderers emit the same parts themselves;
+# scripts/check-masthead.py holds every page outside the book to them. It runs
+# after the revision pass, whose refusal would read the hash as a revision
+# typed by hand.
+python3 scripts/site_chrome.py "$DIST"
 
 step "The standard library reference"
 python3 scripts/std-reference.py
