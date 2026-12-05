@@ -19,9 +19,15 @@ Usage:
 honest stub. Writes <outdir>/index.html, mode 0644.
 """
 import html
+import importlib.util
 import re
 import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location("site_chrome", ROOT / "scripts/site_chrome.py")
+chrome = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(chrome)
 
 name, sub, src, repo, pin, outdir = sys.argv[1:7]
 src = Path(src)
@@ -47,7 +53,7 @@ def slug(text: str, seen: dict) -> str:
 
 def render(md: str) -> str:
     out: list[str] = []
-    seen: dict = {}
+    seen: dict = {"main": 1}  # the page keeps "main" for its skip link
     para: list[str] = []
     in_list = False
     in_code = False
@@ -143,30 +149,26 @@ page = f"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(name)} changelog · wolf</title>
 <meta name="description" content="{html.escape(sub, quote=True)}">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{chrome.style_href()}">
 <link rel="icon" href="/wolf.svg" type="image/svg+xml">
 </head>
 <body>
-<header>
+<a class="skip" href="#main">Skip to content</a>
+{chrome.masthead("/changelog/")}
+
+<main id="main">
+<header class="page">
   <h1>{html.escape(name)} changelog</h1>
   <p class="sub">{inline(sub)}</p>
-  <nav class="site">
-    <a href="/">wolf</a>
-    <a href="/play/">playground</a>
-    <a href="/reading/">the book</a>
-    <a href="/std/">std</a>
-    <a href="/docs/">docs</a>
-    <a href="/spec/">spec</a>
-    <a href="/changelog/">changelog</a>
-  </nav>
 </header>
-
-<main>
 {body}
 </main>
 
-<footer>
+<footer class="site">
+<div class="inner">
   <p>{footer}</p>
+{chrome.footer()}
+</div>
 </footer>
 </body>
 </html>
