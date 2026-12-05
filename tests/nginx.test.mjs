@@ -1,6 +1,6 @@
 /* The nginx gate: what lupp.us answers for the book, and what it sends with it.
  *
- * ww35. bs55 (wolf-book PR #65) found the maintainer's Contents 404s were the
+ * wolf-web#52. wolf-book PR #65 found that the book's Contents links 404'd because of the
  * site's CSP refusing the book theme's inline scripts, and fixed the book. Three
  * things were left for this config, and each is held here:
  *
@@ -10,7 +10,7 @@
  *      returning reader on the old sidebar. The book revalidates instead.
  *   3. The CSP stays exactly as strict. An `add_header` inside a location
  *      REPLACES the server's whole set, so every location that sets one must
- *      repeat all four security headers, byte for byte — until ww35 the script,
+ *      repeat all four security headers, byte for byte — until wolf-web#52 the script,
  *      style and wasm locations sent none of them.
  *
  * The parser below reads only what this file needs: `location` blocks inside
