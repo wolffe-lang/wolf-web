@@ -37,10 +37,14 @@ jobs:
         with: {python-version: '3.9'}
       - name: std extractor and drift controls
         run: python3 -m unittest discover -s tests -p '*_test.py' -v
+      # The copy gets the stylesheet the build serves: site/style.css alone is
+      # an include line where the shared block goes, and the gate below must
+      # measure the pages in the sheet readers get.
       - name: generate std reference
         run: |
           mkdir -p dist
           cp -R site/. dist/
+          python3 scripts/site_chrome.py dist
           python3 scripts/std-reference.py
           python3 scripts/render-std.py dist/std/reference.json dist/std
       - name: std public item completeness
@@ -214,9 +218,9 @@ jobs:
           CHROMIUM: google-chrome
         run: node scripts/check-layout-browser.mjs dist
 
-      # The std gate once more, over the site this job built. The std job's
-      # copy serves site/style.css as written, without the shared block the
-      # build puts in; the contents panel has to work in the sheet readers get.
+      # The std gate once more, over the site this job built: the pages the
+      # deploy serves, after every stamp, where the std job's copy has only the
+      # stylesheet assembled.
       - name: std two hops over the built site
         env:
           CHROMIUM: google-chrome
