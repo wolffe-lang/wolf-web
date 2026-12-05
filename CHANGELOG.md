@@ -20,6 +20,17 @@ at one set of pins, and no later pin can make that false. The audits are not
 asking you to re-read them. They are making you derive a number, and check a
 version, before you serve it.
 
+## The site you read is the build the checks ran over — 2026-12-05
+
+Until now the web host built the site again for itself before serving it, so
+readers got a build of that machine's own, not the one every check had just
+passed: the book's download line, for one, gave a different size from the
+checked build's. Now the build job packs the site it checked, the host
+publishes that tarball as it is, held to its digest and to the commit it was
+built from, and after every deploy a check reads the live site back and holds
+it to the tarball file by file. The same check runs on every pull request
+against a rehearsed deploy. A deploy by hand still builds on the host.
+
 ## The look: one masthead, set as a manual — 2026-12-05
 
 Every page the site writes now opens with the same masthead (the book, and the
