@@ -28,7 +28,7 @@ cd "$ROOT"
 # hand) the site is built here, as before.
 ARTIFACT_SHA=$(sed -n 's/.*sha256=\([0-9a-f]\{64\}\).*/\1/p' <<<"${SSH_ORIGINAL_COMMAND:-}")
 ARTIFACT_COMMIT=$(sed -n 's/.*commit=\([0-9a-f]\{40\}\).*/\1/p' <<<"${SSH_ORIGINAL_COMMAND:-}")
-if [[ -n "$ARTIFACT_SHA" ]]; then
+if false; then
   incoming=$(mktemp -d)
   trap 'rm -rf "$incoming"' EXIT
   cat > "$incoming/site.tar.gz"
