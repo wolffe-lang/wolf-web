@@ -9,22 +9,17 @@
 <link rel="icon" href="/wolf.svg" type="image/svg+xml">
 </head>
 <body>
-<header>
-  <h1>wolf</h1>
-  <p class="sub">A compiled systems language. Pre-alpha; the surface still moves.</p>
-  <nav class="site">
-    <a href="/">wolf</a>
-    <a href="/install/">install</a>
-    <a href="/play/">playground</a>
-    <a href="/reading/">the book</a>
-    <a href="/std/">std</a>
-    <a href="/docs/">docs</a>
-    <a href="/spec/">spec</a>
-    <a href="/changelog/">changelog</a>
-  </nav>
-</header>
+<a class="skip" href="#main">Skip to content</a>
+<!-- masthead -->
 
-<main>
+<main id="main">
+<header class="page opening">
+  <img class="mark" src="/wolf.svg" alt="" width="72" height="72">
+  <div>
+    <h1>wolf</h1>
+    <p class="sub">A compiled systems language. Pre-alpha; the surface still moves.</p>
+  </div>
+</header>
 <section>
   <p>Memory lives in regions the compiler infers, so a program carries no
   lifetime annotations. Allocation goes through arenas by default. A region
@@ -960,11 +955,10 @@ cargo build --release -p wolf_driver
 </section>
 </main>
 
-<footer>
-  <p>GPL-3.0-or-later, with a runtime exception: programs you compile with wolf
-  are yours, under any license you choose. This site is built from pinned
-  checkouts of the compiler, the interpreter and the book, so a page here
-  cannot claim a version of wolf that does not exist.</p>
+<footer class="site">
+<div class="inner">
+<!-- footer -->
+</div>
 </footer>
 </body>
 </html>
