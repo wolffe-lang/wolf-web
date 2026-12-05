@@ -767,9 +767,10 @@ import libraries every linker needs (kernel32.lib, the UCRT, msvcrt.lib)
 come with Visual Studio Build Tools' "Desktop development with C++"
 workload (MSVC x64 + Windows SDK); install that, or run from a Developer
 Command Prompt (LIB set). Bundling the libraries so no install is needed
-is s47's (the s60 campaign).</code></pre>
+is […].</code></pre>
 
-  <p>Exit code 2, wrapped here and printed on one line there;
+  <p>Exit code 2, wrapped here and printed on one line there, with the
+  compiler's own name for a planned piece of work shortened to […];
   <code>wolf run</code> says the same thing in the same words. This one is the
   toolchain saying it could not do the job — no linker — which the exit-status
   clause puts with a rejection at 2 rather than with a refusal at 4. It stops
@@ -796,11 +797,11 @@ is s47's (the s60 campaign).</code></pre>
   tier, refuses this host with exit code 2:</p>
 
 <pre><code>wolf build: this host cannot run the release tier: the release
-tier targets linux/x86-64 and macOS/aarch64 (s41 + s127; c13 owns the
-matrix) — this host is neither, and further platforms follow as their
-own sprints</code></pre>
+tier targets linux/x86-64 and macOS/aarch64 (…) — this host is neither,
+and further platforms follow as their own sprints</code></pre>
 
-  <p>Wrapped here and printed on one line there. The plain <code>wolf
+  <p>Wrapped here and printed on one line there, with the compiler's own
+  names for the work behind that tier shortened to (…). The plain <code>wolf
   build</code> is the one you want on Windows today, and it is a real native
   build: the same machine code through the compiler's own backend, without an
   LLVM pass pipeline over it.</p>
@@ -862,8 +863,8 @@ own sprints</code></pre>
 
   <p>What that leaves is the call v0.2.5 was named for, and it is here.
   <code>net_wait</code> — readiness over a whole set of handles, the thing a
-  serving loop has instead of a scheduler — is the one socket clause s137
-  added that names no refusal on any host: <code>poll(2)</code> and
+  serving loop has instead of a scheduler — is the one socket clause that
+  release added that names no refusal on any host: <code>poll(2)</code> and
   <code>WSAPoll</code> answer the same question, and the corpus's witness for
   it runs on this host in the job that measures this page.
   <code>os_cpus()</code> answers here too. So a single-process server that
