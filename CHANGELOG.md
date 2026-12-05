@@ -145,7 +145,7 @@ carries ahead of the compiler.
 encodings and `poll` with the os tier, as wolf-std's own README does; the
 reference had refused to generate without them.
 
-## r41q (the site at 0.2.36, a variable argument list, and the program's own name) — 2026-11-02
+## The site at 0.2.36 (a variable argument list, and the program's own name) — 2026-11-02
 
 All four gitlinks move: the compiler to wolf 0.2.36, the interpreter to
 lupin 0.1.58, the release the compiler was tested against, the book to
@@ -210,7 +210,7 @@ widened one production, the trailing `, ...`. It describes the clauses
 documents. linux aarch64 holds as written: the 0.2.36 release's arm gate
 asserts the same refusals and the same checked run.
 
-## ww50 (the standard-library reference) — 2026-10-25
+## The standard-library reference — 2026-10-25
 
 **The standard library has a reference at /std/.** Browse modules by subject,
 then read types, functions, constants and error aliases with their signatures,
@@ -228,7 +228,7 @@ site's. Generation checks reject drift, missing items and broken anchors;
 a browser gate exercises navigation under the production security headers.
 The toolchain banner verifies the pin pairing, not execution of every API.
 
-## ww46 (the site at 0.2.34, the fork, and what an editor asks of the host) — 2026-10-22
+## The site at 0.2.34 (the fork, and what an editor asks of the host) — 2026-10-22
 
 All three gitlinks move: the book to bs70's merge, the compiler to wolf
 0.2.34, and the interpreter to lupin 0.1.55, the release the compiler was
@@ -296,7 +296,7 @@ anchors of 11 to the stamp and dates 0.2.33's. linux aarch64 holds as
 written: the 0.2.34 release's arm gate asserts the same refusals and the
 same checked run.
 
-## ww45 (the site at 0.2.33, one signal at a time, and an end by one) — 2026-10-19
+## The site at 0.2.33 (one signal at a time, and an end by one) — 2026-10-19
 
 Two of the three gitlinks move: the book to bs69's merge and the compiler to
 wolf 0.2.33. The interpreter stays where it was: the compiler was tested
@@ -352,7 +352,7 @@ dates 0.2.32's clauses and binds 11's new ones to the stamp. linux aarch64
 holds as written: the 0.2.33 release's arm gate asserts the same refusals
 and the same checked run.
 
-## ww44 (the site at 0.2.32, the shift rule, and a process's groups and children) — 2026-10-18
+## The site at 0.2.32 (the shift rule, and a process's groups and children) — 2026-10-18
 
 All three gitlinks move: the book to bs68's merge, the compiler to wolf 0.2.32,
 and the interpreter to lupin 0.1.54. The site skipped 0.2.31; both releases
@@ -408,7 +408,7 @@ still calls the signal wait the one that polls. linux aarch64 holds as
 written: the 0.2.32 release's arm gate asserts the same refusals and the same
 checked run.
 
-## ww43 (the site at 0.2.30, chapter 34, and a process's ids and terminal) — 2026-10-16
+## The site at 0.2.30 (chapter 34, and a process's ids and terminal) — 2026-10-16
 
 All three gitlinks move: the book to bs67's merge, the compiler to wolf 0.2.30,
 and the interpreter to lupin 0.1.53.
@@ -462,7 +462,7 @@ owner and terminal clauses to the stamp and dates 0.2.29's clauses. linux
 aarch64 holds as written: the 0.2.30 release's arm gate asserts the same
 refusals and the same checked run.
 
-## ww42 (the site at 0.2.29, a wider lag, and the shell's signals) — 2026-10-13
+## The site at 0.2.29 (a wider lag, and the shell's signals) — 2026-10-13
 
 All three gitlinks move: the book to bs66's merge, the compiler to wolf 0.2.29,
 and the interpreter to lupin 0.1.52.
@@ -505,7 +505,7 @@ history. /spec/ binds 03's restated task cost and 11's signal clauses to the
 stamp and dates 0.2.28's clauses. linux aarch64 holds as written: the 0.2.29
 release's arm gate asserts the same refusals and the same checked run.
 
-## ww41 (the site at 0.2.28, four releases of lag, and std/ in the archive) — 2026-10-12
+## The site at 0.2.28 (four releases of lag, and std/ in the archive) — 2026-10-12
 
 All three gitlinks move: the book to bs65's merge, the compiler to wolf 0.2.28,
 and the interpreter to lupin 0.1.51. The site skipped 0.2.27 and 0.1.50, so
@@ -555,7 +555,7 @@ channel rule and 11's file-changing calls to the stamp, and dates 0.2.26's
 and 0.2.27's clauses. linux aarch64 holds as written: the 0.2.28 release's
 arm gate asserts the same refusals and the same checked run.
 
-## ww40 (the site at 0.2.26, two releases of lag, and linux aarch64 told as it is) — 2026-10-09
+## The site at 0.2.26 (two releases of lag, and linux aarch64 told as it is) — 2026-10-09
 
 All three gitlinks move: the book to bs64's merge, the compiler to wolf 0.2.26,
 and the interpreter to lupin 0.1.49.
@@ -609,7 +609,7 @@ binds 02's copy-out, call-site, `m.K`, raw-field and byte-scan clauses, 08's
 derived capabilities, 10's `never` and `!`, and 11's descriptor, pipe,
 working-directory, terminal, copy and error-number clauses to the stamp.
 
-## ww39 (the site at 0.2.25, chapter 7 live, and the tab refuses nothing) — 2026-10-08
+## The site at 0.2.25 (chapter 7 live, and the tab refuses nothing) — 2026-10-08
 
 All three gitlinks move: the book to bs63's merge, the compiler to wolf 0.2.25,
 and the interpreter to lupin 0.1.48.
@@ -655,7 +655,7 @@ module strings and `wolf prelude` beside it, and moves 0.2.23's story into
 the history. /spec/ dates 01's last widening at v0.2.23 and adds 02's
 alignment row and call clause, 03's atomics and 04's allocator hook.
 
-## is71 (the tab reads `cfg` as an x86-64 Linux host) — 2026-10-05
+## The tab reads `cfg` as an x86-64 Linux host — 2026-10-05
 
 **The tab takes a target.** The interpreter evaluates `#[cfg(target = …)]`
 against the target it was built for, and the playground's module is built for
@@ -674,7 +674,7 @@ unsupported, 5 fail. Outside the census, `ffi.lu` exited 1 in the tab, its
 inline `asm` gated away on both architectures, and is now declined by name for
 the `asm`, as the interpreter declines it at a terminal.
 
-## ww38 (the site at 0.2.23, the tab's refusals re-derived, and one parting that is the tab's own) — 2026-10-04
+## The site at 0.2.23 (the tab's refusals re-derived, and one parting that is the tab's own) — 2026-10-04
 
 All three gitlinks move: the book to bs60's merge, the compiler to wolf 0.2.23,
 and the interpreter to lupin 0.1.46.
@@ -718,7 +718,7 @@ else-less `if` at a fallible tail that discards its raise — with 0.2.22's
 freestanding target as the release before it. /spec/ names the new clauses
 under the documents that hold them: 01, 02, 04 and 10.
 
-## ww37 (the site at 0.2.22, #176 healed, and the newest clauses' witnesses named) — 2026-10-04
+## The site at 0.2.22 (#176 healed, and the newest clauses' witnesses named) — 2026-10-04
 
 All three gitlinks move: the book to bs59's merge, the compiler to wolf 0.2.22,
 and the interpreter to lupin 0.1.45.
@@ -754,7 +754,7 @@ pieces held to their region, seek and tell — with 0.2.21's fallible `match`
 as the release before it. /spec/ names the new clauses under the documents
 that hold them: 01, 02, 04, 06, 10 and 11.
 
-## ww36 (the site at 0.2.21, and one program the tab refuses) — 2026-10-03
+## The site at 0.2.21 (and one program the tab refuses) — 2026-10-03
 
 All three gitlinks move: the book to bs58's merge, the compiler to wolf 0.2.21,
 and the interpreter to lupin 0.1.44.
@@ -794,7 +794,7 @@ clauses those two releases wrote. /install/ dropped two download sizes typed
 by hand that had gone stale (the Windows archive and the interpreter's
 executable have both grown since they were written).
 
-## ww35 (the site at 0.2.19, the book's contents on lupp.us, and a gap a step narrower) — 2026-09-30
+## The site at 0.2.19 (the book's contents on lupp.us, and a gap a step narrower) — 2026-09-30
 
 All three gitlinks move: the book to bs55's merge, the compiler to wolf 0.2.19,
 and the interpreter to lupin 0.1.42.
@@ -841,7 +841,7 @@ paragraphs by their literal. /spec/'s memory-model entry says what this
 release carries from moves to claims. The parting paragraphs on /install/ and
 /play/ became v0.2.18's history, naming lupin 0.1.41.
 
-## ww34 (the site at 0.2.18, and a gap a step wider) — 2026-09-28
+## The site at 0.2.18 (and a gap a step wider) — 2026-09-28
 
 All three gitlinks move: the book to bs54's head, the compiler to wolf 0.2.18,
 and the interpreter to lupin 0.1.41.
@@ -880,7 +880,7 @@ serve a climbing path (that was lupin 0.1.40), and /play/'s "a week ago" about
 the menu's range program, which has run here since wolf-interp#83
 closed.
 
-## ww33 (the site at 0.2.17, and a gap that costs nothing) — 2026-09-26
+## The site at 0.2.17 (and a gap that costs nothing) — 2026-09-26
 
 All three gitlinks move again: the book to bs53's head, the compiler to wolf
 0.2.17, and the interpreter to lupin 0.1.40.
@@ -943,7 +943,7 @@ programs, 36 samples, 72 spec commits. The grammar is not byte-identical this
 time — the moded index store is a new production — and the anchor set is
 diffed both ways: two in, none out.
 
-## ww32 (the site at 0.2.16, and the pin it could take) — 2026-09-24
+## The site at 0.2.16 (and the pin it could take) — 2026-09-24
 
 All three gitlinks move: the book to bs51's head, the compiler to wolf 0.2.16,
 and the interpreter to lupin 0.1.38 — the pin ww31 measured, refused and said
@@ -1042,7 +1042,7 @@ diagnostics, 34 warnings, 18 net programs, 36 samples, 148 spec commits. The
 grammar is byte-identical across the compiler bump and the anchor set is
 diffed both ways: fifteen in, none out.
 
-## ww31 (the site at 0.2.15, and the pin it could not take) — 2026-09-17
+## The site at 0.2.15 (and the pin it could not take) — 2026-09-17
 
 Two of the three gitlinks move. The book takes bcad859 (bs50) and the compiler
 takes 2e4ca76, which is wolf 0.2.15. **The interpreter does not move, and that
@@ -1122,7 +1122,7 @@ SUMMARY.md is not in the book diff and no book file is added or removed. The
 menu is 36 programs. The stamps: 33 book chapters, 142 diagnostics, 34
 warnings, 18 net programs, 36 samples, 234 spec commits.
 
-## ww30 (the book at 0.2.14) — 2026-09-15
+## The book at 0.2.14 — 2026-09-15
 
 The book's gitlink takes b3cb0db, bs49's trunk: the book pinned to wolf 0.2.14.
 The compiler and the interpreter do not move, so the lag stays two releases and
@@ -1148,7 +1148,7 @@ added or removed and SUMMARY.md is not in the diff, so the web edition is still
 all three stood, derived at the checkout: thirty-one of the chapters written
 through, chapter 21 three of its five sections, part 5 six programs and a coda.
 
-## ww29 (bump 3, the book) — 2026-09-14
+## Bump 3, the book — 2026-09-14
 
 The book's gitlink takes 119b269 — bs45, bs46, bs47 and the one-line fix the
 maintainer asked for. The compiler and the interpreter do not move, so the lag
@@ -1185,7 +1185,7 @@ and a coda, and the chapter total is thirty-three. The book's own count of
 sentences saying the interpreter has no filesystem came down with bs46; this
 site's three had already gone at the interpreter's bump.
 
-## ww29 (bump 2, the compiler) — 2026-09-14
+## Bump 2, the compiler — 2026-09-14
 
 The compiler's gitlink takes wolf v0.2.14, the string runtime — and, because
 this site skipped a release, v0.2.13, the literals, with it. The interpreter
@@ -1240,7 +1240,7 @@ not. The anchor register the ahead gate reads grew 475 → 498.
 `docs/platforms.md` is byte-identical at the two pins, so the thirty-six rows
 stand, and the toolchain pin is still 1.97.1.
 
-## ww29 (bump 1, the interpreter) — 2026-09-14
+## Bump 1, the interpreter — 2026-09-14
 
 The interpreter's gitlink takes lupin 0.1.36, the filesystem tier, and the
 counted gap closes to zero for the third time: 0.1.36 was built to the v0.2.12
@@ -1304,7 +1304,7 @@ Two numbers moved: the tier count, and the module grew from 971 to 976 KiB
 raw. Every entry on the interpreter's clock was re-read at the checkout, and
 the five historical literals on /play/ stand.
 
-## ww28 (item 0, the second book bump) — 2026-09-12
+## Item 0, the second book bump — 2026-09-12
 
 The book's gitlink takes bs44. The book re-pins itself at wolf 0.2.12 and
 lupin 0.1.34, both from the release archives by digest, so its `--version`
@@ -1336,7 +1336,7 @@ release and a development build, and the distance it states between the pair
 is the same thirty-one commits this site stamps between its own two gitlinks —
 two repositories measuring one gap by different routes and agreeing.
 
-## ww28 (items 1 and 2) — 2026-09-12
+## Items 1 and 2 — 2026-09-12
 
 No pin moves. One gate changes address, and it is the last prose rule on this
 site that reddened somewhere its author could not see.
@@ -1388,7 +1388,7 @@ short closed set — widening it to arbitrary phrasings is not something a
 machine can apply — so both sentences carry their own pin now and are re-read
 by hand, and the page says so about itself where a reader can see it.
 
-## ww28 (item 1, the third bump) — 2026-09-12
+## The papercuts release — 2026-09-12
 
 The compiler's gitlink takes wolf v0.2.12, the papercuts release. The
 interpreter does not move, so the gap that closed a few hours ago reopens:
@@ -1434,7 +1434,7 @@ move. Every entry on the compiler's clock was re-read at the checkout —
 `docs/platforms.md` is byte-identical at the two pins, so the rows the native
 lane does not execute stand, and so do the refusals the Windows page counts.
 
-## ww28 (item 1, the second bump) — 2026-09-12
+## The distance between the two pages — 2026-09-12
 
 The interpreter's gitlink takes lupin 0.1.34, and the distance the two pages
 have stated at every pin for a month is gone: the specification revision this
@@ -1479,7 +1479,7 @@ The doors themselves were read live: the tap builds the compiler's tag and the
 interpreter's, and both AUR compiler packages and both interpreter packages
 are level with the pins.
 
-## ww28 (item 0) — 2026-09-11
+## Item 0 — 2026-09-11
 
 The book's gitlink takes bs43, a27b684 to 27a2379, and the pin it carries is a
 release pin in all three printings: wolf 0.2.11 and lupin 0.1.33 by tag rather
@@ -1514,7 +1514,7 @@ still exactly right. It is stated without a pin now. That is the same defect as
 a lag paragraph left unrewritten, in prose nothing measures: a sentence that was
 true of the pin it was written at and is a claim about every pin after it.
 
-## ww27 — 2026-09-11
+## Three gates close — 2026-09-11
 
 No pin moves. Three gates close, and all three are the same shape: a claim this
 site published that nothing here could have checked.
@@ -1578,7 +1578,7 @@ exactly the position in which a gate is a claim rather than a measurement. So
 the suite beside it plants a witness that runs against a clause no release has
 ever declared and holds the refusal.
 
-## ww26 (item 2) — 2026-09-11
+## Item 2 — 2026-09-11
 
 The compiler's gitlink takes wolf v0.2.11 and the book's takes bs42, in one
 bump. The counted gap reopens to one release, and this time the interpreter's
@@ -1634,7 +1634,7 @@ four agreed; the entry before this one had to report one door ahead and one
 behind. Their versions are stamps now rather than literals, because what they
 publish is the release this page advertises.
 
-## ww26 (item 1) — 2026-09-11
+## The counted gap — 2026-09-11
 
 The interpreter's gitlink takes lupin 0.1.33, and the counted gap between the
 two implementations closes to zero. The tag names `662b14c` as the
@@ -1686,7 +1686,7 @@ interpreter moved at this bump, so the corpus the census walks was
 byte-identical to the last one and only verdicts could move. The two that
 moved are both `phase: resolve`.
 
-## ww26 (item 3) — 2026-09-11
+## Item 3 — 2026-09-11
 
 The book's gitlink takes bs40, d001309 to d3536df. Chapter 5 is rewritten on
 the map alone: the opener counts words on a `Map` by itself, the list is kept
@@ -1724,7 +1724,7 @@ written through as well. The figure is the chapter total less the two chapters
 the page names. The number was right and the test under it was not, so the test
 is the thing that changed.
 
-## ww25 (item 2, third bump) — 2026-09-11
+## Item 2, third bump — 2026-09-11
 
 The book's gitlink takes bs38, f1eb3bb to d001309: the book pins lupin 0.1.31,
 re-homes `Scope` and `Proc`, and fixes a Windows transcript that byte-compared
@@ -1751,7 +1751,7 @@ only one carrying no sections and chapter 25 still the only one carrying a
 single section, chapter 21's five with two held, and part 5's six programs and
 a coda.
 
-## ww25 (item 2, second bump) — 2026-09-11
+## Item 2, second bump — 2026-09-11
 
 The book's gitlink moves again, 3edba7d to f1eb3bb, and this entry exists to
 record that nothing the site says about the book changed. bs39 rewrote chapter
@@ -1771,7 +1771,7 @@ Appendix E arrived and two of the same four numbers moved. Neither bump can be
 told from the other without the re-read, which is the whole argument for the
 clock having no way to be satisfied except by someone doing it.
 
-## ww25 (item 1) — 2026-09-11
+## The interpreter's turn — 2026-09-11
 
 The site takes the interpreter's turn. lupin moves 0.1.31 to 0.1.32 and wolf
 stays v0.2.10, so the lupin clock alone turns: six literals, the two
@@ -1841,7 +1841,7 @@ closed — `typecheck/byte_casts.lu` exits 0 in the tab at this pin. /play/'s
 `Seven tiers` rides the lupin clock and was asked directly: all seven reason
 strings are in the census, unchanged in number and in wording.
 
-## ww25 — 2026-09-11
+## The site takes the rest — 2026-09-11
 
 The site takes the rest. No release moves: wolf stays v0.2.10 and lupin stays
 0.1.31, and the only clock that turns is the one this repository has never
@@ -1923,7 +1923,7 @@ the version allowlist's grammar requires a clock on every entry — so admitting
 at every release, and the fix is the frozen-entry idea the count allowlist
 already has, spelled for a second file.
 
-## ww24 — 2026-09-11
+## The site takes the tenth — 2026-09-11
 
 The site takes the tenth. The pin moves to wolf v0.2.10 and lupin stays
 0.1.31, which is the mirror image of the three waves before it. Every entry on
@@ -2009,7 +2009,7 @@ one it names the tag before it — so the stamp allowlist audits one fewer bound
 sentence there, and the windows job's page-wide phrase check, which reads the
 two gitlinks rather than the prose, is what holds it instead.
 
-## ww23 — 2026-09-10
+## The site takes the tail — 2026-09-10
 
 The site takes the tail. The pin moves to lupin 0.1.31 and wolf stays v0.2.9,
 so one clock moves again — six lupin literals, the two release-bound
@@ -2077,7 +2077,7 @@ at a gap of zero there is no such tag to name, the sentence is gone, and a
 counted literal whose sentence has been deleted is a number that can only
 drift.
 
-## ww22 — 2026-09-10
+## A hole written down, closed — 2026-09-10
 
 No pin moves. This wave closes the hole ww21 wrote down and leaves the site
 saying exactly what it said before, by measurement rather than by hand.
@@ -2120,7 +2120,7 @@ spare some Windows learners a driver hotkey they can turn off — and /play/'s
 note already points at the two paths no driver intercepts. The bindings stand
 as ww06 wrote them.
 
-## ww21 — 2026-09-10
+## The site takes the mirror — 2026-09-10
 
 The site takes the mirror. The pin moves to lupin 0.1.30 and wolf stays v0.2.9,
 so one clock moves: the six lupin version literals, the two release-bound
@@ -2181,7 +2181,7 @@ it is the whole argument for keeping those two claims literals rather than
 stamps: a stamp would have asserted the same thing on both days and been wrong
 on one of them.
 
-## ww20 — 2026-09-09
+## The site takes the line — 2026-09-09
 
 The site takes the line. Pins move to wolf v0.2.9 and lupin 0.1.29, both clocks
 in one bump for the first time since ww15, so all 25 version literals, all 11
@@ -2275,7 +2275,7 @@ version beside the one CI rehearsed on and refuses to deploy when they differ.
 An upgraded host is a red deploy that names both versions rather than a silent
 change of what a green PR means.
 
-## ww19 — 2026-09-09
+## The site takes the interpreter — 2026-09-09
 
 The site takes the interpreter. Pins move to lupin 0.1.28, and for the first
 time the counted lag is zero: 0.1.28 was released against 5c729e8, which is
@@ -2355,7 +2355,7 @@ requires all sixteen to be declined. The count and the claim are held
 separately, because the count was wrong for two releases and the sentence
 around it was not.
 
-## ww18 — 2026-09-09
+## The site takes the first chapter — 2026-09-09
 
 The site takes the first chapter. Pins move to wolf v0.2.8; lupin holds at
 0.1.27 for the third release running, and this is the bump where that starts
@@ -2443,7 +2443,7 @@ anything was committed and all four are there. The site's rule is that a page
 cannot claim a version of wolf that does not exist, and a tag is not the same
 event as a release.
 
-## ww17 — 2026-09-09
+## The site takes the pairing — 2026-09-09
 
 The site takes the pairing. Pins move to wolf v0.2.7; lupin holds at 0.1.27,
 which is the whole shape of this bump. The compiler tagged and the interpreter
@@ -2537,7 +2537,7 @@ CHANGELOG from the pinned checkout, so /changelog/wolf/ now publishes a v0.2.7
 entry with two thirds of the release missing, and nothing on this side can fix
 it.
 
-## ww16 — 2026-09-07
+## The site takes the accept — 2026-09-07
 
 The site takes the accept. Pins move to wolf v0.2.6 and lupin 0.1.27, and
 the front page tells v0.2.6's story instead of listing it.
@@ -2603,7 +2603,7 @@ And /play/ undercounted what it declines: "five tiers" omitted `os_random`
 and `os_signal_listen`, both of which report `unsupported` here and serve at
 a terminal. The page says seven now, with the two named (wolf-web#13).
 
-## ww15 — 2026-09-06
+## The tripwire sees lupin — 2026-09-06
 
 The tripwire sees lupin. `scripts/check-version-prose.py` has audited the
 site's version prose since ww07 (every literal allowlisted, counted, and
@@ -2679,7 +2679,7 @@ each in the class the page claims for it, none carrying a note, the cast
 ladder still `exit(0)`. /changelog renders both new entries, THE SERVER HAS
 CORES and THE BYTE HAS A DOMAIN (is37).
 
-## ww14 — 2026-09-03
+## The ladder lights — 2026-09-03
 
 The ladder lights. The interpreter pin moves to lupin 0.1.25; the compiler
 pin does not move, and this entry follows from that. lupin 0.1.25 was
@@ -2764,7 +2764,7 @@ exposed: the ladder truncates by clause (`256 as byte`), and the only other
 sample that touches the type is `projects/rpn.lu`, which reads bytes out of
 `tok.bytes()` with `b as int` and pushes nothing back in. is37 fixes it.
 
-## ww13 — 2026-09-03
+## The byte on the page — 2026-09-03
 
 The byte on the page. The pins move to wolf v0.2.4 and lupin 0.1.24, and the
 release's headline is a breaking change one line wide, so it is on /install/
@@ -2843,7 +2843,7 @@ repo's own tripwire (wolf-web#8) had to be dodged again, by spelling a
 historical lupin version `v0.1.23` where a bare `0.1.23` would have been
 invisible to the checker.
 
-## ww12 — 2026-09-02
+## The flip — 2026-09-02
 
 The flip. The ww11 pass left one line to change and a runner that had been
 recording the "before" every week: three corpus programs (the task layer,
@@ -2900,7 +2900,7 @@ that the compiler does not. The four allowlisted version literals were re-read
 at 0.2.3 and all four still hold. /changelog renders v0.2.3, learner-first
 paragraph at the top: THE ARCHIVE RETURNS.
 
-## ww11 — 2026-09-02
+## The site tells the parity — 2026-09-02
 
 The site tells the parity. The playground moves to lupin 0.1.23, and all three
 of that release's visible changes were verified through the rebuilt wasm
@@ -2945,7 +2945,7 @@ day, against this repo: the version-prose tripwire cannot see a bare
 `0.1.22`-shaped literal at all, and audits lupin sentences against the wolf
 pin because that is the only clock it reads (wolf-web#8).
 
-## ww10 — 2026-09-02
+## The learners' page — 2026-09-02
 
 The learners' page. The pins move to wolf v0.2.2 and lupin 0.1.22, and the
 sentence /install/ was built to say last week is retracted: the compiler
@@ -2978,7 +2978,7 @@ does not serve (wolf-lang#213), its release page carries no notes at all
 (wolf-lang#214), and lupin's comma refusals carry no "add the comma" note
 where the compiler's do (wolf-interp#56).
 
-## ww09a — 2026-09-02 — the editor gets its width back
+## The editor gets its width back — 2026-09-02
 
 - The playground's two-column split moved from 60rem to 96rem and became
   3:2 in the editor's favor: below that, one column, with the editor at the
@@ -2987,7 +2987,7 @@ where the compiler's do (wolf-interp#56).
   output pane looked like reserved editor space (the human's report).
   CSS only; CSP, editor code, and markup untouched.
 
-## ww09 — 2026-09-01
+## The Windows welcome — 2026-09-01
 
 The Windows welcome. The site gains /install/, and its Windows section was
 written from the measurement: a windows-latest job in this repo's CI
@@ -3013,7 +3013,7 @@ its key bindings (Ctrl+Alt+arrows is screen rotation on some laptops), and
 the editor's suites run on a Windows runner, where node reports Win32 and
 every binding is exercised in its Ctrl spelling.
 
-## ww08 — 2026-09-01
+## The site catches the wave — 2026-09-01
 
 The site catches the wave. The pins move to wolf v0.2.1, lupin 0.1.20 and
 the book at bs22, four book sprints and two releases in one turn of the
@@ -3029,7 +3029,7 @@ beside wolf 0.2.1 and lupin 0.1.20. Three prose claims the new pins moved
 were re-recorded, and the spec page's `grammar/1` posture is now stamped
 from the pin at build time instead of naming a version by hand.
 
-## ww07 — 2026-08-31
+## The prose catches up — 2026-08-31
 
 The prose catches up. Every version claim on the site was re-recorded
 against the pins it already served: eleven stale claims, from "this is
@@ -3042,7 +3042,7 @@ re-audited on each pin bump or the build refuses. The site also grew
 checkout it was built from, with a repo that has none yet getting a page
 that says so instead of a broken link.
 
-## ww06 — 2026-08-30
+## The site catches up — 2026-08-30
 
 The site catches up. Pins move to wolf v0.2.0, lupin v0.1.18 and the
 post-bs19 book, so the playground runs six releases' worth of
@@ -3052,7 +3052,7 @@ pairing (interpolation braces pair inside strings), goal columns, and
 multi-cursor editing with one-step undo. A CSP gate proves no script
 source was added to get them.
 
-## ww05 — 2026-08-26
+## The PDF on the page — 2026-08-26
 
 The PDF on the page. The reading page offers the typst-set print edition
 for download, rendered from the same pinned book source as the web
@@ -3062,7 +3062,7 @@ file the dist does not carry. Trunk work soon after fixed the page the
 fix shipped on: a 0600 file had been 403ing live, and the build now
 refuses any dist file nginx cannot read.
 
-## ww00-era — 2026-08-13 to 2026-08-22
+## The site exists — 2026-08-13 to 2026-08-22
 
 The site exists. A landing page, the playground (lupin compiled to
 WebAssembly, running conformance-corpus samples entirely in the tab),
