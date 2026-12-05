@@ -7,11 +7,11 @@ The spec and docs pages print how big each document is, so a reader on a
 phone knows what a link costs before they follow it. Those numbers were
 written by hand, and they are exactly the shape of claim that rots: nothing
 about them fails when the pin moves, they just quietly stop being true. Four
-of them had drifted by ww13 — spec/10 said 13 KiB for a document that had
+of them had drifted by wolf-web#10 — spec/10 said 13 KiB for a document that had
 grown to 17 when `byte` was declared in it — and re-recording them by hand
 every time the pin moves is a chore that will be skipped eventually.
 
-So they work the way version claims have worked since ww07: the page writes
+So they work the way version claims have worked since 2026-08-31: the page writes
 a placeholder and the build fills it in from the pinned checkout. A page
 cannot claim a size the file does not have, for the same reason it cannot
 claim a version of wolf that does not exist.
