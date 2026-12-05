@@ -6,7 +6,7 @@
 mdBook names its scripts and styles the same at every render — `toc.js`,
 `book.js`, `css/chrome.css` — and lupp.us served them with a 7-day cache. So
 when the book moved, a returning reader's browser kept the old `toc.js`, which
-IS the sidebar, for up to a week (wolf-book PR #65, bs55's note for ww35). A
+IS the sidebar, for up to a week (wolf-book PR #65's note for wolf-web#52). A
 header sent by the next deploy cannot reach a copy the browser will not ask
 about again; only a new URL can. This rewrites every same-origin `.js` and
 `.css` reference in the book's HTML to carry `?v=<pin>`, the book's seven-hex
@@ -18,13 +18,13 @@ CSP (`script-src 'self'`) is indifferent to it. What this cannot reach is a
 script the book loads by name at run time (`searchindex.js`); the nginx config
 makes the whole book revalidate for that (`Cache-Control: no-cache`).
 
-NO FILE IS LEFT BARE. Through ww35 one was: `wolf-boot.js`, the script bs55
+NO FILE IS LEFT BARE. Through wolf-web#52 one was: `wolf-boot.js`, the script wolf-book#65
 moved the theme's inline code into, which learns the book's root by reading
 its OWN `src` attribute and cutting `wolf-boot.js` off the end — so
 `wolf-boot.js?v=…` left it with no root at all and every sidebar link from
 `front/` and `back/` landed a folder too deep (585 404s on chromium phone in
-ww35's first staged gate). bs56 made it cut a query or fragment off its src
-before comparing the name (wolf-book `2dec44a`, #66), and from ww36 the book
+wolf-web#52's first staged gate). wolf-book#68 made it cut a query or fragment off its src
+before comparing the name (wolf-book `2dec44a`, #66), and from wolf-web#53 the book
 is pinned past that, so it is versioned like everything else.
 
 It refuses two outcomes rather than report them: rewriting nothing (a zero is
@@ -40,7 +40,7 @@ from pathlib import Path
 # scheme, not protocol-relative, no query or fragment already.
 REF = re.compile(r'\b(src|href)="((?!//)[^":?#]*\.(?:js|css))"')
 
-# Files left unversioned. Empty since ww36 (see above); kept so an exemption
+# Files left unversioned. Empty since wolf-web#53 (see above); kept so an exemption
 # is one named line, never a regex edit.
 BARE: tuple = ()
 
