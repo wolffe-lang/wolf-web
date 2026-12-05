@@ -185,6 +185,18 @@ jobs:
           PUBLIC_TEXT_DENY: ${{ secrets.PUBLIC_TEXT_DENY }}
         run: python3 scripts/check-public-text.py dist
 
+      # Every page the site writes is valid HTML: the Nu checker, held to the
+      # digest in scripts/vnu.txt, over dist/ but the book (mdBook's markup,
+      # in the book's own theme). Errors fail; warnings are not read.
+      - name: the pages are valid HTML
+        run: |
+          url=$(awk '$1 == "url" {print $2}' scripts/vnu.txt)
+          want=$(awk '$1 == "sha256" {print $2}' scripts/vnu.txt)
+          curl -sSL -o "$RUNNER_TEMP/vnu.jar" "$url"
+          echo "$want  $RUNNER_TEMP/vnu.jar" | sha256sum -c -
+          java -version
+          VNU_JAR="$RUNNER_TEMP/vnu.jar" python3 scripts/check-html.py --require dist
+
       # The menu is a promise. collect-samples.py can only read the corpus
       # header, which is the COMPILER's claim about a program; this feeds
       # every listed program to the wasm module the build just published and

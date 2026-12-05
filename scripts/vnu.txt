@@ -1,0 +1,7 @@
+# The Nu Html Checker that CI runs over the built pages (scripts/check-html.py).
+# The project publishes its current build under the tag `latest`, which moves,
+# so the jar is held to its digest: a new upload fails the step until someone
+# reads what changed and moves both lines here.
+version 26.11.28
+url https://github.com/validator/validator/releases/download/latest/vnu.jar
+sha256 b9f00d0500e39e7550c527aa650f4486635d1e4f511b41a04c06b03b82e49dc4
