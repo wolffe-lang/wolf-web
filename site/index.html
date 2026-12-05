@@ -140,37 +140,68 @@ fn main() -&gt; !int {
        apart is the point — a showcase written at one release and left under
        the next release's stamp reads as a claim about the wrong release, and
        the stamp cannot fossilize, so nothing else would catch it. -->
-  <p><strong>The release this page advertises gives every value a program
-  keeps a copy of its own, refuses two ways a borrowed name could outlive what
-  it named, and tells a program the name of the machine it runs on.</strong> A
-  <code>for</code> loop's binding, the answer of <code>get</code>,
-  <code>first</code> and <code>last</code>, a slice's elements and a pool's
-  <code>init</code> each hold a value of their own, where every compiling
-  machine used to hand back the element itself: a loop that writes through
-  its binding no longer writes the list it walks, and a loop that only reads
-  its binding compiles to the same code as before (wolf-lang#1169,
-  wolf-lang#1184, wolf-lang#1191, wolf-lang#1183). A <code>push</code> of a
-  value nothing else holds stores it as it is, with no copy. A piece of a
-  <code>read</code> parameter that a <code>let</code> or <code>var</code>
-  pattern takes apart is lent, so keeping or returning it is E1002 and writing
-  through it E1014, and a pty's name carried out of the <code>region</code> it
-  was asked in is E1010 (wolf-lang#1179). <code>os_hostname</code> answers the
-  kernel's node name, read on every call; Linux and macOS answer it, and
-  windows answers <code>unsupported</code> (wolf-lang#858). The release tier
-  no longer proves a list element's range from the wrong list, which could
-  print a stale element or read past a list's end (wolf-lang#1205). An empty
-  list costs 32 bytes instead of 48, because a list's header no longer stores
-  its element size; the native ABI is <code>wolf-abi-3</code>, so objects and
-  runtimes built by an earlier release do not link against this one. A very
-  large program builds in less than half the memory the previous release
-  needed (wolf-lang#1216), and every program on Linux with glibc starts with
-  fewer system calls. The <code>std/</code> in the archive wraps more of
-  the released filesystem calls: <code>fs.copy_chunk</code>,
-  <code>fs.set_file_mode</code>, <code>fs.statfs</code>, held directories and
-  the <code>_at</code> calls. The interpreter tested beside this release is the
-  one tested beside the previous one, so it does not resolve
-  <code>os_hostname</code>: the <a href="/play/">playground</a> measures the
+  <p><strong>The release this page advertises keeps the kernel's answer when a
+  program is started by a path that runs through a file, and lets a release
+  build inline the small helpers it used to call.</strong> A spawn whose
+  program name holds a <code>/</code>, and whose path runs through a regular
+  file (<code>file/prog</code>), answers <code>io</code> with
+  <code>os_error()</code> 20, the kernel's ENOTDIR, where a spawn with a
+  descriptor map and a job spawn answered <code>not_found</code> and 2; off
+  Linux with glibc the plain spawn changes the same way, and a bare name's
+  <code>PATH</code> search does not change (wolf-lang#1283). A small helper
+  that takes a <code>mut</code> parameter and has no loop now inlines in a
+  release build, so such a build's code, its size and its profile can change
+  while its output does not (wolf-lang#978, wolf-lang#1238).
+  <code>wolf build --strip=debug</code> leaves the debug information out of an
+  executable, and <code>--strip=all</code> the symbol table too, while a
+  trap report keeps its <code>at file:line:col</code>; a build without the
+  flag does not change. A proc's teardown no longer wakes a condition
+  variable nobody waits on (wolf-lang#1249). There are no new prelude names,
+  the native ABI is still <code>wolf-abi-3</code>, and the
+  <code>std/</code> in the archive is the one v0.2.43 bundled. The
+  interpreter tested beside this release is the one tested beside the three
+  before it, so it does not resolve <code>os_hostname</code> or v0.2.43's
+  network calls: the <a href="/play/">playground</a> measures the
   difference.</p>
+
+  <p><strong>v0.2.43 resolved a name inside a bound, dialled numeric
+  addresses against one end, and let a byte read or write carry an absolute
+  end.</strong> <code>net_resolve</code> and <code>net_resolve_until</code>
+  answer the host resolver's numeric addresses for a name, or
+  <code>timeout</code> once the bound is spent;
+  <code>net_connect_addrs_within</code> and
+  <code>net_connect_addrs_until</code> dial a list of numeric addresses under
+  one end, with a new row, <code>unreachable</code>, among their answers; and
+  <code>net_read_bytes_until</code> and <code>net_write_bytes_until</code>
+  wait until the earlier of an end read on <code>time_now_ms</code>'s clock
+  and the socket's own budget (wolf-lang#831). <code>wolf build --release
+  --one-unit</code> builds a program as one codegen unit, and an unrelated
+  edit no longer reshuffles the units a release build splits a program into
+  (wolf-lang#1238). Programs built on Ubuntu 24.04 and other new Linux hosts
+  start on glibc 2.34 again, which gives back the start-up saving v0.2.42
+  made (wolf-lang#1242, wolf-lang#1243); a proc is one task
+  (wolf-lang#1249), socket calls no longer queue on one lock
+  (wolf-lang#1230), and name resolution is linear in the program again
+  (wolf-lang#1255). Its <code>std/</code> added deadline helpers to
+  <code>std.time</code>, <code>connect_within</code> to <code>std.net</code>
+  and ALPN to the experimental TLS client.</p>
+
+  <p><strong>v0.2.42 gave every value a program keeps a copy of its own,
+  refused two ways a borrowed name could outlive what it named, and told a
+  program the name of the machine it runs on.</strong> A <code>for</code>
+  loop's binding, the answer of <code>get</code>, <code>first</code> and
+  <code>last</code>, a slice's elements and a pool's <code>init</code> each
+  hold a value of their own, where every compiling machine used to hand back
+  the element itself (wolf-lang#1169, wolf-lang#1184, wolf-lang#1191,
+  wolf-lang#1183). A piece of a <code>read</code> parameter that a pattern
+  takes apart is lent, so keeping it is E1002 and writing through it E1014,
+  and a pty's name carried out of the <code>region</code> it was asked in is
+  E1010 (wolf-lang#1179). <code>os_hostname</code> answers the kernel's node
+  name (wolf-lang#858), the release tier stopped proving a list element's
+  range from the wrong list (wolf-lang#1205), an empty list costs 32 bytes
+  under the native ABI <code>wolf-abi-3</code>, and a very large program
+  builds in less than half the memory it used to (wolf-lang#1216). Its
+  <code>std/</code> wrapped more of the released filesystem calls.</p>
 
   <p><strong>v0.2.41 let a program adopt the orphans of its children and reap
   them, gave a connection attempt a time budget, and refused a
