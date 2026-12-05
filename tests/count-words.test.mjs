@@ -1,4 +1,4 @@
-/* The commit distance crossed 999 at ww46. Keep its prose spelling a
+/* The commit distance crossed 999 at wolf-web#66. Keep its prose spelling a
  * measured stamp, including the first value the old stamper refused. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
