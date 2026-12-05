@@ -20,6 +20,13 @@ A finding is printed as
     ::error::tracked text: PATH:LINE rule=KIND
 
 naming the file, the line and the kind of rule, never the text that matched.
+A tracked path is public text too, so each path is held to the same rules,
+submodules' and binary files' included. A hit in a path is printed with the
+matched part of the path replaced by its rule kind in brackets,
+
+    ::error::tracked text: notes/[KIND]-plan.txt rule=KIND (in the path)
+
+so the text still does not travel, and no fixture holds it.
 
 Some files hold a hit on purpose: the rules' own definitions, and tests that
 feed a check a hit to watch it fail. FILE (by default
@@ -115,6 +122,16 @@ def check(root, fixtures_path, environ, out=print):
             bad += 1
     read = binary = modules = findings = held = 0
     for path, mode in sorted(entries):
+        named = [(kind, pattern) for kind, pattern in rules
+                 if pattern.search(path) and not (kind in LITERAL and not literal_on)]
+        if named:
+            masked = path
+            for kind, pattern in rules:
+                masked = pattern.sub('[%s]' % kind, masked)
+            for kind, _ in named:
+                out('::error::tracked text: %s rule=%s (in the path)' % (masked, kind))
+            bad += len(named)
+            findings += len(named)
         if mode == '160000':
             modules += 1
             continue
