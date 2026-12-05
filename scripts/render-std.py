@@ -88,7 +88,7 @@ def page(title, body, toc, data):
 <a href="/docs/">docs</a><a href="/changelog/">changelog</a>
 </nav>
 <p class="note">wolf-std <a href="https://github.com/wolffe-lang/wolf-std/tree/%s"><code>%s</code></a>
- · the library wolf %s ships (release commit <code>%s</code>).
+ · toolchain pin verified against wolf %s (<code>%s</code>).
 Source signatures and documentation; execution support is stated in each module.</p>
 <button id="std-toggle" type="button" aria-controls="std-toc" aria-expanded="false" hidden>Contents</button>
 </header>
