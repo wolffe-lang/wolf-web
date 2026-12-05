@@ -26,7 +26,7 @@ def sh(cwd, *args):
 def commit(repo, message, stage=True):
     if stage:
         sh(repo, 'add', '-A')
-    sh(repo, *WHO, 'commit', '--quiet', '-m', message)
+    sh(repo, *WHO, 'commit', '--quiet', '--allow-empty', '-m', message)
     return sh(repo, 'rev-parse', 'HEAD')
 
 
@@ -44,6 +44,7 @@ class Pair:
         module.mkdir(parents=True)
         (module / 'prelude.lu').write_text('//! The prelude. Stability tier: core.\n\n'
                                            '/// The same value.\npub fn id(x: int) -> int {\n    x\n}\n')
+        (self.std / 'upstream').mkdir()  # an unpopulated submodule, as a fresh clone has it
         sh(self.std, 'add', 'std')
         sh(self.std, 'update-index', '--add', '--cacheinfo', '160000,%s,upstream' % older)
         shipped = commit(self.std, 'a std tested against the release before', stage=False)
