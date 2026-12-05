@@ -20,6 +20,34 @@ at one set of pins, and no later pin can make that false. The audits are not
 asking you to re-read them. They are making you derive a number, and check a
 version, before you serve it.
 
+## The look: one masthead on every page, set as a manual — 2026-12-05
+
+Every page outside the book now opens with the same masthead: the wolffe-lang
+wordmark, which leads home, then Install, Playground, The book, std, Docs, Spec
+and Changelog, with the page you are on underlined. It replaces three lists
+that had drifted apart: the hand pages', the changelog pages' (which had lost
+Install) and the standard-library reference's. The not-found page carries it
+too, with nothing marked, since it answers at any address. A skip link comes
+first on every page.
+
+Prose stays in the book's serif. Names a reader types are set in monospace,
+section headings in small monospace capitals over a hairline, and navigation,
+tables and footers in the system's sans. No font is downloaded. The colours
+keep their meanings; muted text on code and links in the dark theme are a
+little stronger than before, and every pair is still held to its floor in both
+themes. A program gets a rule down its left edge instead of a box, and nothing
+rounds. The front page sets the wolf mark beside its heading.
+
+Every footer ends with the same line: the licence, the pinned checkouts the
+site is built from (the standard library now named among them), what this
+build serves, and the site's source.
+
+The stylesheet's address carries a hash of its content, as the reference's own
+sheet already did, so a returning reader never pairs a new page with an old
+sheet. Two new checks hold the look: every page outside the book wears the
+masthead byte for byte, marked on the right entry, and no page scrolls sideways
+at a phone's width or a desktop's, with the first link's focus outline in view.
+
 ## The site at 0.2.44 (the std a release ships, a spawn through a file) — 2026-12-05
 
 One gitlink moves: the compiler to wolf 0.2.44. The standard library stays at
