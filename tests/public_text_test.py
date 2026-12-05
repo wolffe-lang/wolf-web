@@ -21,13 +21,19 @@ lane:qz
 """
 
 
-def run(files, listed):
+def run(files, listed, baseline=None):
     """Exit status and output of the check over a tree of FILES."""
     with tempfile.TemporaryDirectory() as d:
+        root = Path(d, 'dist')
         for name, text in files.items():
-            path = Path(d, name)
+            path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
+        root.mkdir(exist_ok=True)
+        argv = ['check-public-text.py', str(root)]
+        if baseline is not None:
+            Path(d, 'baseline.txt').write_text(baseline)
+            argv = ['check-public-text.py', '--baseline', str(Path(d, 'baseline.txt')), str(root)]
         old = os.environ.pop('PUBLIC_TEXT_DENY', None)
         if listed is not None:
             os.environ['PUBLIC_TEXT_DENY'] = listed
@@ -35,7 +41,7 @@ def run(files, listed):
         try:
             with redirect_stdout(out):
                 try:
-                    code = check.main(['check-public-text.py', d])
+                    code = check.main(argv)
                 except SystemExit as e:
                     code = e.code
         finally:
@@ -102,6 +108,66 @@ class PublicText(unittest.TestCase):
     def test_binary_files_are_not_read(self):
         code, out = run({'a.wasm': 'example-host\n', 'b.pdf': 'qz12\n'}, LIST)
         self.assertEqual(code, 0, out)
+
+
+class Ratchet(unittest.TestCase):
+    """Upstream text may keep its old findings, counted, and only fewer."""
+    UP = {'std/up.txt': 'qz12\nqz13\nfine\n'}
+
+    def test_at_the_count_passes(self):
+        code, out = run(self.UP, LIST, 'std/up.txt lane 2\n')
+        self.assertEqual(code, 0, out)
+        self.assertIn('2 held by the baseline', out)
+
+    def test_over_the_count_fails_naming_both_numbers(self):
+        code, out = run(self.UP, LIST, 'std/up.txt lane 1\n')
+        self.assertEqual(code, 1)
+        self.assertIn('std/up.txt rule=lane has 2 findings, its baseline 1', out)
+
+    def test_under_the_count_asks_for_a_lower_baseline(self):
+        code, out = run(self.UP, LIST, 'std/up.txt lane 3\n')
+        self.assertEqual(code, 1)
+        self.assertIn('lower the baseline', out)
+
+    def test_a_path_with_no_line_prints_each_finding(self):
+        code, out = run(dict(self.UP, **{'spec/b.md': 'qz99\n'}), LIST, 'std/up.txt lane 2\n')
+        self.assertEqual(code, 1)
+        self.assertIn('spec/b.md:1 rule=lane', out)
+
+    def test_a_stale_line_fails(self):
+        code, out = run(self.UP, LIST, 'std/up.txt lane 2\nstd/gone.txt word 4\n')
+        self.assertEqual(code, 1)
+        self.assertIn('std/gone.txt word is stale', out)
+
+    def test_a_page_written_here_may_not_be_counted(self):
+        code, out = run({'index.html': 'qz12\n'}, LIST, 'index.html lane 1\n')
+        self.assertEqual(code, 1)
+        self.assertIn('index.html is written here', out)
+
+    def test_history_admits_the_site_changelog_only(self):
+        page = {'changelog/site/index.html': 'qz12\n'}
+        code, out = run(page, LIST, 'changelog/site/index.html lane 1\n')
+        self.assertEqual(code, 1)
+        code, out = run(page, LIST, 'history changelog/site/index.html\nchangelog/site/index.html lane 1\n')
+        self.assertEqual(code, 0, out)
+        code, out = run(self.UP, LIST, 'history std/up.txt\nstd/up.txt lane 2\n')
+        self.assertEqual(code, 1)
+        self.assertIn('history names std/up.txt', out)
+
+    def test_literal_counts_wait_for_the_list(self):
+        code, out = run(self.UP, None, 'std/up.txt lane 2\n')
+        self.assertEqual(code, 0, out)
+        self.assertIn('SKIP public-text-deny', out)
+
+    def test_general_counts_hold_without_the_list(self):
+        code, out = run({'std/up.txt': 'ruling #1\nruling #2\n'}, None, 'std/up.txt ruling-id 1\n')
+        self.assertEqual(code, 1)
+        self.assertIn('has 2 findings, its baseline 1', out)
+
+    def test_a_malformed_baseline_names_its_line(self):
+        code, out = run(self.UP, LIST, '# c\nstd/up.txt lane two\n')
+        self.assertEqual(code, 2)
+        self.assertIn('baseline line 2', out)
 
 
 if __name__ == '__main__':

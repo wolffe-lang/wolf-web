@@ -30,7 +30,22 @@ Two halves.
   A malformed entry stops the check; its message names the entry's line
   number in the list, not its text.
 
-Exit status: 1 on any finding, 2 on a malformed list, 0 otherwise.
+With --baseline FILE the check is a ratchet over text this repository does
+not write. FILE holds one line per served path and rule kind,
+
+    PATH KIND COUNT
+
+and a path's findings of a kind may number at most its COUNT. A count that
+measures lower must be lowered in the same change, so the file only falls,
+and a line for a path the site no longer serves is stale. A path this
+repository writes (a page from site/, or the site's own changelog) may not
+have a line, except a path the file names on a line `history PATH`: old
+text the project chose to keep as it was written. Lines of the literal
+kinds (word, lane) are held only when PUBLIC_TEXT_DENY is set. Findings on a
+path with no line are printed one by one; a path over its count is named
+with both numbers.
+
+Exit status: 1 on any finding, 2 on a malformed list or baseline, 0 otherwise.
 """
 import os
 import re
@@ -82,27 +97,94 @@ def scan(path, rules):
     return out
 
 
+ROOT = Path(__file__).resolve().parents[1]
+LITERAL = ('word', 'lane')
+KINDS = {name for name, _ in GENERAL} | set(LITERAL)
+
+
+def owned(served):
+    """Whether this repository writes the served path's text."""
+    return (ROOT / 'site' / served).is_file() or served.startswith('changelog/site/')
+
+
+def read_baseline(path):
+    """({(path, kind): count}, {history paths}), or exit 2 naming a bad line."""
+    counts, history = {}, set()
+    for number, raw in enumerate(Path(path).read_text().splitlines(), 1):
+        line = raw.split('#', 1)[0].strip()
+        if not line:
+            continue
+        parts = line.split()
+        if len(parts) == 2 and parts[0] == 'history':
+            history.add(parts[1])
+        elif len(parts) == 3 and parts[1] in KINDS and parts[2].isdigit() and int(parts[2]) > 0:
+            if (parts[0], parts[1]) in counts:
+                print('::error::public-text baseline line %d repeats %s %s' % (number, parts[0], parts[1]))
+                sys.exit(2)
+            counts[(parts[0], parts[1])] = int(parts[2])
+        else:
+            print('::error::public-text baseline line %d is not PATH KIND COUNT or history PATH' % number)
+            sys.exit(2)
+    return counts, history
+
+
 def main(argv):
-    if len(argv) != 2:
-        print('usage: check-public-text.py DIST', file=sys.stderr)
+    args = argv[1:]
+    baseline = None
+    if len(args) == 3 and args[0] == '--baseline':
+        baseline, args = args[1], args[2:]
+    if len(args) != 1:
+        print('usage: check-public-text.py [--baseline FILE] DIST', file=sys.stderr)
         return 2
-    dist = Path(argv[1])
+    dist = Path(args[0])
     rules = list(GENERAL)
     listed = os.environ.get('PUBLIC_TEXT_DENY')
-    if listed is None or not listed.strip():
+    literal_on = listed is not None and bool(listed.strip())
+    if not literal_on:
         print('SKIP public-text-deny reason=no-list')
     else:
         literal = deny_rules(listed)
         rules += literal
         print('public text: %d literal rules from PUBLIC_TEXT_DENY' % len(literal))
+    counts, history = read_baseline(baseline) if baseline else ({}, set())
     files = sorted(p for p in dist.rglob('*') if p.is_file() and p.suffix in TEXT)
+    served = {str(p.relative_to(dist)) for p in files}
+    bad = 0
+    for path in history:
+        if not owned(path):
+            print('::error::public-text baseline: history names %s, which this repository does not write' % path)
+            bad += 1
+    for (path, kind), count in sorted(counts.items()):
+        if owned(path) and path not in history:
+            print('::error::public-text baseline: %s is written here and may not have a count' % path)
+            bad += 1
+        if path not in served:
+            print('::error::public-text baseline: %s %s is stale; the site no longer serves %s' % (path, kind, path))
+            bad += 1
     findings = 0
     for path in files:
-        for number, kind in scan(path, rules):
-            print('::error::public text: %s:%d rule=%s' % (path.relative_to(dist), number, kind))
-            findings += 1
-    print('public text: %d served files read, %d findings' % (len(files), findings))
-    return 1 if findings else 0
+        rel = str(path.relative_to(dist))
+        found = scan(path, rules)
+        findings += len(found)
+        for kind in sorted({k for _, k in found} | {k for (p, k) in counts if p == rel}):
+            if kind in LITERAL and not literal_on:
+                continue
+            lines = [n for n, k in found if k == kind]
+            allowed = counts.get((rel, kind), 0)
+            if allowed == 0:
+                for n in lines:
+                    print('::error::public text: %s:%d rule=%s' % (rel, n, kind))
+                bad += len(lines)
+            elif len(lines) > allowed:
+                print('::error::public text: %s rule=%s has %d findings, its baseline %d' % (rel, kind, len(lines), allowed))
+                bad += 1
+            elif len(lines) < allowed:
+                print('::error::public text: %s rule=%s fell to %d from its baseline %d; lower the baseline' % (rel, kind, len(lines), allowed))
+                bad += 1
+    held = sum(v for (p, k), v in counts.items() if literal_on or k not in LITERAL)
+    print('public text: %d served files read, %d findings, %d held by the baseline, %d failing' % (
+        len(files), findings, held, bad))
+    return 1 if bad else 0
 
 
 if __name__ == '__main__':
