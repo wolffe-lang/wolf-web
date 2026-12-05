@@ -12,7 +12,10 @@ set -euo pipefail
 
 DOMAIN=lupp.us
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-WEBROOT=/var/www/$DOMAIN
+# DEPLOY_WEBROOT and DEPLOY_DRY_RUN=1 exist for a rehearsal on a CI runner:
+# the release is staged under another webroot and nothing is flipped, pruned
+# or probed. The host never sets either.
+WEBROOT=${DEPLOY_WEBROOT:-/var/www/$DOMAIN}
 STAMP=$(date +%Y-%m-%d-%H%M%S)
 
 cd "$ROOT"
@@ -53,6 +56,11 @@ test -w "$WEBROOT/releases" || {
 echo "▶ Stage release $STAMP"
 mkdir -p "$WEBROOT/releases/$STAMP"
 rsync -a --delete dist/ "$WEBROOT/releases/$STAMP/"
+
+if [[ "${DEPLOY_DRY_RUN:-0}" == "1" ]]; then
+  echo "▶ Dry run: staged at $WEBROOT/releases/$STAMP; nothing flipped, pruned or probed"
+  exit 0
+fi
 
 echo "▶ Flip 'current'"
 ln -nfs "$WEBROOT/releases/$STAMP" "$WEBROOT/current"
