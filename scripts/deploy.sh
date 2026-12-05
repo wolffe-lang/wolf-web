@@ -20,7 +20,37 @@ STAMP=$(date +%Y-%m-%d-%H%M%S)
 
 cd "$ROOT"
 
-if [[ "${SKIP_BUILD:-0}" != "1" ]]; then
+# The build CI checked, when the deploy job sends it (wolf-web#84). The key's
+# forced command sees the client's command line only as SSH_ORIGINAL_COMMAND,
+# `deploy sha256=<digest> commit=<sha>`, and the tarball arrives on stdin,
+# both carried through ci-deploy.sh's exec. The site then serves exactly what
+# CI checked, not a build of this machine's own. Without a digest (a deploy by
+# hand) the site is built here, as before.
+ARTIFACT_SHA=$(sed -n 's/.*sha256=\([0-9a-f]\{64\}\).*/\1/p' <<<"${SSH_ORIGINAL_COMMAND:-}")
+ARTIFACT_COMMIT=$(sed -n 's/.*commit=\([0-9a-f]\{40\}\).*/\1/p' <<<"${SSH_ORIGINAL_COMMAND:-}")
+if [[ -n "$ARTIFACT_SHA" ]]; then
+  incoming=$(mktemp -d)
+  trap 'rm -rf "$incoming"' EXIT
+  cat > "$incoming/site.tar.gz"
+  if command -v sha256sum >/dev/null; then
+    have=$(sha256sum "$incoming/site.tar.gz" | cut -c1-64)
+  else
+    have=$(shasum -a 256 "$incoming/site.tar.gz" | cut -c1-64)
+  fi
+  if [[ "$have" != "$ARTIFACT_SHA" ]]; then
+    echo "the build arrived with sha256 $have, not $ARTIFACT_SHA; refusing to deploy it" >&2
+    exit 1
+  fi
+  if [[ -n "$ARTIFACT_COMMIT" && "$(git rev-parse HEAD)" != "$ARTIFACT_COMMIT" ]]; then
+    echo "the build is of $ARTIFACT_COMMIT and trunk here is $(git rev-parse HEAD); refusing," >&2
+    echo "the next deploy carries trunk's own build" >&2
+    exit 1
+  fi
+  rm -rf dist
+  mkdir dist
+  tar -xzf "$incoming/site.tar.gz" -C dist
+  echo "▶ Using the build CI checked (sha256 ${ARTIFACT_SHA:0:12}, commit ${ARTIFACT_COMMIT:0:7}); not building here"
+elif [[ "${SKIP_BUILD:-0}" != "1" ]]; then
   echo "▶ Build"
   ./scripts/build.sh
 else
