@@ -23,10 +23,10 @@ pins and every allowlist entry names which one audits it:
     audited-at-lupin=0.1.26  re-read when the interpreter tags
 
 Keying every entry on the wolf pin — the only clock this file had through
-ww14 — meant a lupin-only bump re-read nothing, and lupin moves faster:
-0.1.20 → 0.1.26 across three wolf tags, covered by hand at ww11 and again
-at ww14. That is wolf-web#8's second half; the first is the literal regex
-below, which through ww14 saw only `v`-prefixed forms and so was blind to
+2026-09-03 — meant a lupin-only bump re-read nothing, and lupin moves faster:
+0.1.20 → 0.1.26 across three wolf tags, covered by hand at wolf-web#9 and again
+on 2026-09-03. That is wolf-web#8's second half; the first is the literal regex
+below, which through 2026-09-03 saw only `v`-prefixed forms and so was blind to
 `lupin 0.1.22` — the spelling the site uses everywhere else, since
 `lupin __LUPIN_VERSION__` stamps without a `v`. Both are closed here.
 
@@ -38,8 +38,8 @@ they get an entry, a count, and the clock whose checkout carries them.
      exemption is the third half's whole reason. `__WOLF_VERSION__ is a
      release about writing servers` cannot fossilize — but it is true of
      exactly one release, and when the stamp moves it renders with a new
-     number and is simply false, with nothing anywhere to notice. ww15
-     found two such sentences; ww16 found four more, three of them
+     number and is simply false, with nothing anywhere to notice. wolf-web#11
+     found two such sentences; wolf-web#12 found four more, three of them
      carrying no placeholder at all ("the release", "a release ago").
      So every placeholder occurrence is enumerated in
      scripts/stamp-allowlist.txt with a total and how many of them are
@@ -53,12 +53,12 @@ Roots other than site/, and the FROZEN class
 exactly as it does in check-counts.py. It exists for this repository's own
 CHANGELOG.md, which render-changelog.py turns into /changelog/site/ — served
 prose, every sentence of it a page a reader can load, and outside site/ so
-this walk had never read it (wolf-web#27). ww25 closed the count half of that
+this walk had never read it (wolf-web#27). wolf-web#29 closed the count half of that
 hole and left this one open, because a second root was not enough on its own:
 the entry grammar above makes the clock MANDATORY, so admitting the file would
 have put every literal in it on the wolf or lupin clock and reddened all of
-them at every release, for prose that cannot rot. `v0.2.4` in a ww12 entry is
-a fact about ww12.
+them at every release, for prose that cannot rot. `v0.2.4` in the 2026-09-02 entry is
+a fact about that day.
 
 So the grammar admits a third column in the clock's place:
 
@@ -66,7 +66,7 @@ So the grammar admits a third column in the clock's place:
     CHANGELOG.md            v0.2.9 2 frozen                   history, no clock
 
 `frozen` is `counted=0` spelled for literals — the idea count-allowlist.txt
-has carried since ww25 — and it means the same thing: a number no pin can
+has carried since wolf-web#29 — and it means the same thing: a number no pin can
 move, so it carries no clock and the audited-at branch below is skipped for
 it. Half two's re-read is not weakened by this, because `frozen` is admitted
 ONLY for a path given as an `--also` root. A site page is undated and living;
