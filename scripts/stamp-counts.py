@@ -9,11 +9,11 @@ programs are on the playground's menu, how many of the corpus's net programs
 the browser build declines. Those numbers were written by hand, and they are
 the same shape of claim as a file size or a version — nothing fails when the
 pin moves, they just quietly stop being true. One of them was: /play/ said
-TWELVE net programs from ww16 to ww18 while the corpus carried thirteen and
+TWELVE net programs from wolf-web#12 to wolf-web#16 while the corpus carried thirteen and
 then sixteen, and no gate anywhere could have noticed (wolf-web#17).
 
-So the derivable ones work the way sizes have worked since ww13 and versions
-since ww07: the page writes a placeholder and the build fills it in from the
+So the derivable ones work the way sizes have worked since wolf-web#10 and versions
+since 2026-08-31: the page writes a placeholder and the build fills it in from the
 pinned checkout or from the index the build itself produced.
 
     <dt><a href="/docs/diagnostics.md">Diagnostics</a> (__COUNT_diagnostics_digits__ codes)</dt>
@@ -37,7 +37,7 @@ document does in stamp-sizes.py.
 
 One source is not a file but a distance. /install/ and /play/ both say how far
 the interpreter's specification pin is from the commit the compiler was tagged
-at, and at ww20 that stopped being a number of releases: lupin 0.1.29 was built
+at, and at wolf-web#20 that stopped being a number of releases: lupin 0.1.29 was built
 to `e9a17cb`, a development revision of the compiler's trunk with no tag on it.
 A distance in commits is exactly the shape of claim this file exists for — a
 machine can measure it, and it changes at every bump — so `speccommits` counts
@@ -88,16 +88,16 @@ TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
 def word(n: int) -> str:
     """A count as the pages spell it in prose.
 
-    Through ww30 this stopped at 99 and its docstring said the pages used
+    Through wolf-web#47 this stopped at 99 and its docstring said the pages used
     digits beyond it. Nothing anywhere did: check-lag-phrases.py requires the
     distance on /install/ and /play/ to be the `__COUNT_speccommits_word__`
     stamp and refuses any other spelling, so the first count to cross a
-    hundred was a build failure and not a page in digits. ww31 is that count.
+    hundred was a build failure and not a page in digits. wolf-web#48 is that count.
     The compiler tagged 0.2.15 while the interpreter's pin stood still and the
     specification distance reached 234, which is the first three-digit number
     this site has had to say out loud. The style is the one the changelog
     already uses — "a hundred and thirty" — with the leading article spelled
-    as the digit's own word. ww46 crossed a thousand; use the same
+    as the digit's own word. wolf-web#66 crossed a thousand; use the same
     conjunction below a hundred and keep each larger group's own spelling.
     """
     if n < 0 or n > 999999:
