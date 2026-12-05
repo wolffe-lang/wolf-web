@@ -1,5 +1,9 @@
-/* The site's palette and Charter measure, with a quiet contents margin. */
-.std-reference { max-width: 50rem; padding-inline: 1rem; overflow-wrap: anywhere; }
+/* The site's palette and Charter measure, with a quiet contents margin: a
+ * 50rem column, centred under the site's masthead. */
+.std-reference { overflow-wrap: anywhere; }
+.std-reference > .std-head, .std-reference > #std-toc, .std-reference > main { max-width: 50rem; margin-inline: auto; padding-inline: 1rem; }
+.std-reference > .std-head { padding-top: 2rem; }
+.std-reference > main { padding-block: 0 3rem; }
 .std-reference [hidden] { display: none; }
 .std-reference :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .std-reference article { border-top: 1px solid var(--rule); padding-top: .4rem; margin-top: 2rem; }
@@ -8,7 +12,7 @@
 .std-reference .std-signature { white-space: pre-wrap; overflow-wrap: anywhere; }
 .std-tier { color: var(--muted); font-weight: normal; font-size: .85em; }
 .std-skip { position: absolute; top: -10rem; }
-.std-skip:focus { top: .25rem; background: var(--paper); }
+.std-skip:focus { top: .25rem; background: var(--paper); z-index: 12; }
 #std-toc { border-block: 1px solid var(--rule); padding-block: .5rem; }
 #std-toc h2 { margin-top: .5rem; }
 #std-toc ul { list-style: none; padding-left: 0; }
@@ -26,7 +30,9 @@
 .std-enhanced.std-open #std-toc { visibility: visible; transform: none; }
 .std-open { overflow: hidden; }
 @media (min-width: 75.001rem) {
-  .std-enhanced #std-toc { width: calc((100vw - 50rem) / 2); max-width: 22rem; visibility: visible; transform: none; }
+  .std-enhanced #std-toc { width: calc((100vw - 50rem) / 2); max-width: 22rem; visibility: visible; transform: none; padding-top: 4.5rem; }
+  /* The margin panel runs the page's height; the masthead stays over it. */
+  .std-enhanced .masthead { position: relative; z-index: 11; background: var(--paper); }
   .std-enhanced #std-toggle, .std-enhanced #std-close { display: none; }
 }
 @media print {
