@@ -2,7 +2,7 @@
  *
  * render-changelog.py turns CHANGELOG.md into /changelog/site/, so every
  * sentence in it is a page a reader can load — but both prose audits take
- * `site/` as their root and CHANGELOG.md is not under it (wolf-web#27). ww25
+ * `site/` as their root and CHANGELOG.md is not under it (wolf-web#27). wolf-web#29
  * closed the COUNT half with `--also` alone and measured why the version half
  * could not follow: 34 distinct literals across 153 mentions, all of them
  * history, against an entry grammar that made `audited-at-<project>=` a
@@ -51,7 +51,7 @@ function audit(args, cwd = root) {
 
 /** build.sh's invocation, against a CHANGELOG.md whose text `edit` rewrote. */
 function withEditedChangelog(edit) {
-  const dir = mkdtempSync(join(tmpdir(), "ww27-versions-"));
+  const dir = mkdtempSync(join(tmpdir(), "versions-"));
   try {
     writeFileSync(
       join(dir, "CHANGELOG.md"),
@@ -113,7 +113,7 @@ test("frozen is refused on a living site page", () => {
    * than on the frozen entry. The argument errors below are answered while the
    * arguments are read and stand on any checkout; this is not one of them. */
   if (!pinned) return noPins();
-  const dir = mkdtempSync(join(tmpdir(), "ww27-frozen-"));
+  const dir = mkdtempSync(join(tmpdir(), "frozen-"));
   try {
     writeFileSync(join(dir, "OTHER.md"), "nothing to see\n", "utf-8");
     const out = audit(["--also", join(dir, "OTHER.md")]);
