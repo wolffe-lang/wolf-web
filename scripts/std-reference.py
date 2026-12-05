@@ -133,12 +133,32 @@ def first_sentence(doc):
     return re.split(r'(?<=[.!?])\s+', text, maxsplit=1)[0]
 
 
+STD_PIN = 'crates/wolf_driver/STD-PIN'
+
+
+def shipped_std(compiler):
+    """The wolf-std commit the compiler's release archive ships.
+
+    A release names it in STD-PIN. The std's own `upstream` gitlink is a
+    different fact, the compiler that std was last tested against: 0.2.44
+    ships a std whose gitlink names 0.2.42. The reference describes what a
+    reader installs, so it is held to the release's own record.
+    """
+    shown = subprocess.run(['git', '-C', str(compiler), 'show', 'HEAD:' + STD_PIN],
+                           capture_output=True, text=True)
+    if shown.returncode != 0:
+        raise ValueError('the compiler pin has no %s, so it names no shipped std' % STD_PIN)
+    named = re.search(r'^wolf-std-commit\s*=\s*([0-9a-f]{40})\s*$', shown.stdout, re.M)
+    if not named:
+        raise ValueError('the compiler pin\'s %s names no shipped std' % STD_PIN)
+    return named[1]
+
+
 def extract(std, compiler):
     std_pin = git(std, 'rev-parse', 'HEAD')
     compiler_pin = git(compiler, 'rev-parse', 'HEAD')
-    std_compiler = git(std, 'ls-tree', 'HEAD', 'upstream').split()[2]
-    if std_compiler != compiler_pin:
-        raise ValueError('std toolchain pin differs from the site compiler pin')
+    if shipped_std(compiler) != std_pin:
+        raise ValueError('std pin differs from the std the advertised release ships (%s)' % STD_PIN)
     for path in (std, compiler):
         if git(path, 'status', '--porcelain', '--untracked-files=no'):
             raise ValueError('dirty reference input: %s' % path)

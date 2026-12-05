@@ -42,10 +42,14 @@ its missing outputs in `version.json`; it is not a complete release.
 
 ## Standard-library reference
 
-`upstream/wolf-std` is pinned alongside the compiler. Its own `upstream`
-gitlink must match `upstream/wolf-lang`; generation refuses a mismatched
-pair. Move these pins together at a site version bump, or on request,
-never by following a moving branch during the build.
+`upstream/wolf-std` is pinned alongside the compiler, at the commit the
+advertised release ships: the one the compiler's
+`crates/wolf_driver/STD-PIN` names. Generation refuses any other std, so the
+reference describes the library a reader installs. The std's own `upstream`
+gitlink, the compiler it was last tested against, is not consulted: a release
+can ship a std tested against an earlier one. Move these pins together at a
+site version bump, or on request, never by following a moving branch during
+the build.
 
 `scripts/std-reference.py` reads every public declaration and its doc
 comments, including member files, inherent methods and nested modules.

@@ -78,7 +78,7 @@ class Integration(unittest.TestCase):
             out.write_text(ref.json_text(self.data))
             failed = subprocess.run(['python3', str(ROOT / 'scripts/std-reference.py'), '--std', str(checkout), '--out', str(out), '--check'], capture_output=True, text=True)
             self.assertNotEqual(failed.returncode, 0)
-            self.assertRegex(failed.stderr, 'std reference drift|toolchain pin differs')
+            self.assertRegex(failed.stderr, 'std reference drift|std pin differs')
 
     def test_html_escaping(self):
         self.assertNotIn('<script>', renderer.prose('A <script>bad()</script>.'))
