@@ -6,3 +6,8 @@
 # COUNT is exact: a file that gains a hit or loses one fails until its line
 # says so. Only two reasons belong here: the rules' own definitions, and a
 # test that feeds a check a hit to watch it fail. Anything else is rewritten.
+
+scripts/check-public-text.py maintainer 1 the rules' own definition names the phrase it catches
+scripts/check-public-text.py planning-path 2 the rules' own definition names the markers it catches, in its docstring and its pattern
+tests/public_text_test.py planning-path 1 a test feeds the served-text check a planning path to watch it fail
+tests/public_text_test.py ruling-id 2 tests feed the served-text check numbered rulings to watch it fail and to hold a baseline count
