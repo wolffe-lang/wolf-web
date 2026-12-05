@@ -12,8 +12,8 @@
 #
 # The audit column names ITS OWN CLOCK. `audited-at-wolf=` is re-read when
 # the compiler tags; `audited-at-lupin=` when the interpreter does. Through
-# ww14 there was one clock, wolf's, so a lupin-only bump re-read nothing and
-# the lupin sentences below were covered by hand twice (ww11, ww14). That was
+# 2026-09-03 there was one clock, wolf's, so a lupin-only bump re-read nothing and
+# the lupin sentences below were covered by hand twice (wolf-web#9, 2026-09-03). That was
 # wolf-web#8's second half; its first was a regex that saw only `v`-prefixed
 # literals, which is why the lupin entries here were spelled `v0.1.22` on
 # purpose. Both are fixed, so they are spelled the way the site spells a
@@ -24,7 +24,7 @@
 # this file until the regex widened. It rides the clock of the checkout that
 # records it.
 #
-# BOTH clocks moved at ww20 for the first time since ww15 — wolf 0.2.8 -> 0.2.9
+# BOTH clocks moved at wolf-web#20 for the first time since wolf-web#11 — wolf 0.2.8 -> 0.2.9
 # and lupin 0.1.28 -> 0.1.29 in one bump — so every entry below reddened at
 # once and every one was re-read. Two sentences were false. /spec/'s
 # "at (the wolf stamp) it states when the syscall happens" was v0.2.8's os
@@ -32,17 +32,17 @@
 # release-bound paragraphs told v0.2.8's story and were rewritten for this
 # release's three rulings.
 #
-# ww21 moves the lupin clock alone (0.1.29 -> 0.1.30) and the wolf entries hold
+# wolf-web#21 moves the lupin clock alone (0.1.29 -> 0.1.30) and the wolf entries hold
 # untouched, which is what a per-clock audit column is for. The six lupin
 # entries were re-read: /play/'s five historical ones all held — the
 # `stdout_inline` story through 0.1.22 and 0.1.23, the net calls landing at
 # 0.1.28, and the byte cast ladder that 0.1.25 closed and that still exits 0
 # through the module this build publishes — and /install/'s freshness pair was
 # read live and moved. Both channels had already shipped 0.1.30 by the time the
-# pin landed here, which is the opposite of ww20's reading and exactly why it
+# pin landed here, which is the opposite of wolf-web#20's reading and exactly why it
 # is a literal.
 #
-# ww23 moves the lupin clock alone again (0.1.30 -> 0.1.31) and the wolf entries
+# wolf-web#23 moves the lupin clock alone again (0.1.30 -> 0.1.31) and the wolf entries
 # hold untouched. The five historical /play/ entries were re-read against the
 # module this build publishes: 0.1.22 and 0.1.23 are a `stdout_inline` that was
 # null on every trapping program and the defer disagreement that hid behind it,
@@ -61,7 +61,7 @@
 # so the entry goes with it. An allowlist line whose sentence has been deleted
 # is a count that can only drift.
 #
-# ww24 moves the WOLF clock alone (0.2.9 -> 0.2.10), the mirror image of the
+# wolf-web#25 moves the WOLF clock alone (0.2.9 -> 0.2.10), the mirror image of the
 # three passes before it: the eighteen wolf entries here — twenty-eight literal
 # mentions between them — reddened together, and the six lupin ones held
 # untouched. All eighteen were re-read and all eighteen stood, the freshness
@@ -299,11 +299,11 @@ spec/index.html v0.2.43 2 audited-at-wolf=0.2.44
 # CHANGELOG.md — this repository's own, rendered to /changelog/site/ and
 # therefore served prose, one `--also` root outside site/ (wolf-web#27).
 #
-# ww25 gave the COUNT audit its second root and left this half open, because
+# wolf-web#29 gave the COUNT audit its second root and left this half open, because
 # a second root alone was not enough: the entry grammar above made the clock
 # mandatory, so admitting this file would have put every literal in it on the
-# wolf or lupin clock and reddened all of them at every release. `v0.2.4` in a
-# ww12 entry is a fact about ww12; no later tag can make it false.
+# wolf or lupin clock and reddened all of them at every release. `v0.2.4` in the
+# 2026-09-02 entry is a fact about that day; no later tag can make it false.
 #
 # So they are `frozen`, which is `counted=0` in count-allowlist.txt spelled
 # for literals: a version no pin can move, carrying no clock, with the
@@ -314,8 +314,8 @@ spec/index.html v0.2.43 2 audited-at-wolf=0.2.44
 #
 # What these lines buy is not a re-read. It is that writing a version into a
 # served sentence costs one allowlist line, everywhere, which is the moment
-# its author has to check it — the same trade ww25 made for number words after
-# ww24 published three counts of its own allowlists with two of them wrong.
+# its author has to check it — the same trade wolf-web#29 made for number words after
+# wolf-web#25 published three counts of its own allowlists with two of them wrong.
 #
 # Thirty-eight distinct literals across 173 mentions at 701eb74, every one of
 # them history. The bare forms outnumber the `v`-prefixed ones because the
