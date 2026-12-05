@@ -1,4 +1,4 @@
-/* The book's scripts and styles carry the book's pin (ww35).
+/* The book's scripts and styles carry the book's pin (wolf-web#52).
  *
  * scripts/version-book-assets.py rewrites every same-origin `.js` and `.css`
  * reference in the book's pages to `?v=<pin>`, so a returning reader whose
@@ -7,9 +7,9 @@
  * carries — a page at the root, one a directory down, and the 404 page whose
  * links are absolute under /book/ — beside the shapes it must leave alone.
  *
- * ww36: `wolf-boot.js` is versioned like the rest. ww35 left it bare because
+ * wolf-web#53: `wolf-boot.js` is versioned like the rest. wolf-web#52 left it bare because
  * it read the book's root from its own `src` and a query emptied the root
- * (wolf-book#66); bs56 (`2dec44a`) cuts a query or fragment off the src first,
+ * (wolf-book#66); wolf-book#68 (`2dec44a`) cuts a query or fragment off the src first,
  * and the book is pinned past that, so the exemption has no reason left.
  */
 import { test } from "node:test";
@@ -24,7 +24,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const script = join(root, "scripts", "version-book-assets.py");
 
 function run(files, pin = "bd3484e") {
-  const dir = mkdtempSync(join(tmpdir(), "ww35-book-"));
+  const dir = mkdtempSync(join(tmpdir(), "book-"));
   try {
     for (const [name, body] of Object.entries(files)) {
       mkdirSync(dirname(join(dir, name)), { recursive: true });
