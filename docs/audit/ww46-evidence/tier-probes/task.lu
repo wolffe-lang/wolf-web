@@ -1,5 +1,0 @@
-fn main() {
-    scope s {
-        s.spawn(fn() { print("task") })
-    }
-}

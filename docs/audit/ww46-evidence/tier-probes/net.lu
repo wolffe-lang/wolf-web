@@ -1,5 +1,0 @@
-fn main() -> !int {
-    let l = net_listen("127.0.0.1:0")?
-    print("{l}")
-    0
-}
