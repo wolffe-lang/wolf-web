@@ -6,14 +6,14 @@
 /install/ and /play/ both name the specification revision lupin was built to —
 a seven-character sha, three times across the two pages — because a reader
 comparing the tab's answer with the compiler's needs to know which text each
-one read. That sha moves at every interpreter pin bump, and until ww22 it moved
+one read. That sha moves at every interpreter pin bump, and until wolf-web#22 it moved
 BY HAND. It is the one fact in the pin-lag paragraph no gate could hold: it is
 not a version, so scripts/check-version-prose.py cannot see it, and it is not a
-count, so scripts/check-counts.py cannot either. ww21 changed all three by hand
+count, so scripts/check-counts.py cannot either. wolf-web#21 changed all three by hand
 and wrote down that the next hole was this shape.
 
-So it works the way sizes have worked since ww13, versions since ww07 and
-counts since ww20: the page writes a placeholder and the build fills it in from
+So it works the way sizes have worked since wolf-web#10, versions since 2026-08-31 and
+counts since wolf-web#20: the page writes a placeholder and the build fills it in from
 the pins.
 
     was built to <code>__PIN_specrev_short__</code>, a development revision
