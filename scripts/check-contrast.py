@@ -5,10 +5,12 @@
 
 Reads the light tokens from the stylesheet's first `:root { … }` and the dark
 ones from the `:root` inside `@media (prefers-color-scheme: dark)`, and
-measures every pair the stylesheet puts together (WCAG 2 relative
-luminance). Text needs 4.5:1, body text 7:1; a focus ring, a caret or a
-state rule needs 3:1 against the ground it sits on. `--rule` draws hairlines
-that carry no meaning, and is held to nothing.
+measures every pair the site puts together (WCAG 2 relative luminance). The
+tokens live in site/shared.css, the block both sites share, so that is the
+file it reads unless told otherwise. Text needs 4.5:1, body text 7:1; a focus
+ring, a caret, a state rule or the rule beside a program needs 3:1 against the
+ground it sits on. `--rule` draws hairlines that carry no meaning, and is held
+to nothing.
 
 Prints the table, then `::error::contrast: …` for each pair below its floor.
 Exit status: 1 on a pair below its floor, 2 on a token the table names that
@@ -23,19 +25,22 @@ ROOT = Path(__file__).resolve().parents[1]
 # (foreground, ground, floor, where the stylesheet puts them together)
 PAIRS = [
     ('ink', 'paper', 7.0, 'body text'),
-    ('ink', 'code-bg', 7.0, 'code, buttons, the editor'),
-    ('muted', 'paper', 4.5, 'subtitles, asides, footers, index descriptions'),
-    ('muted', 'code-bg', 4.5, 'line numbers, verdict keys'),
+    ('ink', 'code', 7.0, 'code, buttons, the editor'),
+    ('muted', 'paper', 4.5, 'subtitles, notes, footers, index descriptions'),
+    ('muted', 'code', 4.5, 'line numbers, verdict keys'),
     ('link', 'paper', 4.5, 'links'),
-    ('link', 'code-bg', 4.5, 'links in banners'),
-    ('warn', 'paper', 4.5, 'a declined sample in a note'),
-    ('warn', 'code-bg', 4.5, 'warning output'),
-    ('bad', 'code-bg', 4.5, 'diagnostic output'),
-    ('link', 'paper', 3.0, 'focus ring'),
-    ('link', 'code-bg', 3.0, 'editor focus ring and carets'),
-    ('good', 'code-bg', 3.0, 'verdict rule: ok'),
-    ('warn', 'code-bg', 3.0, 'verdict and banner rule: declined'),
-    ('bad', 'code-bg', 3.0, 'verdict and banner rule: fault'),
+    ('link', 'code', 4.5, 'links in banners'),
+    ('ok', 'paper', 4.5, 'state text: available'),
+    ('warn', 'paper', 4.5, 'state text: prepared; a declined sample in a note'),
+    ('bad', 'paper', 4.5, 'state text: refused'),
+    ('warn', 'code', 4.5, 'warning output'),
+    ('bad', 'code', 4.5, 'diagnostic output'),
+    ('link', 'paper', 3.0, 'focus outline'),
+    ('link', 'code', 3.0, 'editor focus ring and carets'),
+    ('edge', 'paper', 3.0, 'the rule beside a program, table-head rule, button edge'),
+    ('ok', 'code', 3.0, 'verdict rule: ok'),
+    ('warn', 'code', 3.0, 'verdict and banner rule: declined'),
+    ('bad', 'code', 3.0, 'verdict and banner rule: fault'),
 ]
 
 
@@ -87,7 +92,10 @@ def check(css, out=print):
 
 
 def main(argv):
-    path = Path(argv[1]) if len(argv) > 1 else ROOT / 'site/style.css'
+    path = Path(argv[1]) if len(argv) > 1 else ROOT / 'site/shared.css'
+    if not path.is_file():
+        print('::error::contrast: %s is missing, so no token is measured' % path)
+        return 2
     code = check(path.read_text())
     print('contrast: %d pairs in two themes, %s' % (len(PAIRS), 'all at or above their floors' if code == 0 else 'not all held'))
     return code

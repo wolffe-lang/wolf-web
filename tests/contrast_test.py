@@ -1,5 +1,7 @@
 """The contrast check: its arithmetic, its parsing, and its floors."""
+import contextlib
 import importlib.util
+import io
 import unittest
 from pathlib import Path
 
@@ -8,11 +10,11 @@ spec = importlib.util.spec_from_file_location(
 check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check)
 
-SHEET = Path(__file__).resolve().parents[1] / 'site/style.css'
+SHEET = Path(__file__).resolve().parents[1] / 'site/shared.css'
 
 
-def sheet(muted_dark='#a09a92'):
-    """The site's stylesheet with the dark --muted token replaced."""
+def sheet(muted_dark='#aaa398'):
+    """The shared block with the dark --muted token replaced."""
     css = SHEET.read_text()
     light, dark = check.tokens(css)
     head, sep, tail = css.partition('@media (prefers-color-scheme: dark)')
@@ -27,7 +29,7 @@ class Contrast(unittest.TestCase):
 
     def test_both_themes_are_read(self):
         light, dark = check.tokens(SHEET.read_text())
-        for token in ('ink', 'paper', 'muted', 'link', 'code-bg', 'good', 'warn', 'bad'):
+        for token in ('ink', 'paper', 'muted', 'link', 'code', 'edge', 'ok', 'warn', 'bad'):
             self.assertIn(token, light)
             self.assertIn(token, dark)
         self.assertNotEqual(light['paper'], dark['paper'])
@@ -43,8 +45,15 @@ class Contrast(unittest.TestCase):
         self.assertTrue(failures)
         self.assertTrue(all('dark --muted' in l for l in failures), failures)
 
+    def test_a_missing_sheet_is_not_a_pass(self):
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            code = check.main(['check-contrast.py', str(SHEET.with_name('absent.css'))])
+        self.assertEqual(code, 2)
+        self.assertIn('is missing, so no token is measured', said.getvalue())
+
     def test_a_missing_token_is_not_a_pass(self):
-        css = SHEET.read_text().replace('--good:', '--gone:')
+        css = SHEET.read_text().replace('--ok:', '--gone:')
         lines = []
         self.assertEqual(check.check(css, lines.append), 2)
 
