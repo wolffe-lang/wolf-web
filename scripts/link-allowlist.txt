@@ -2,7 +2,7 @@
 # will remove it. A line is `<page> -> <href>`. This list ratchets down;
 # adding to it needs a reason and an issue number.
 #
-# It is empty, and has been since ww25. The last two rows were
+# It is empty, and has been since wolf-web#29. The last two rows were
 # wolffe-lang/wolf-book#1's — every book page linking a css/print.css the
 # render did not emit, and the duplicated first-chapter page linking up out of
 # its own tree — and the book's render lane took both fixes upstream
