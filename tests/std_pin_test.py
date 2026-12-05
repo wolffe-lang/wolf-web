@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('std_reference', ROOT / 'scripts/std-reference.py')
 ref = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ref)
+spec = importlib.util.spec_from_file_location('render_std', ROOT / 'scripts/render-std.py')
+renderer = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(renderer)
 
 WHO = ['-c', 'user.name=Std pin test', '-c', 'user.email=std-pin-test@example.invalid', '-c', 'commit.gpgsign=false']
 
@@ -76,6 +79,18 @@ class ShippedStd(unittest.TestCase):
             pair = Pair(temp, std_pin_file=False)
             with self.assertRaisesRegex(ValueError, 'names no shipped std'):
                 ref.extract(pair.std, pair.compiler)
+
+
+class PageNote(unittest.TestCase):
+    """The page says what the rule checked: which release ships this std, not that the std's
+    own toolchain pin is the site's compiler, which a release need not make true."""
+
+    def test_the_note_names_the_release_that_ships_the_std(self):
+        with tempfile.TemporaryDirectory() as temp:
+            pair = Pair(temp)
+            page = renderer.render(ref.extract(pair.std, pair.compiler))['index.html']
+            self.assertIn('the library wolf 0.2.2 ships', page)
+            self.assertNotIn('toolchain pin verified', page)
 
 
 if __name__ == '__main__':
