@@ -5,9 +5,11 @@
 
 The served-text check reads what the site serves. This one reads what the
 repository holds: every file `git ls-files` names under ROOT (by default the
-checkout this script is in), `.github/` and every suffix included. Each line
+checkout this script is in), `.github/` and every suffix included. Each file
 is held to the rules of scripts/check-public-text.py: the general rules
-always, and the literal rules (word, lane) when PUBLIC_TEXT_DENY is set.
+always, and the literal rules (word, lane) when PUBLIC_TEXT_DENY is set. The
+rules run over a file's whole text, so a phrase wrapped across two lines is
+found too, at the line where it starts.
 Without it the literal half prints `SKIP tracked-text-deny reason=no-list`,
 which is not a pass, and the general half still runs.
 
@@ -41,6 +43,7 @@ stale. Lines of the literal kinds are held only when PUBLIC_TEXT_DENY is set.
 Exit status: 1 on any finding, 2 on a malformed list or fixtures file, 0
 otherwise.
 """
+import bisect
 import importlib.util
 import os
 import subprocess
@@ -88,8 +91,8 @@ def tracked(root):
     return entries
 
 
-def lines_of(root, path, mode):
-    """The file's lines, or None when it is binary."""
+def text_of(root, path, mode):
+    """The file's text, or None when it is binary."""
     full = root / path
     if mode == '120000':
         data = os.readlink(full).encode('utf-8', 'surrogateescape')
@@ -98,9 +101,27 @@ def lines_of(root, path, mode):
     if b'\0' in data:
         return None
     try:
-        return data.decode('utf-8').splitlines()
+        return data.decode('utf-8')
     except UnicodeDecodeError:
         return None
+
+
+def scan(text, rules):
+    """Sorted (line, kind) pairs, one per line and kind. The rules run over the
+    whole text, so a phrase wrapped across two lines is found too, at the line
+    where it starts."""
+    starts = [0]
+    for i, ch in enumerate(text):
+        if ch == '\n':
+            starts.append(i + 1)
+    found = set()
+    for kind, pattern in rules:
+        for match in pattern.finditer(text):
+            at = match.start()
+            if text[at:at + 1] == '\n':
+                at += 1
+            found.add((bisect.bisect_right(starts, at), kind))
+    return sorted(found)
 
 
 def check(root, fixtures_path, environ, out=print):
@@ -135,13 +156,12 @@ def check(root, fixtures_path, environ, out=print):
         if mode == '160000':
             modules += 1
             continue
-        lines = lines_of(root, path, mode)
-        if lines is None:
+        text = text_of(root, path, mode)
+        if text is None:
             binary += 1
             continue
         read += 1
-        found = [(n, kind) for n, line in enumerate(lines, 1)
-                 for kind, pattern in rules if pattern.search(line)]
+        found = scan(text, rules)
         findings += len(found)
         for kind in sorted({k for _, k in found} | {k for (p, k) in fixtures if p == path}):
             if kind in LITERAL and not literal_on:
