@@ -55,7 +55,7 @@ import re
 import sys
 from pathlib import Path
 
-TEXT = {'.html', '.css', '.js', '.mjs', '.md', '.txt', '.json', '.ebnf', '.svg', '.xml'}
+TEXT = {'.html', '.css', '.js', '.mjs', '.md', '.txt', '.json', '.ebnf', '.svg', '.xml', '.lu'}
 
 # A whole word: not preceded or followed by a letter, digit or underscore.
 B, E = r'(?<![A-Za-z0-9_])', r'(?![A-Za-z0-9_])'

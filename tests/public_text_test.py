@@ -105,6 +105,11 @@ class PublicText(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertNotIn('q1', out.replace('line 1', ''))
 
+    def test_served_programs_are_read(self):
+        code, out = run({'play/samples/a.lu': '// from example-host\nfn main() {}\n'}, LIST)
+        self.assertEqual(code, 1)
+        self.assertIn('play/samples/a.lu:1 rule=word', out)
+
     def test_binary_files_are_not_read(self):
         code, out = run({'a.wasm': 'example-host\n', 'b.pdf': 'qz12\n'}, LIST)
         self.assertEqual(code, 0, out)
