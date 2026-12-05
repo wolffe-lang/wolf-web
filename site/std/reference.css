@@ -2,7 +2,7 @@
  * 50rem column, centred under the site's masthead. */
 .std-reference { overflow-wrap: anywhere; }
 .std-reference > .std-head, .std-reference > #std-toc, .std-reference > main { max-width: 50rem; margin-inline: auto; padding-inline: 1rem; }
-.std-reference > .std-head { padding-top: 2rem; }
+.std-reference > .std-head { padding-block: 2rem 1.5rem; }
 .std-reference > main { padding-block: 0 3rem; }
 .std-reference [hidden] { display: none; }
 .std-reference :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
