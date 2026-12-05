@@ -197,6 +197,30 @@ jobs:
           java -version
           VNU_JAR="$RUNNER_TEMP/vnu.jar" python3 scripts/check-html.py --require dist
 
+      # Every page outside the book wears the one masthead: site/_masthead.html
+      # byte for byte but for its single aria-current, which sits on the entry
+      # the page's path maps to (/404.html, served at any path, marks none),
+      # with the footer line every page shares, and /style.css by the content
+      # hash of the sheet this build serves.
+      - name: every page wears the one masthead
+        run: python3 scripts/check-masthead.py dist
+
+      # The look in a real browser, under the production headers and with
+      # scripts off: no page outside the book scrolls sideways at 360 or 1280
+      # px, and one Tab from the top shows the first link's focus outline.
+      - name: no page scrolls sideways, and focus shows
+        env:
+          CHROMIUM: google-chrome
+        run: node scripts/check-layout-browser.mjs dist
+
+      # The std gate once more, over the site this job built. The std job's
+      # copy serves site/style.css as written, without the shared block the
+      # build puts in; the contents panel has to work in the sheet readers get.
+      - name: std two hops over the built site
+        env:
+          CHROMIUM: google-chrome
+        run: node scripts/check-std-browser.mjs
+
       # The menu is a promise. collect-samples.py can only read the corpus
       # header, which is the COMPILER's claim about a program; this feeds
       # every listed program to the wasm module the build just published and
