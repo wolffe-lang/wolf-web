@@ -23,13 +23,13 @@ name: windows learner path
 # At v0.2.3 it flipped a second time, and this one retires a paragraph. The
 # s60b task layer serves `spawn`/scopes, channels and `os.signal` on this
 # host, so the twenty-one corpus rows that refused by construct name at
-# v0.2.2 are gone, and the three parity probes ww11 recorded weekly are
+# v0.2.2 are gone, and the three parity probes wolf-web#9 recorded weekly are
 # ASSERTED here rather than tabulated. What is left of the refusal story is
 # named rows, and the job holds every one: `wolf build --release` (the LLVM
 # tier, s60c) refuses by name, external `reload`/`upgrade` delivery has no
 # Windows analog — the self-raise the corpus witness uses works, and the
 # signal probe below is what proves it — the unix-domain family answers the
-# `unsupported` row (ww13), and at v0.2.5 two more join them: `reuse_port`
+# `unsupported` row (wolf-web#10), and at v0.2.5 two more join them: `reuse_port`
 # and a non-empty inherit set, both s137's, both measured below against
 # their own corpus witnesses. Five is what /install/ counts, so five is what
 # this job proves. The same step measures what s137 DOES serve here, because
@@ -75,25 +75,25 @@ jobs:
       # prose, so it is held here rather than trusted — both facts come out of
       # the two pinned CHANGELOGs, no tag objects needed.
       #
-      # Through ww13 this step accepted exactly ONE release of lag, because
+      # Through wolf-web#10 this step accepted exactly ONE release of lag, because
       # that is what the pages said. lupin 0.1.25 caught up — it was released
       # against pin `982f857`, wolf v0.2.4, the tag this site advertises — and
       # the step went red the way it was built to, which is how the sentence
-      # got rewritten instead of quietly becoming false. ww14 widened it to
+      # got rewritten instead of quietly becoming false. The 2026-09-03 update widened it to
       # ZERO OR ONE and had it decide which.
       #
-      # ww18 added the phrase for a gap of three and nothing else: v0.2.8
+      # wolf-web#16 added the phrase for a gap of three and nothing else: v0.2.8
       # tagged with lupin still at 0.1.27, the step stopped the job naming
       # the missing sentence, both paragraphs were written, and the phrase
       # went in the table after them. That is the order this is built for.
       #
-      # ww19 is the first zero this table has served, and the first time the
+      # wolf-web#18 is the first zero this table has served, and the first time the
       # step went red over the SOURCE of the number rather than the prose:
       # lupin 0.1.28 does not write "Released against pin", which is all the
       # old parser knew. The pin is read off the interpreter's own gitlink now
       # and the changelog only has to say which release that commit is.
       #
-      # ww20 went red over the source a SECOND time, and this one retires the
+      # wolf-web#20 went red over the source a SECOND time, and this one retires the
       # changelog as a source altogether. lupin 0.1.29 was built to `e9a17cb`,
       # which is not a release and never will be: it is a development revision
       # of the compiler's trunk, taken because the clauses that release mirrors
@@ -113,7 +113,7 @@ jobs:
       # beside the four gap phrases — and when the pin IS a tag, neither page
       # may say it. Same discipline, same both-directions shape.
       #
-      # ww17 retired the ceiling, because at wolf v0.2.7 the ceiling was
+      # wolf-web#15 retired the ceiling, because at wolf v0.2.7 the ceiling was
       # wrong rather than the world. That release is a pairing re-stamp and a
       # CI job; it moved no language surface, and the interpreter had no
       # reason to tag against it. So the compiler tagged twice (v0.2.6,
@@ -129,7 +129,7 @@ jobs:
       # sentence that happens to say "one release" (the packaging lag, say)
       # reds the job. Word around them; they are short on purpose.
       #
-      # ww22 holds the revision itself. The sha the interpreter was built to is
+      # wolf-web#22 holds the revision itself. The sha the interpreter was built to is
       # the last fact in that paragraph that was typed in by hand — it is no
       # version and no count, so both site audits are blind to it, and it was
       # rewritten three times across two pages at every bump. It is a
@@ -148,17 +148,17 @@ jobs:
       # the phrases for the other gaps to appear on NEITHER, so a paragraph
       # that was not rewritten reds by name.
       # THE PIN LAG. The rule this step enforces is unchanged and as old as
-      # ww13: /install/ and /play/ state how far the interpreter's
+      # wolf-web#10: /install/ and /play/ state how far the interpreter's
       # specification pin sits behind the compiler this site advertises, in a
       # closed set of four phrases, and a page must carry the one for the
-      # counted gap and none of the other three. What changed at ww28 is where
+      # counted gap and none of the other three. What changed at wolf-web#42 is where
       # it lives.
       #
       # It lived HERE, in PowerShell, on a runner nobody runs locally, in a job
       # the linux `CI` workflow does not depend on — and every other prose rule
       # this site has is a script under scripts/ that runs in build.sh and
       # therefore reds on the author's machine at the moment the sentence is
-      # written. At ww27 that cost a full round trip: a new /play/ paragraph
+      # written. At wolf-web#37 that cost a full round trip: a new /play/ paragraph
       # quoted the phrase for a gap of zero while the gap was one, the local
       # gauntlet was green twice, linux `CI` was green, and this job was the
       # only thing that saw it (wolf-web#38). At ww28b, with the check running
@@ -377,11 +377,11 @@ jobs:
           }
           ($md -join "`n") | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
 
-      # THE PARITY PROBES — spawn, channels, signals. ASSERTED (ww12).
+      # THE PARITY PROBES — spawn, channels, signals. ASSERTED (since 2026-09-02).
       #
       # These three corpus programs are the region the page's table USED to
       # call "refuses by name, exit 2": the task layer, channel transfer, and
-      # signal reception. ww11 landed this step with $assert = $false, so the
+      # signal reception. wolf-web#9 landed this step with $assert = $false, so the
       # runner recorded the "before" every week while the answer was still
       # trunk's; v0.2.3 tags s60b and the archive serves all three, so the
       # line below is $true and these are claims that can go red — exit 0,
@@ -555,7 +555,7 @@ jobs:
           [IO.File]::WriteAllText("$PWD\unix-probe\prog.lu", (@(
             'fn main() -> !int {',
             '    var served = true',
-            '    let s = net_listen_unix("ww13.sock") else |e| match e {',
+            '    let s = net_listen_unix("probe.sock") else |e| match e {',
             '        unsupported => {',
             '            served = false',
             '            0 - 1',
@@ -801,7 +801,7 @@ jobs:
           # "That leaves a folder holding wolf.exe, the C-import worker, the
           # runtime library wolf_rt.lib, the licenses and std/, the standard
           # library, with std/STD-REV naming the wolf-std commit it is."
-          # (ww41: the archive has carried std/ since v0.2.27, s204.)
+          # (wolf-web#60: the archive has carried std/ since v0.2.27, s204.)
           foreach ($f in @("wolf.exe", "wolf-cimport-worker.exe", "wolf_rt.lib", "LICENSE", "LICENSE-EXCEPTION", "std", "std\STD-REV")) {
             Claim "the archive carries $f" (Test-Path (Join-Path $env:WOLF_DIR $f)) "missing from $env:WOLF_DIR"
           }
