@@ -7,6 +7,11 @@
 #
 # Counts of the word and lane kinds are measured with the list the
 # PUBLIC_TEXT_DENY secret holds; they are held only when it is set.
+#
+# Measured over the full build at wolf 0.2.42's pins, and again at wolf 0.2.44's
+# (wolf-lang ee205c2, wolf-interp 2becebc, wolf-book 98006e3, wolf-std 20e8dab):
+# the compiler's changelog, /docs/diagnostics.md and four /spec/ files moved with
+# the pins, and no count did.
 
 history changelog/site/index.html through 2026-12-01
 
