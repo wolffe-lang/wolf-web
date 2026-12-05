@@ -43,7 +43,7 @@ menu entry that looks broken:
       the s40 time trio, which needs a clock the browser build cannot reach.
 
   corpus/os (random, signal, spawn), multi-file module programs
-      is18's os tiers decline in the browser the same way: no entropy
+      the interpreter's os tiers decline in the browser the same way: no entropy
       source, no signals, no processes to spawn. And a program whose D59
       module graph names sibling files (`resolve/`, `rows/propagate/`, the
       module-lint witnesses) reports `unsupported` from a stdin buffer,
@@ -120,7 +120,7 @@ the compiler on both the code and the site, so they are not partings any more.
 /play/ names the remaining pair in prose for that reason: at this pin the
 verdict table is empty and the parting count is not zero.
 
-The four refusals ww18 called over-determined came apart at ww19 and have
+The four refusals wolf-web#16 called over-determined came apart at wolf-web#18 and have
 stayed apart: `net_writev` and `net_nodelay` are in this interpreter,
 `fs_fstat` is declined in EVERY build of it including the terminal one, and
 all four answer `unsupported` in the tab on the tier alone. Reopening the pin
