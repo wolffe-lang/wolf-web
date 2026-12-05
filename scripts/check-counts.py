@@ -22,7 +22,7 @@ it has the same two halves:
 
 `counted=<n>` is the same idea as `bound=<n>` in stamp-allowlist.txt: how many
 of a file's occurrences state a number that a pin bump can still move. The
-rest are frozen — a historical measurement ("the page said twelve from ww16"),
+rest are frozen — a historical measurement ("the page said twelve from wolf-web#12"),
 a property of the language ("the low eight bits"), a quantity that measures no
 population at all ("twenty years", "six minutes apart") — and they stay true
 whatever the pins do, so they carry no clock. When `counted` is more than zero
@@ -57,7 +57,7 @@ Roots other than site/
 exists for this repository's own `CHANGELOG.md`, which `render-changelog.py`
 turns into `/changelog/site/` — served prose, every sentence of it a page a
 reader can load, and outside `site/` so this walk had never read it
-(wolf-web#27). ww24 wrote three numbers into its own entry, two of them wrong,
+(wolf-web#27). wolf-web#25 wrote three numbers into its own entry, two of them wrong,
 in a paragraph whose subject was the discipline of counting, and the build was
 green over it from the first commit to the last.
 
