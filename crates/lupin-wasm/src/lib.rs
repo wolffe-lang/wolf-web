@@ -54,7 +54,7 @@
 //! (`wolf_interp::attrs::build_target`, cargo's `TARGET`), and this module is
 //! built for `wasm32-unknown-unknown`, a target no `cfg` in the corpus names.
 //! Left alone, the tab dropped every gated definition and declined a program
-//! a terminal runs (wolf-web#55). Ruling #37 = B: every observation here runs
+//! a terminal runs (wolf-web#55). As decided there, every observation here runs
 //! under `with_build_target(BUNDLE_TARGET, …)`, so the tab reads `cfg` as
 //! `x86_64-unknown-linux-gnu`, the target lupin's own conformance bundle is
 //! observed as, and answers a `cfg`-gated program the way a typical x86-64
@@ -73,7 +73,7 @@ use wolf_interp::protocol::Verdict;
 /// buffer with no module graph, so the only spelling the invocation has.
 const DISPLAY: &str = "<stdin>";
 
-/// The target `cfg(target = "…")` reads in the tab (ruling #37 = B; see the
+/// The target `cfg(target = "…")` reads in the tab (decided on wolf-web#55; see the
 /// module docs): lupin's conformance-bundle target, not the wasm triple this
 /// module was compiled for.
 pub const TARGET: &str = wolf_interp::export::BUNDLE_TARGET;
@@ -241,7 +241,7 @@ fn exit_code(verdict: &Verdict) -> u8 {
 /// newline `eprintln!` adds, and nothing it would not write.
 ///
 /// The renderers doing the work are the interpreter's `render(source)` methods
-/// — is27 made `line:col` the human location grammar (`[conf.trap.render]`),
+/// — the interpreter made `line:col` the human location grammar (`[conf.trap.render]`),
 /// and `run_run` spells every fault line through them: a `Diag` as
 /// `CODE: message [clause] at line:col`, a `Trap` as `trap(kind): message
 /// [clause] at line:col` with its secondary span appended, a `UbFinding` as its
@@ -316,7 +316,7 @@ fn terminal_view(observation: &Observation, source: &str) -> Value {
         "trap": observation.trap.as_ref().map(trap_json),
         "ub": observation.ub.as_ref().map(ub_json),
         "unsupported": observation.reason,
-        // is03's leak assertion, and the region-forest invariant. Both are
+        // The interpreter's leak assertion, and the region-forest invariant. Both are
         // interpreter self-checks; a reader seeing either non-clean has found
         // a bug in lupin, and the page says so.
         "leaks": observation.leaks.len(),
@@ -465,7 +465,7 @@ mod tests {
         let observed = observe("fn main() -> int {\n    var d = 0\n    10 / d\n}\n");
         assert_eq!(observed["verdict"], "trap(div-zero)");
         assert_eq!(observed["exit"], 3);
-        // is27: the human line spells the location line:col, byte offsets
+        // The human line spells the location line:col (`[conf.trap.render]`); byte offsets
         // stay on the JSON span. Offset 37 is line 3 column 5.
         assert_eq!(
             observed["stderr"],
@@ -545,7 +545,7 @@ mod tests {
                             #[cfg(target = \"aarch64\")]\nfn arch_bits() -> int {\n    64\n}\n\n\
                             fn main() -> int {\n    print(\"{arch_bits()}\")\n    0\n}\n";
 
-    /// Ruling #37 = B (wolf-web#55). These run on the host, so the ambient
+    /// Decided on wolf-web#55. These run on the host, so the ambient
     /// target is set to the wasm triple the module is really built for; the
     /// bridge must read `cfg` as [`TARGET`] whatever the ambient one is. The
     /// wasm module itself is held by `tests/tab-target.test.mjs`.
