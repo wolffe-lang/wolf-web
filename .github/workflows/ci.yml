@@ -189,6 +189,17 @@ jobs:
           PUBLIC_TEXT_DENY: ${{ secrets.PUBLIC_TEXT_DENY }}
         run: python3 scripts/check-public-text.py --baseline scripts/public-text-baseline.txt dist
 
+      # The same rules over what the repository holds, not only what it
+      # serves: every tracked file, .github/ and every suffix included. A file
+      # that holds a hit on purpose (the rules' own text, or a test that feeds
+      # a check one) is named with its reason and an exact count in
+      # scripts/tracked-text-fixtures.txt. A finding names the file, the line
+      # and the rule, never the text that matched.
+      - name: the tracked text holds no internal names
+        env:
+          PUBLIC_TEXT_DENY: ${{ secrets.PUBLIC_TEXT_DENY }}
+        run: python3 scripts/check-tracked-text.py
+
       # Every page the site writes is valid HTML: the Nu checker, held to the
       # digest in scripts/vnu.txt, over dist/ but the book (mdBook's markup,
       # in the book's own theme). Errors fail; warnings are not read.
