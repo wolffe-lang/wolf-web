@@ -183,7 +183,7 @@ jobs:
       - name: the served text holds no internal names
         env:
           PUBLIC_TEXT_DENY: ${{ secrets.PUBLIC_TEXT_DENY }}
-        run: python3 scripts/check-public-text.py dist
+        run: python3 scripts/check-public-text.py --baseline scripts/public-text-baseline.txt dist
 
       # Every page the site writes is valid HTML: the Nu checker, held to the
       # digest in scripts/vnu.txt, over dist/ but the book (mdBook's markup,
