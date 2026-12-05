@@ -1,10 +1,10 @@
-/* Ruling #37 = B (wolf-web#55): the tab reads `cfg(target = …)` as
+/* Decided on wolf-web#55: the tab reads `cfg(target = …)` as
  * x86_64-unknown-linux-gnu.
  *
  * lupin evaluates `#[cfg(target = "…")]` against the target it was built
  * for (`wolf_interp::attrs::build_target`, cargo's TARGET). This module is
  * built for wasm32-unknown-unknown, which no `cfg` in the corpus names, so
- * before the ruling `corpus/grammar/cfg_target_arch.lu` — one function
+ * before that decision `corpus/grammar/cfg_target_arch.lu` — one function
  * defined twice, gated to `x86_64` and to `aarch64` — lost both definitions
  * and the tab answered `unsupported` ("`arch_bits` does not resolve") where
  * every compiler tier and lupin at a terminal print `64`. The bridge now runs
