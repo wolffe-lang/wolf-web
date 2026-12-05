@@ -75,6 +75,20 @@ class TrackedText(unittest.TestCase):
         code, out = run({'notes.txt': 'on %s today\n' % WORD})
         self.assertEqual(code, 0)
 
+    def test_a_path_is_held_too_and_printed_masked(self):
+        files = {'notes/%s-plan.txt' % LANE: 'fine\n', 'a/sprint' + 's/b.md': 'fine\n'}
+        code, out = run(files, LIST)
+        self.assertEqual(code, 1)
+        self.assertIn('::error::tracked text: notes/[lane]-plan.txt rule=lane (in the path)', out)
+        self.assertIn('::error::tracked text: a[planning-path]b.md rule=planning-path (in the path)', out)
+        for line in out:
+            self.assertNotIn(LANE, line)
+        code, out = run({'notes/%s-plan.txt' % LANE: 'fine\n'})
+        self.assertEqual(code, 0)
+        code, out = run({'notes/%s-plan.txt' % LANE: 'fine\n'}, LIST,
+                        fixtures='notes/%s-plan.txt lane 1 a fixture cannot hold a path\n' % LANE)
+        self.assertEqual(code, 1)
+
     def test_binary_files_and_submodules_are_counted_not_read(self):
         code, out = run({'a.png': b'\x89PNG\0' + RULING.encode(), 'b.bin': b'\xff\xfe' + KEEPER.encode()},
                         gitlink=True)
