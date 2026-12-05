@@ -1,0 +1,8 @@
+# Tracked files that hold a public-text hit on purpose, for
+# scripts/check-tracked-text.py. One line per file and rule kind:
+#
+#     PATH KIND COUNT REASON
+#
+# COUNT is exact: a file that gains a hit or loses one fails until its line
+# says so. Only two reasons belong here: the rules' own definitions, and a
+# test that feeds a check a hit to watch it fail. Anything else is rewritten.
