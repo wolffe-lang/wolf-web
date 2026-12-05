@@ -1190,8 +1190,8 @@ through, chapter 21 three of its five sections, part 5 six programs and a coda.
 
 ## Bump 3, the book — 2026-09-14
 
-The book's gitlink takes 119b269 — wolf-book#46, wolf-book#51, wolf-book#47 and the one-line fix the
-maintainer asked for. The compiler and the interpreter do not move, so the lag
+The book's gitlink takes 119b269 — wolf-book#46, wolf-book#51, wolf-book#47 and the one-line fix asked for
+in review. The compiler and the interpreter do not move, so the lag
 stays where the bump before left it.
 
 **§5.6 renders the `Num` alias as one code span again.** The source line
