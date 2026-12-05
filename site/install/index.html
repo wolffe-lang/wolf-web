@@ -184,7 +184,7 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   That is a development revision of the compiler's trunk rather than a
   release tag, a commit the compiler made after v0.2.36 and before v0.2.37,
   so the newest release whose text the interpreter carries whole is
-  six releases behind the compiler you are installing,
+  eight releases behind the compiler you are installing,
   __COUNT_speccommits_word__ commits back. lupin 0.1.60 moved its pin there,
   and every interpreter release since has kept it, mirroring instead what
   each compiler release added. That is the shape the gap had once before:
@@ -231,7 +231,7 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   <code>connect_within_refused.lu</code> dial with a budget, and the
   interpreter does not resolve <code>net_connect_within</code> yet: at a
   terminal each stops at that call, and the tab declines each earlier, at
-  its first socket. Two more wait on it, both the newest release's, and
+  its first socket. Two more wait on it, both v0.2.42's, and
   both ask the machine's name: <code>corpus/os/hostname_rows.lu</code> and
   <code>corpus/memory/region_os_hostname_charged.lu</code>. The interpreter
   does not resolve <code>os_hostname</code> yet, so at a terminal each
@@ -289,9 +289,15 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   were dropped, and the program was declined, naming the function that does
   not resolve (wolf-web#55).</p>
 
-  <p>The six releases since v0.2.36 brought 100 programs into the corpus's
+  <p>The eight releases since v0.2.36 brought 100 programs into the corpus's
   running set: 22 at v0.2.37, 16 at v0.2.38, 14 at v0.2.39, 1 at v0.2.40,
-  18 at v0.2.41 and 29 at v__WOLF_VERSION__. At a terminal, measured with the interpreter's macOS
+  18 at v0.2.41 and 29 at v0.2.42, and none at v0.2.43 or v__WOLF_VERSION__.
+  v0.2.43 lengthened two programs already in the running set,
+  <code>corpus/memory/read_lend_frame.lu</code> and
+  <code>read_lend_value_semantics.lu</code>, and both still print their
+  headers' lines in the tab and at a terminal; its new network calls have no
+  program in the corpus, and each, made alone, stops at the call in both
+  places, because the interpreter does not resolve it. At a terminal, measured with the interpreter's macOS
   arm64 release archive, 84 print what their headers say or trap as they
   say, and 15 are declined by name. The held-directory calls of
   <code>corpus/fs/at_rows.lu</code>, <code>link_at.lu</code>,
@@ -303,7 +309,7 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   <code>corpus/os/ready_rows.lu</code> are each answered for their shapes
   and declined where the call would reach the host; the three
   <code>corpus/net/connect_within_*.lu</code> programs stop at a call that
-  does not resolve, above, and so do the two of v__WOLF_VERSION__'s that ask the
+  does not resolve, above, and so do the two of v0.2.42's that ask the
   machine's name, <code>corpus/os/hostname_rows.lu</code> and
   <code>corpus/memory/region_os_hostname_charged.lu</code>, at
   <code>os_hostname</code>. In the tab 79 print what their headers say or
@@ -317,7 +323,7 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   page has no <code>uname</code> to read; and
   <code>corpus/lints/binder_variant_imported/main.lu</code> spans
   sibling files, which the tab, one buffer, cannot hold. The one left over
-  in both places is the reset program above. Of v__WOLF_VERSION__'s 29, the 27
+  in both places is the reset program above. Of v0.2.42's 29, the 27
   that run in both places are the programs whose <code>for</code> binding,
   <code>get</code>, slice, pool <code>init</code> or pushed value holds a
   value of its own, a <code>read</code> parameter taken apart by a pattern,
@@ -355,9 +361,10 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   (<code>[os.fs.path.domain]</code>), and the tab with the filesystem tier.
   <code>corpus/os/arg0.lu</code> and <code>args_bytes.lu</code> read the
   name a program was started by and its arguments as bytes, and that
-  release's <code>env_arg0</code> and <code>env_args_bytes</code> do not
-  resolve here or at a terminal: the interpreter's trunk reads them, for
-  its next release (wolf-interp#295). A variadic call, into C or to an
+  release's <code>env_arg0</code> and <code>env_args_bytes</code> did not
+  resolve under that interpreter, here or at a terminal; its next release
+  mirrored them (wolf-interp#295), and both print their headers' lines now,
+  in the tab and at a terminal. A variadic call, into C or to an
   exported definition, is declined by name in both places, naming the call;
   under lupin 0.1.56 the trailing <code>, ...</code> did not parse. The
   census counted verdicts; a second walk fed every running program in the
@@ -391,16 +398,19 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   <code>corpus/os/signal_reserved_rows.lu</code> is declined in the tab
   with the process tier and refused by name at a terminal, the signals a C
   library reserves being its own and the interpreter admitting no
-  <code>unsafe</code>; <code>corpus/os/core_limit_rows.lu</code> stops in
-  both places at <code>os_set_core_limit</code>, which does not resolve.
-  So does every call that release added, made alone, in the tab and at a
-  terminal: <code>fs_access</code>, <code>fs_lock</code>,
+  <code>unsafe</code>; <code>corpus/os/core_limit_rows.lu</code> stopped
+  in both places at <code>os_set_core_limit</code>, which did not resolve
+  when this page measured that release, and so did every call that release
+  added, made alone, in the tab and at a terminal: <code>fs_access</code>, <code>fs_lock</code>,
   <code>fs_unlock</code>, <code>fs_mkfifo</code>,
   <code>fs_set_nonblock</code>, <code>fs_write_some</code>,
   <code>fs_fstat_record</code>, <code>fs_adopt</code>,
   <code>os_core_limit</code>, <code>os_set_core_limit</code>,
-  <code>os_core_off</code>, <code>os_name</code> and <code>os_arch</code>
-  (wolf-interp#277, #278).</p>
+  <code>os_core_off</code>, <code>os_name</code> and <code>os_arch</code>.
+  A later interpreter release mirrored the core-limit calls, the two names
+  and the access check (wolf-interp#277, #278), and
+  <code>core_limit_rows.lu</code> prints its header's rows now, in the tab
+  and at a terminal.</p>
 
   <p>At v0.2.34's pin the release brought no program into the running set.
   It took one row out of <code>corpus/os/term_editor_rows.lu</code>, a
@@ -656,8 +666,9 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   the tab now and answers what the compiler answers; the <a href="/play/">playground</a>
   counts them exactly. No program that ran in the tab at an earlier pin has
   stopped. Of what the releases above add to the corpus, what does not run
-  here is declined by name: for the tab's own reasons, or, for the three
-  named above, until the interpreter mirrors the calls they make. The
+  here is declined by name: for the tab's own reasons, or, for the programs
+  named above that wait on the interpreter's next mirror, until it mirrors
+  the calls they make. The
   programs that run and part in their output are the tab's too, but for the
   two whose <code>assert</code> message the specification lets either
   implementation print.</p>
