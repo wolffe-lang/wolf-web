@@ -1,9 +1,8 @@
 # Served text this repository does not write, and the findings of
 # scripts/check-public-text.py in it, counted per served file and rule kind.
 # A count may only fall: a file that measures fewer findings fails until its
-# line is lowered in the same change. Text written here has no line, except
-# the site changelog's entries through the history date: old entries kept as
-# they were written. A newer entry is held in full.
+# line is lowered in the same change. Text written here has no line, the
+# site changelog included: every entry of it is held in full.
 #
 # Counts of the word and lane kinds are measured with the list the
 # PUBLIC_TEXT_DENY secret holds; they are held only when it is set.
@@ -12,8 +11,6 @@
 # (wolf-lang ee205c2, wolf-interp 2becebc, wolf-book 98006e3, wolf-std 20e8dab):
 # the compiler's changelog, /docs/diagnostics.md and four /spec/ files moved with
 # the pins, and no count did.
-
-history changelog/site/index.html through 2026-12-01
 
 book/404.html lane 2
 book/back/appendix-a.html lane 2
@@ -99,8 +96,6 @@ changelog/lupin/index.html lane 133
 changelog/lupin/index.html maintainer 10
 changelog/lupin/index.html ruling-id 36
 changelog/lupin/index.html word 5
-changelog/site/index.html lane 94
-changelog/site/index.html maintainer 1
 changelog/wolf/index.html lane 136
 changelog/wolf/index.html maintainer 39
 changelog/wolf/index.html planning-path 1
