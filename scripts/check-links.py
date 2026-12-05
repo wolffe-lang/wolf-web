@@ -4,14 +4,40 @@
 A relative href resolves against the directory of the file that
 contains it, not against the site root. Getting that wrong reports the
 book's own appendices as dead, which is how this script started.
+
+A fragment must resolve too: `#id`, on the same page or on the page a
+path names, needs an element with that id (or an anchor with that name)
+on its target. A fragment on a file that is not a page is not checked.
 """
+import html
 import os
 import re
+from urllib.parse import unquote
 import sys
 from pathlib import Path
 
 DIST = Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 HREF = re.compile(rb'(?:href|src)="([^"]+)"')
+IDS = re.compile(rb'<[A-Za-z][^>]*?\s(?:id|name)="([^"]+)"')
+_ids: dict = {}
+
+
+def ids_of(page: Path) -> set:
+    """Every id and anchor name on a page, read once."""
+    if page not in _ids:
+        _ids[page] = {html.unescape(m.decode("utf-8", "replace")) for m in IDS.findall(page.read_bytes())}
+    return _ids[page]
+
+
+def page_of(target: Path):
+    """The HTML page a resolved href lands on, or None for another file."""
+    if target.is_file():
+        return target if target.suffix == ".html" else None
+    if (target / "index.html").is_file():
+        return target / "index.html"
+    if target.with_suffix(".html").is_file():
+        return target.with_suffix(".html")
+    return None
 
 def resolves(target: Path) -> bool:
     return target.is_file() or (target / "index.html").is_file() or target.with_suffix(".html").is_file()
@@ -29,10 +55,15 @@ checked = 0
 for page in DIST.rglob("*.html"):
     for raw in HREF.findall(page.read_bytes()):
         href = raw.decode("utf-8", "replace")
-        if href.startswith(("http://", "https://", "//", "#", "mailto:", "data:")):
+        if href.startswith(("http://", "https://", "//", "mailto:", "data:")):
             continue
+        frag = unquote(href.split("#", 1)[1]) if "#" in href else ""
         path = href.split("#", 1)[0].split("?", 1)[0]
         if not path:
+            if frag and frag not in ids_of(page):
+                entry = f"{page.relative_to(DIST)} -> {href}"
+                if entry not in allow:
+                    dead.append(entry + " (no such id on the page)")
             continue
         base = DIST if path.startswith("/") else page.parent
         target = (base / path.lstrip("/")).resolve()
@@ -46,6 +77,12 @@ for page in DIST.rglob("*.html"):
             entry = f"{page.relative_to(DIST)} -> {href}"
             if entry not in allow:
                 dead.append(entry)
+        elif frag:
+            landing = page_of(target)
+            if landing is not None and frag not in ids_of(landing):
+                entry = f"{page.relative_to(DIST)} -> {href}"
+                if entry not in allow:
+                    dead.append(entry + " (no such id on the target)")
 
 for d in sorted(set(dead)):
     print(f"::error::dead link: {d}")
