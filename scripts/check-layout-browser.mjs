@@ -1,11 +1,14 @@
-/* layout-browser: every page outside the book, in a real browser, at a phone's
+/* layout-browser: every page the site writes, in a real browser, at a phone's
  * width and a desktop's.
  *
  *   CHROMIUM=google-chrome node scripts/check-layout-browser.mjs [DIST]
  *
  * Serves DIST (default dist/) under the production security headers read from
- * nginx/lupp.us.conf, as the std gate does, and loads each HTML page outside
- * /book/ with scripts off at 360 and 1280 CSS pixels. Holds two things:
+ * nginx/lupp.us.conf, as the std gate does, and loads each HTML page with
+ * scripts off at 360 and 1280 CSS pixels: every page but the book's and
+ * /docs/api/'s, which the site serves and does not write (mdBook's pages and
+ * the compiler's wolf doc sample, each in its own stylesheet; the same two
+ * trees scripts/site_chrome.py leaves alone). Holds two things:
  *
  *   - no sideways scroll: the document is no wider than the viewport;
  *   - a visible focus outline on the first link: one Tab key press from the
@@ -25,6 +28,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.resolve(process.argv[2] ?? path.join(root, "dist"));
 const WIDTHS = [360, 1280];
+const NOT_OURS = ["book/", "docs/api/"];
 const HEIGHT = 800;
 
 const conf = fs.readFileSync(path.join(root, "nginx/lupp.us.conf"), "utf8");
@@ -47,7 +51,7 @@ function walk(dir) {
 }
 const routes = walk(dist)
   .map(file => path.relative(dist, file).split(path.sep).join("/"))
-  .filter(rel => rel.split("/")[0] !== "book")
+  .filter(rel => !NOT_OURS.some(prefix => rel.startsWith(prefix)))
   .sort()
   .map(rel => rel === "index.html" ? "/" : rel.endsWith("/index.html") ? "/" + rel.slice(0, -"index.html".length) : "/" + rel);
 if (routes.length === 0) { console.log(`FAIL layout-browser: no pages under ${dist}`); process.exit(2); }
