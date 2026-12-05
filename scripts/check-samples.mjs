@@ -25,7 +25,7 @@
  * the note comes off because it has to rather than because someone
  * remembered.
  *
- * Since ww19 it holds a second claim, for the same reason and against the
+ * Since wolf-web#18 it holds a second claim, for the same reason and against the
  * same module. /play/ says how many of the corpus's net programs the browser
  * build declines, and that number was written by hand and wrong for two
  * releases (wolf-web#17). The number is a __COUNT_netprograms_ stamp now,
