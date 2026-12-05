@@ -1,7 +1,7 @@
 /* The revision gate: a sha in the site's prose is measured or it is refused.
  *
  * /install/ and /play/ name the specification revision the pinned interpreter
- * was built to. Through ww21 that sha was typed in by hand at every bump, held
+ * was built to. Through wolf-web#21 that sha was typed in by hand at every bump, held
  * by nothing — it is not a version and not a count, so neither site audit can
  * see it. scripts/stamp-revisions.py stamps it from the interpreter's gitlink
  * and refuses a revision written into a page.
@@ -27,7 +27,7 @@ const interp = join(root, "upstream", "wolf-interp");
 
 /** Run the stamper over a one-page dist/ holding `html`, and report. */
 function sweep(html) {
-  const dist = mkdtempSync(join(tmpdir(), "ww22-revisions-"));
+  const dist = mkdtempSync(join(tmpdir(), "revisions-"));
   try {
     mkdirSync(join(dist, "play"), { recursive: true });
     const page = join(dist, "play", "index.html");
