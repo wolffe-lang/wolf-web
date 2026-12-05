@@ -53,7 +53,7 @@ function gate(extra = []) {
 }
 
 function withWitnesses(witnesses) {
-  const dir = mkdtempSync(join(tmpdir(), "ww27-ahead-"));
+  const dir = mkdtempSync(join(tmpdir(), "ahead-"));
   const file = join(dir, "planted.json");
   try {
     writeFileSync(file, JSON.stringify({ witnesses }), "utf-8");
@@ -131,7 +131,7 @@ test("--witnesses naming a file that is not there is a refusal", () => {
 });
 
 test("a missing module is a refusal, not a silent pass", () => {
-  const done = spawnSync("node", [script, join(tmpdir(), "ww27-no-such-dist"), lang], {
+  const done = spawnSync("node", [script, join(tmpdir(), "ahead-no-such-dist"), lang], {
     cwd: root,
     encoding: "utf-8",
   });
