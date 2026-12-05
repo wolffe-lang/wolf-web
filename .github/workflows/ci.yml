@@ -226,7 +226,7 @@ jobs:
     runs-on: ubuntu-latest
     concurrency: {group: deploy-lupp-us, cancel-in-progress: false}
     steps:
-      - name: ssh to almanta and deploy trunk
+      - name: deploy trunk to the web host
         env:
           KEY: ${{ secrets.ALMANTA_DEPLOY_KEY }}
           HOST: ${{ secrets.ALMANTA_HOST }}
