@@ -74,7 +74,7 @@ test -d site || { echo "site/ is missing — nothing to serve" >&2; exit 1; }
 # entry in scripts/version-allowlist.txt. The prose fossilized at v0.1.0
 # once; this is what keeps the class at zero. It takes BOTH pinned
 # checkouts, because an entry names the clock that audits it and lupin
-# releases on its own (wolf-web#8). Since ww16 it also holds
+# releases on its own (wolf-web#8). Since wolf-web#12 it also holds
 # scripts/stamp-allowlist.txt: a placeholder cannot fossilize, but a
 # sentence built around one can be true of exactly the release it names
 # and false the moment the stamp moves, so the release-bound ones are
@@ -82,7 +82,7 @@ test -d site || { echo "site/ is missing — nothing to serve" >&2; exit 1; }
 #
 # `--also CHANGELOG.md` for the same reason the count audit takes it: this
 # repository's changelog renders to /changelog/site/, so it is served prose
-# living outside site/ where both audits root (wolf-web#27). ww25 closed the
+# living outside site/ where both audits root (wolf-web#27). wolf-web#29 closed the
 # count half; the version half needed a grammar change first, because the
 # entry grammar made the clock mandatory and a dated entry's `v0.2.4` cannot
 # rot. Those entries are `frozen` — no clock, no re-read — and what they buy
@@ -100,7 +100,7 @@ python3 scripts/check-version-prose.py --also CHANGELOG.md \
 #
 # `--also CHANGELOG.md` because this repository's own changelog renders to
 # /changelog/site/ and is therefore served prose, while living outside site/
-# where both audits root — so its numbers were held by nothing, and ww24's
+# where both audits root — so its numbers were held by nothing, and wolf-web#25's
 # entry went out stating three counts of its own allowlists, two of them wrong
 # (wolf-web#27). Its entries are frozen: a wave's measurement cannot be made
 # false by a later pin, so they carry no clock. The cost of writing a number
@@ -108,15 +108,15 @@ python3 scripts/check-version-prose.py --also CHANGELOG.md \
 python3 scripts/check-counts.py --also CHANGELOG.md \
   site upstream/wolf-lang upstream/wolf-interp upstream/wolf-book
 
-# And the third prose rule, which until ww28 was not one of these at all.
+# And the third prose rule, which until wolf-web#42 was not one of these at all.
 #
 # /install/ and /play/ state how far the interpreter's specification pin sits
 # behind the compiler this site advertises, in a CLOSED SET of four phrases,
 # and the page must carry the one for the counted gap and none of the other
-# three. That rule is as old as ww13 and it lived in PowerShell, inside the
+# three. That rule is as old as wolf-web#10 and it lived in PowerShell, inside the
 # `the specification pin lag the site records` step of
 # .github/workflows/windows.yml — on a runner nobody runs locally, in a job the
-# linux `CI` workflow does not depend on. At ww27 a new /play/ paragraph quoted
+# linux `CI` workflow does not depend on. At wolf-web#37 a new /play/ paragraph quoted
 # the phrase for a gap of zero while the gap was one: this gauntlet was green
 # twice, linux `CI` was green, and one Windows runner was the only thing in the
 # world that saw it (wolf-web#38).
@@ -162,7 +162,7 @@ python3 scripts/stamp-sizes.py "$DIST" upstream/wolf-lang
 # And the same rule for a revision. /install/ and /play/ name the specification
 # commit the pinned interpreter was built to, and that sha was rewritten by
 # hand at every interpreter bump: it is not a version, so the prose audit is
-# blind to it, and not a count, so the count audit is too — the hole ww21
+# blind to it, and not a count, so the count audit is too — the hole wolf-web#21
 # wrote down. It is stamped off the interpreter's own gitlink now, and the same
 # pass refuses a git revision typed into a page, including a correct one, which
 # is the kind that rots quietly. It runs here, while dist/ is the static site
@@ -190,9 +190,9 @@ if (cd upstream/wolf-book && cargo run -p xtask --quiet -- render web >/dev/null
   rsync -a upstream/wolf-book/target/render/web/ "$DIST/book/"
   echo "  book: $(find "$DIST/book" -name '*.html' | wc -l) pages"
   # mdBook names its scripts and styles the same at every render, so a
-  # returning reader's cached toc.js outlived the book it came from (ww35).
+  # returning reader's cached toc.js outlived the book it came from (wolf-web#52).
   # Each reference in the book's pages carries the book's pin from here on,
-  # wolf-boot.js's included since ww36 (it cuts the query off its own src
+  # wolf-boot.js's included since wolf-web#53 (it cuts the query off its own src
   # before reading the book's root, wolf-book#66); the script refuses a zero
   # and refuses any bare reference left behind.
   python3 scripts/version-book-assets.py "$DIST/book" \
@@ -375,7 +375,7 @@ done
 # The placeholder sweep above ran on site/ alone, before the book, the docs
 # and the changelog pages existed. A page generated AFTER it — the rendered
 # CHANGELOGs, most easily — can carry a live placeholder all the way to the
-# reader, and did: a ww12 changelog entry quoting `__WOLF_VERSION__` reached
+# reader, and did: the 2026-09-02 changelog entry quoting `__WOLF_VERSION__` reached
 # dist/ with the token intact, past a guard that had already run. Sweep the
 # finished tree, where every generated page is finally present.
 if grep -rl '__WOLF_VERSION__\|__LUPIN_VERSION__\|__KIB_\|__COUNT_\|__PIN_' "$DIST"; then
