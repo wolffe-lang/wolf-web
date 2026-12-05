@@ -20,6 +20,19 @@ at one set of pins, and no later pin can make that false. The audits are not
 asking you to re-read them. They are making you derive a number, and check a
 version, before you serve it.
 
+## The repository holds no internal names — 2026-12-05
+
+The served pages were already held to the public-text rules; the repository
+behind them was not, and its comments, notes, tests and this changelog named
+internal work items, hosts and numbered rulings. Those now name the pull
+request, the date or the role instead, every entry here keeps its heading,
+and the audit records that lived under `docs/audit/` leave the tree (the
+history keeps them). A new check reads every tracked file, `.github/` and
+every suffix included, and the paths themselves, with the same rules; a file
+that holds a hit on purpose, such as the rules' own definition, is named with
+its reason and an exact count. Like the served-text check, it names the file,
+the line and the kind of rule, never the text.
+
 ## The site you read is the build the checks ran over — 2026-12-05
 
 Until now the web host built the site again for itself before serving it, so
