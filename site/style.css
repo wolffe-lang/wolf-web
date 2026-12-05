@@ -34,6 +34,7 @@ main pre code { overflow-wrap: normal; }
 main > header.page { margin: 0 0 1.5rem; }
 h1 { font-size: 2.125rem; line-height: 1.2; margin: 0; letter-spacing: -0.005em; }
 .sub { color: var(--muted); margin: 0.35rem 0 0; }
+.sub { width: 30rem; }
 h2 {
   font-family: var(--mono);
   font-size: 0.8125rem;
