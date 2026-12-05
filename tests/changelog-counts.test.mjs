@@ -3,7 +3,7 @@
  * render-changelog.py turns CHANGELOG.md into /changelog/site/, so every
  * sentence in it is a page a reader can load — but both prose audits take
  * `site/` as their root and CHANGELOG.md is not under it, so its numbers were
- * held by nothing (wolf-web#27). ww24's own entry went out claiming three
+ * held by nothing (wolf-web#27). wolf-web#25's own entry went out claiming three
  * counts of its allowlists, two of them wrong, in a paragraph whose subject
  * was the discipline of counting, and the build was green over it from the
  * first commit to the last.
@@ -51,7 +51,7 @@ function audit(args) {
 
 /** build.sh's invocation, plus one more root holding `text`. */
 function withPlanted(text) {
-  const dir = mkdtempSync(join(tmpdir(), "ww25-counts-"));
+  const dir = mkdtempSync(join(tmpdir(), "counts-"));
   const file = join(dir, "PLANTED.md");
   try {
     writeFileSync(file, text, "utf-8");
