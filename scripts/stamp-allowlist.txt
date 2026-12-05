@@ -95,9 +95,21 @@
 # carries the four host archives and, beside them, the musl runtime, which
 # /install/ now names). /install/'s tap-and-AUR sentence was read live: both
 # channels carry 0.2.36 and 0.1.58.
-index.html __WOLF_VERSION__ 5 bound=3 audited-at-wolf=0.2.42
-install/index.html __WOLF_VERSION__ 14 bound=5 audited-at-wolf=0.2.42
+#
+# 0.2.44: the four wolf groups reddened and their fifteen release-bound sentences were re-read.
+# Six told 0.2.42's story under the stamp and now name v0.2.42 as a literal: /install/'s three
+# (the release's 29 arrivals, its two that ask the machine's name, and the 27 of them that run)
+# and /spec/'s memory, ABI and OS sentences, of which /spec/ lost three, so its total drops
+# 6 -> 3 and bound 6 -> 3. /install/ gained one bound stamp, the release that brought no program
+# into the running set beside v0.2.43; its total is 12 and bound 3. The others stood: the front
+# page's codename, arm-gate and four-archives sentences (the 0.2.44 arm run gate refuses native
+# and release by name, exit 2, and runs the checked tier; the release carries the four host
+# archives and the musl runtime), /install/'s four archives, /spec/'s `grammar/1` status, the
+# binding header 0.2.44 does not accept yet and 03's signal-wait clause, and /play/'s vintage
+# sentence. /install/'s tap-and-AUR sentence was read live: both channels carry 0.2.44 and 0.1.63.
+index.html __WOLF_VERSION__ 5 bound=3 audited-at-wolf=0.2.44
+install/index.html __WOLF_VERSION__ 12 bound=3 audited-at-wolf=0.2.44
 install/index.html __LUPIN_VERSION__ 8 bound=4 audited-at-lupin=0.1.63
-spec/index.html __WOLF_VERSION__ 6 bound=6 audited-at-wolf=0.2.42
-play/index.html __WOLF_VERSION__ 1 bound=1 audited-at-wolf=0.2.42
+spec/index.html __WOLF_VERSION__ 3 bound=3 audited-at-wolf=0.2.44
+play/index.html __WOLF_VERSION__ 1 bound=1 audited-at-wolf=0.2.44
 play/index.html __LUPIN_VERSION__ 1 bound=1 audited-at-lupin=0.1.63

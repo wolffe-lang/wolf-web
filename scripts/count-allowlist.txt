@@ -222,7 +222,7 @@ CHANGELOG.md Six 6 counted=0
 CHANGELOG.md Sixteen 1 counted=0
 CHANGELOG.md Thirteen 1 counted=0
 CHANGELOG.md Twenty 1 counted=0
-CHANGELOG.md eight 7 counted=0
+CHANGELOG.md eight 8 counted=0
 CHANGELOG.md eighteen 3 counted=0
 CHANGELOG.md eleven 1 counted=0
 CHANGELOG.md fifteen 6 counted=0
@@ -262,10 +262,10 @@ CHANGELOG.md Twenty-two 1 counted=0
 CHANGELOG.md sixty-one 1 counted=0
 CHANGELOG.md twenty-six 1 counted=0
 CHANGELOG.md Forty 1 counted=0
-index.html five 3 counted=3 audited-at-wolf=0.2.42
-index.html ten 1 counted=1 audited-at-wolf=0.2.42
+index.html five 3 counted=3 audited-at-wolf=0.2.44
+index.html ten 1 counted=1 audited-at-wolf=0.2.44
 index.html eighteen 1 counted=1 audited-at-book=98006e3
-index.html seven 1 counted=1 audited-at-wolf=0.2.42
+index.html seven 1 counted=1 audited-at-wolf=0.2.44
 index.html twenty 1 counted=0
 # At the 0.2.42 bump every wolf-clock count below was re-read against what it counts: the
 # AUR's packages (five, all at 0.2.42 or the interpreter's 0.1.63), the Windows job's five
@@ -276,7 +276,17 @@ index.html twenty 1 counted=0
 # the seven-character commit, docs/platforms.md's thirty-six rows (the file did not move)
 # and the history of v0.2.36's eight programs. /install/'s first `Five` left: the second
 # walk's five at v0.2.41's pin is history now, written `five` and frozen.
-install/index.html Five 1 counted=1 audited-at-wolf=0.2.42
+# At the 0.2.44 bump the same counts were re-read and held: the AUR's five packages (wolf-lang
+# and wolf-lang-bin at 0.2.44, lupin and lupin-bin at 0.1.63, and lobo-bin), the five named
+# Windows refusals and /install/'s five things a program can reach (0.2.43's network calls are
+# not ones a first program meets either), the ten combinators and docs/platforms.md's
+# thirty-six rows (neither file moved), the seven-character commit, and v0.2.36's eight
+# programs. The lag phrase moved from `six releases` to `eight releases`; it is held page-wide by
+# check-lag-phrases.py, so the two `six` it left on /install/ and the one on /play/ go, and the
+# `eight` it brings is frozen beside them. /play/'s gap of `eight steps` is counted; its `six
+# steps`, v0.2.42's six range programs and its fifteen for-binding programs are history now,
+# frozen.
+install/index.html Five 1 counted=1 audited-at-wolf=0.2.44
 install/index.html Six 1 counted=1 audited-at-lupin=0.1.63
 # r41q: the lag phrase is `one release` at 0.2.36 (lupin 0.1.58 is built to a
 # development revision past v0.2.35), so the lag's `eleven` left. The new
@@ -285,7 +295,7 @@ install/index.html Six 1 counted=1 audited-at-lupin=0.1.63
 # frozen. The new `six` is history: the v0.2.35 region programs that trapped
 # under lupin 0.1.56. `Nine` counts the programs the second walk found
 # answering differently under 0.1.56's module and 0.1.58's.
-install/index.html eight 3 counted=1 audited-at-wolf=0.2.42
+install/index.html eight 5 counted=1 audited-at-wolf=0.2.44
 install/index.html Nine 1 counted=1 audited-at-lupin=0.1.63
 # ww45: the lag phrase moved from `eight releases` to `nine releases`, so
 # /install/'s third `eight` left (the two left are the low eight bits of a
@@ -305,10 +315,10 @@ install/index.html Nine 1 counted=1 audited-at-lupin=0.1.63
 # lag and the releases since v0.2.36, both held by check-lag-phrases.py), so two `five` left and
 # two `six` arrived, frozen like the rest. The one `five` counted is the AUR's packages; the
 # other is the second walk's five at v0.2.41's pin, history.
-install/index.html five 2 counted=1 audited-at-wolf=0.2.42
-install/index.html six 4 counted=0
+install/index.html five 2 counted=1 audited-at-wolf=0.2.44
+install/index.html six 2 counted=0
 install/index.html sixteen 1 counted=0
-install/index.html thirty-six 2 counted=2 audited-at-wolf=0.2.42
+install/index.html thirty-six 2 counted=2 audited-at-wolf=0.2.44
 install/index.html twenty-one 1 counted=0
 # ww43: /play/'s second `six` is the lag phrase, held page-wide by
 # check-lag-phrases.py and not by this clock; the one counted here is the
@@ -317,8 +327,8 @@ install/index.html twenty-one 1 counted=0
 # frozen here. The three counted are the gap's six steps, the six release-tier range programs
 # the advertised release brought, and the six programs a release brought, as before. The
 # `fifteen` is the advertised release's for-binding programs.
-play/index.html six 4 counted=3 audited-at-wolf=0.2.42
-play/index.html fifteen 1 counted=1 audited-at-wolf=0.2.42
+play/index.html six 3 counted=1 audited-at-wolf=0.2.44
+play/index.html fifteen 1 counted=0
 play/index.html Twenty-two 1 counted=0
 play/index.html twenty-two 2 counted=0
 # ww47: os_random now reads OS entropy at a terminal, even with a schedule
@@ -349,10 +359,10 @@ play/index.html nine 2 counted=2 audited-at-lupin=0.1.63
 # programs the release install advertises brought; `Nine` the programs the
 # second walk found answering differently under the two modules. The new
 # `thirteen` is history: the calls v0.2.35 added, frozen beside ww19's.
-play/index.html eight 1 counted=1 audited-at-wolf=0.2.42
+play/index.html eight 3 counted=2 audited-at-wolf=0.2.44
 play/index.html thirteen 2 counted=0
 play/index.html twelve 1 counted=0
-spec/index.html ten 1 counted=1 audited-at-wolf=0.2.42
+spec/index.html ten 1 counted=1 audited-at-wolf=0.2.44
 # At the book bump 28103d9 -> 98006e3 (the book's move to wolf 0.2.42) the four book-clock
 # counts reddened and none had moved: that change touches chapters 1, 22, 27, 28 and 34, the
 # colophon and the solutions, and the eighteen cores (chapter 13), the chapters written through
