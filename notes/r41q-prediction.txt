@@ -1,9 +1,8 @@
-r41q — prediction for wolf-web before the pins move (2026-11-01)
+Prediction for wolf-web before the pins move (2026-11-01, wolf-web#74)
 
-Base: wolf-web trunk b5f5ac3d (ww50's record). Contract:
-wolf/sprints/release/r41q-the-app-pins.md (the site's pins to the published
-pair and the book's new trunk; a merge to trunk deploys lupp.us, and the PR
-states what the deploy changes). The live site read before the change
+Base: wolf-web trunk b5f5ac3d (wolf-web#73's record). The work: the
+site's pins to the published pair and the book's new trunk; a merge to trunk
+deploys lupp.us, and the PR states what the deploy changes. The live site read before the change
 (curl -sS https://lupp.us/version.json, 2026-11-01T20:39Z):
   built 2026-10-25T22:06:56Z, lupin 0.1.56,
   pins wolf-lang cf0c13d, wolf-interp 28547b4, wolf-book 591cd5d,
@@ -15,9 +14,9 @@ The pins, each read twice:
   upstream/wolf-book   591cd5d -> 64bb3c76 (r41q's wolf-book#100 head: the
                        book's trunk once it merges by fast-forward; if the
                        book's merge head differs, this pin moves to it first)
-  upstream/wolf-std    5f49efd -> dee6206f (wolf-std trunk after sc75; its
+  upstream/wolf-std    5f49efd -> dee6206f (wolf-std trunk after wolf-std#110; its
                        own compiler gitlink is 5adf3d91, the pairing the std
-                       reference requires, R-ww50-4)
+                       reference requires, as wolf-web#73 set out)
 
 Predicted, per page:
 - version.json after the deploy: lupin "0.1.58"; pins wolf-lang "5adf3d9",
@@ -40,12 +39,12 @@ Predicted, per page:
   audited-at-lupin=0.1.56, each sentence re-read; count-allowlist.txt and
   stamp-allowlist.txt entries as their checks demand at the new pins.
 - /play/: lupin 0.1.58 compiled to wasm; its tier count and entropy
-  sentences re-read against the new interpreter (ww47's shape).
+  sentences re-read against the new interpreter (wolf-web#69's shape).
 - The book: the web edition and the PDF at 64bb3c76 (the 0.2.36 consoles,
   Appendix A's variadic params rule, Appendix C's 192 codes).
-- The std reference at dee6206f: what sc75 added since 5f49efd.
+- The std reference at dee6206f: what wolf-std#110 added since 5f49efd.
 
-How it is checked: build.sh at trunk and at the head on hasu, wasm and PDF
+How it is checked: build.sh at trunk and at the head on a build host, wasm and PDF
 waived by name (CI builds both), dist/ diffed text for text; the head's
 own CI run builds everything with nothing waived. Never a deploy: the
 orchestrator merges, the deploy job runs, and the live site is read back.
