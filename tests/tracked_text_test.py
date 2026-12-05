@@ -62,6 +62,14 @@ class TrackedText(unittest.TestCase):
         self.assertIn('::error::tracked text: scripts/a.py:1 rule=maintainer', out)
         self.assertIn('::error::tracked text: scripts/b.sh:1 rule=planning-path', out)
 
+    def test_a_phrase_wrapped_across_two_lines_is_found_where_it_starts(self):
+        wrapped = KEEPER.replace(' ', '\n', 1)
+        code, out = run({'CHANGELOG.md': 'one\nfix for ' + wrapped + '\nthree\n'})
+        self.assertEqual(code, 1)
+        self.assertIn('::error::tracked text: CHANGELOG.md:2 rule=maintainer', out)
+        code, out = run({'a.md': 'x\n' + PLANNING + '\n'})
+        self.assertIn('::error::tracked text: a.md:2 rule=planning-path', out)
+
     def test_the_literal_rules_name_the_kind_and_never_the_text(self):
         code, out = run({'notes.txt': 'on %s today\nlane %s\n' % (WORD, LANE)}, LIST)
         self.assertEqual(code, 1)
