@@ -168,6 +168,17 @@ jobs:
           python3 scripts/std-reference.py --check
           python3 scripts/render-std.py dist/std/reference.json dist/std --check
 
+      # Nothing the site serves may name an internal work item, a host, a
+      # private repository, a numbered ruling or a planning path. The literal
+      # names come from a repository secret that no tracked file holds; without
+      # it that half prints SKIP, which is not a pass, and the general rules
+      # still run. A finding names the file, the line and the rule, never the
+      # text that matched.
+      - name: the served text holds no internal names
+        env:
+          PUBLIC_TEXT_DENY: ${{ secrets.PUBLIC_TEXT_DENY }}
+        run: python3 scripts/check-public-text.py dist
+
       # The menu is a promise. collect-samples.py can only read the corpus
       # header, which is the COMPILER's claim about a program; this feeds
       # every listed program to the wasm module the build just published and
