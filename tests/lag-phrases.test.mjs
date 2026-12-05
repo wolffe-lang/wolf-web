@@ -1,13 +1,13 @@
 /* The lag-phrase gate: the rule that lived on one runner now reds here.
  *
- * /install/ and /play/ are held to a CLOSED SET of phrases (eleven since ww46) for the
+ * /install/ and /play/ are held to a CLOSED SET of phrases (eleven since wolf-web#66) for the
  * counted distance between the compiler this site advertises and the
  * specification the pinned interpreter was built to. The rule is correct and
- * has been since ww13 — and until now it lived only in PowerShell, inside
+ * has been since wolf-web#10 — and until now it lived only in PowerShell, inside
  * `.github/workflows/windows.yml`, in a job the linux `CI` workflow does not
  * depend on and no local gauntlet reproduced (wolf-web#38).
  *
- * THE WITNESS IS ww27's OWN PARAGRAPH. PR #37 added a sentence to /play/ that
+ * THE WITNESS IS wolf-web#37's OWN PARAGRAPH. That PR added a sentence to /play/ that
  * quoted the phrase for a gap of zero while the gap was one. The local
  * gauntlet was green (eleven gates, exit 0, twice), the linux `CI` workflow
  * was green, and `windows learner path` was the only thing that refused it.
@@ -38,7 +38,7 @@ function noPins() {
 
 /** Run the check over a copy of site/ that `edit` rewrote. */
 function withSite(edit) {
-  const dir = mkdtempSync(join(tmpdir(), "ww28-lag-"));
+  const dir = mkdtempSync(join(tmpdir(), "lag-"));
   try {
     cpSync(join(root, "site"), dir, { recursive: true });
     for (const rel of ["install/index.html", "play/index.html"]) {
@@ -55,11 +55,11 @@ function withSite(edit) {
 
 /* What the check itself measured at these pins. Every test below that needs
  * a phrase or a distance asks for it rather than spelling it: the answers
- * move at every interpreter bump — the gap was one at ww27 and is zero the
+ * move at every interpreter bump — the gap was one at wolf-web#37 and is zero the
  * moment lupin's pin catches the compiler's — and a test that hardcoded
  * "one release" would be the same fossil the check exists to refuse. */
 function measured() {
-  const dir = mkdtempSync(join(tmpdir(), "ww28-lag-facts-"));
+  const dir = mkdtempSync(join(tmpdir(), "lag-facts-"));
   try {
     cpSync(join(root, "site"), dir, { recursive: true });
     const done = spawnSync("python3", [script, dir, lang, interp, "--json"], {
@@ -89,7 +89,7 @@ function phrases() {
   return set;
 }
 
-test("ww27's own paragraph reds — the phrase for another gap, quoted", () => {
+test("wolf-web#37's own paragraph reds — the phrase for another gap, quoted", () => {
   if (!pinned) return noPins();
   const f = measured();
   if (!f) return noPins();
@@ -99,14 +99,14 @@ test("ww27's own paragraph reds — the phrase for another gap, quoted", () => {
    * left unrewritten is indistinguishable from one by any test a machine can
    * apply.
    *
-   * ww27 quoted the phrase for a gap of ZERO while the gap was one. This test
+   * wolf-web#37 quoted the phrase for a gap of ZERO while the gap was one. This test
    * was first written with that phrase typed in, and it held at every pin
    * where the gap was one — then lupin 0.1.36 caught the compiler's tag, the
    * gap became zero, `the same commit` became the phrase the page OWNS, the
    * check correctly accepted the planted sentence, and the test went red
    * (ww29a). The fossil the check exists to refuse, inside its own witness.
    * So the quoted phrase is now the one for a gap the measurement does NOT
-   * own: ww27's own when the gap is not zero, and the next one up when it is. */
+   * own: wolf-web#37's own when the gap is not zero, and the next one up when it is. */
   const set = phrases();
   const other = f.gap === 0 ? set[1] : set[0];
   assert.ok(other && other !== f.phrase, "a phrase for another gap exists");
@@ -185,7 +185,7 @@ test("no arguments is a usage error, on any checkout", () => {
   assert.match(done.stderr, /usage/);
 });
 
-/* ww41. The gap reached four (lupin 0.1.51 kept the v0.2.24 pin through
+/* wolf-web#60. The gap reached four (lupin 0.1.51 kept the v0.2.24 pin through
  * 0.2.27 and 0.2.28), past the end of the closed set, and the check refused
  * by name as it should. The set grows one entry at a time, after the pages'
  * sentences are written; a hole in it would make a gap the check can name
