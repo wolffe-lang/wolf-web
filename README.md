@@ -54,9 +54,8 @@ the build.
 `scripts/std-reference.py` reads every public declaration and its doc
 comments, including member files, inherent methods and nested modules.
 It writes `dist/std/reference.json` with signatures, tiers, source paths
-and line numbers. It does not compile the library: the displayed toolchain
-verification is the paired pin, and each module documents its execution
-posture. The pinned `wolf doc --json` omits inherent methods and unimported
+and line numbers. It does not compile the library: each page names the
+release that ships it, and each module documents its execution posture. The pinned `wolf doc --json` omits inherent methods and unimported
 nested modules, and does not provide source positions (wolf-lang#968 tracks
 the installed-toolchain std documentation door).
 
