@@ -129,7 +129,7 @@
   __LUPIN_VERSION__, was built to <code>__PIN_specrev_short__</code>, which is
   a development revision of the compiler's trunk and not a release tag, a
   commit the compiler made after v0.2.36 and before v0.2.37. So the newest
-  release whose text this tab reads whole is six releases behind the one
+  release whose text this tab reads whole is eight releases behind the one
   <a href="/install/">install</a> advertises,
   __COUNT_speccommits_word__ commits of the compiler's own history back.
   lupin 0.1.60 moved the pin there, and each interpreter release since has
@@ -183,9 +183,10 @@
   release, so the gap was the single step again at v0.2.36's pin — and now
   the compiler tagging five times more while the mirror released beside it
   each time, every time on a revision short of the first of those tags, so
-  the gap was five steps at v0.2.41's pin — and now the compiler tagging once
-  more with no mirror release at all, so the gap this page shows is six
-  steps. The two
+  the gap was five steps at v0.2.41's pin — and then the compiler tagging
+  once more with no mirror release at all, so it was six steps at v0.2.42's
+  — and now the compiler tagging twice more, again with no mirror release,
+  so the gap this page shows is eight steps. The two
   implementations tag on their own schedules and the interpreter follows the compiler, so a gap opens at every compiler release
   and closes when the mirror catches up. A program that answers differently
   here from a __WOLF_VERSION__ you download today may be a disagreement about
@@ -215,7 +216,7 @@
   <code>connect_within_refused.lu</code>, whose
   <code>net_connect_within</code>, v0.2.41's dial with a budget,
   does not resolve at a terminal yet, and which the tab declines earlier,
-  at the first socket; and two of the newest release's, which ask the name
+  at the first socket; and two of v0.2.42's, which ask the name
   of the machine, <code>corpus/os/hostname_rows.lu</code> and
   <code>corpus/memory/region_os_hostname_charged.lu</code>, whose
   <code>os_hostname</code> does not resolve at a terminal yet, and which
@@ -318,10 +319,23 @@
   row as open (wolf-interp#176). This interpreter reads the row as the
   specification makes it and prints what the compiler prints.</p>
 
-  <p><strong>The compiler's newest call does not resolve here yet.</strong>
-  The release <a href="/install/">install</a> advertises brought 29
-  programs into the corpus's running set, and 27 of them run here and print
-  their headers' lines, or trap as their headers say: the fifteen
+  <p><strong>The compiler's newest calls do not resolve here yet.</strong>
+  The release <a href="/install/">install</a> advertises brought no program
+  into the corpus's running set, and neither did v0.2.43. That release added
+  one program the compiler refuses, a struct lent for a call and handed
+  <code>mut</code> in the same call (E1002), and lengthened two that run
+  here, <code>corpus/memory/read_lend_frame.lu</code> and
+  <code>read_lend_value_semantics.lu</code>, with calls that pass a struct
+  by value after another argument's <code>||</code>; both still print their
+  headers' lines, here and at a terminal. Its network calls,
+  <code>net_resolve</code>, <code>net_resolve_until</code>,
+  <code>net_connect_addrs_within</code>, <code>net_connect_addrs_until</code>,
+  <code>net_read_bytes_until</code> and <code>net_write_bytes_until</code>,
+  have no program in the corpus yet; made alone, each is declined here,
+  named as a call that does not resolve, and at a terminal each stops at
+  that call the same way. v0.2.42 brought 29 programs into the corpus's
+  running set, and 27 of them run here and print their headers' lines, or
+  trap as their headers say: the fifteen
   <code>corpus/memory/for_binding_*.lu</code> programs, whose binding holds a
   value of its own, the programs whose <code>get</code>, <code>first</code>,
   <code>last</code>, slice, pool <code>init</code>, enum <code>copy</code>
@@ -669,13 +683,15 @@
   Money</code> — an interpreter honestly behind a clause it had not mirrored
   yet, which is a thing that ends. It ended here. The distinction is the
   reason a reader can tell, from the same word, which refusals are worth
-  waiting on. Among the programs you can run, the tab has three of the
-  second kind at these pins, and two of them have their mirror written:
-  <code>corpus/os/arg0.lu</code> and <code>args_bytes.lu</code> answer that
-  <code>env_arg0</code> and <code>env_args_bytes</code> do not resolve, and
-  the interpreter's trunk reads them for its next release;
-  <code>corpus/os/core_limit_rows.lu</code> answers the same of
-  <code>os_set_core_limit</code>. The other declines named above are the
+  waiting on. Among the programs you can run, the tab shows none of the
+  second kind at these pins. The ones that wait on the interpreter's next
+  mirror, the three that dial with a budget and the two that ask the
+  machine's name, are declined here before they reach the call it has not
+  mirrored, at the first socket and at <code>os_name</code>, for the tab's
+  reasons; at a terminal each stops at that call. The three that showed it
+  at v0.2.36's pin, <code>corpus/os/arg0.lu</code>, <code>args_bytes.lu</code>
+  and <code>core_limit_rows.lu</code>, had their mirror released, and run.
+  The other declines named above are the
   whole-struct stores, which the interpreter declines as the compiler's
   checked machine does, and the link symbol and the C call, which an
   interpreter has no link or C ABI to serve, and neither is waiting on a
