@@ -282,6 +282,11 @@ jobs:
             ./scripts/deploy.sh < "$RUNNER_TEMP/site.tar.gz"
           python3 scripts/check-deployed.py "$(ls -d "$RUNNER_TEMP"/webroot/releases/*/)" "$RUNNER_TEMP/checked"
 
+      # On a trunk push the same tarball is what the deploy job ships.
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/trunk' && github.event_name == 'push'
+        with: {name: site, path: "${{ runner.temp }}/site.tar.gz", retention-days: 7, if-no-files-found: error}
+
   deploy:
     name: deploy to lupp.us
     needs: [build, std-reference]
@@ -289,6 +294,11 @@ jobs:
     runs-on: ubuntu-latest
     concurrency: {group: deploy-lupp-us, cancel-in-progress: false}
     steps:
+      - uses: actions/checkout@v5
+      # The build job's checked dist/, packed; the host publishes it as it is
+      # rather than building one of its own (wolf-web#84).
+      - uses: actions/download-artifact@v4
+        with: {name: site, path: "${{ runner.temp }}/site"}
       - name: deploy trunk to the web host
         env:
           KEY: ${{ secrets.ALMANTA_DEPLOY_KEY }}
@@ -302,6 +312,17 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
           ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          # The key is restricted to scripts/ci-deploy.sh on the server, so
-          # this command string is ignored; it is here for the log.
-          ssh -i ~/.ssh/deploy -o BatchMode=yes "$USER@$HOST" deploy
+          # The key is restricted to scripts/ci-deploy.sh on the server. This
+          # command line reaches it only as SSH_ORIGINAL_COMMAND, from which
+          # scripts/deploy.sh reads the tarball's digest and commit; the
+          # tarball itself goes on stdin.
+          digest=$(sha256sum "$RUNNER_TEMP/site/site.tar.gz" | cut -c1-64)
+          ssh -i ~/.ssh/deploy -o BatchMode=yes "$USER@$HOST" "deploy sha256=$digest commit=$GITHUB_SHA" \
+            < "$RUNNER_TEMP/site/site.tar.gz"
+
+      # What the site now serves is the checked build, every file of it.
+      - name: the live site is the checked build
+        run: |
+          mkdir -p "$RUNNER_TEMP/checked"
+          tar -xzf "$RUNNER_TEMP/site/site.tar.gz" -C "$RUNNER_TEMP/checked"
+          python3 scripts/check-deployed.py https://lupp.us "$RUNNER_TEMP/checked"
