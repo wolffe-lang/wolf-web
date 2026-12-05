@@ -26,7 +26,10 @@ Unlabelled pull requests run one cheap job; `ci` or `full-matrix` runs the
 full build-and-test checks. The nightly runs those checks without deploying.
 Every push to `trunk` still deploys automatically through the existing nginx
 host. Do not deploy a lane by hand.
-`scripts/ci-deploy.sh` and `scripts/deploy.sh` implement that deployment.
+`scripts/ci-deploy.sh` and `scripts/deploy.sh` implement that deployment. The
+host publishes the build job's own checked `dist/`, sent as a tarball and held
+to its digest and commit, and builds nothing itself; `scripts/check-deployed.py`
+holds a rehearsed deploy, and then the live site, to that tarball file for file.
 
 The book ships twice from the one pinned checkout: the web edition
 under `dist/book/`, and the typst-set `dist/book/wolf-book.pdf` that
