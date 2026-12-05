@@ -9,22 +9,14 @@
 <link rel="icon" href="/wolf.svg" type="image/svg+xml">
 </head>
 <body>
-<header>
+<a class="skip" href="#main">Skip to content</a>
+<!-- masthead -->
+
+<main id="main">
+<header class="page">
   <h1>install</h1>
   <p class="sub">What the published archives do on each platform, measured rather than assumed.</p>
-  <nav class="site">
-    <a href="/">wolf</a>
-    <a href="/install/">install</a>
-    <a href="/play/">playground</a>
-    <a href="/reading/">the book</a>
-    <a href="/std/">std</a>
-    <a href="/docs/">docs</a>
-    <a href="/spec/">spec</a>
-    <a href="/changelog/">changelog</a>
-  </nav>
 </header>
-
-<main>
 <section>
   <p>Every tagged release uploads an archive per host to the
   <a href="https://github.com/wolffe-lang/wolf-lang/releases">releases page</a>.
@@ -1039,10 +1031,13 @@ hello, wolf</code></pre>
 </section>
 </main>
 
-<footer>
+<footer class="site">
+<div class="inner">
   <p>The Windows facts on this page were measured on a Windows runner against
   the published archive, by a job that reruns weekly. If the page and the
   archive disagree, the archive is right and the job is about to say so.</p>
+<!-- footer -->
+</div>
 </footer>
 </body>
 </html>

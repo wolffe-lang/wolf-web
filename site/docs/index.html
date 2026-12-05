@@ -9,22 +9,14 @@
 <link rel="icon" href="/wolf.svg" type="image/svg+xml">
 </head>
 <body>
-<header>
+<a class="skip" href="#main">Skip to content</a>
+<!-- masthead -->
+
+<main id="main">
+<header class="page">
   <h1>docs</h1>
   <p class="sub">Generated from the compiler, copied here on every deploy.</p>
-  <nav class="site">
-    <a href="/">wolf</a>
-    <a href="/install/">install</a>
-    <a href="/play/">playground</a>
-    <a href="/reading/">the book</a>
-    <a href="/std/">std</a>
-    <a href="/docs/">docs</a>
-    <a href="/spec/">spec</a>
-    <a href="/changelog/">changelog</a>
-  </nav>
 </header>
-
-<main>
 <section>
   <p>Nothing on this page is maintained by hand. Each file is produced by a
   command in the compiler repository and copied here from a pinned checkout, so
@@ -78,13 +70,16 @@
 
 </main>
 
-<footer>
+<footer class="site">
+<div class="inner">
   <p>The sizes on this page are measured at build time from the checkout the
   site was built from, and so are the two code counts: they are
   counted off the pinned catalogues' own headings rather than written here. A
   code that retires moves them down. E0005 did at this pin — a line may begin
   with <code>else</code> now, so the diagnostic that refused one has nothing
   left to refuse — and its number is never reused.</p>
+<!-- footer -->
+</div>
 </footer>
 </body>
 </html>

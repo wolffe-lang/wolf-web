@@ -9,22 +9,14 @@
 <link rel="icon" href="/wolf.svg" type="image/svg+xml">
 </head>
 <body>
-<header>
+<a class="skip" href="#main">Skip to content</a>
+<!-- masthead -->
+
+<main id="main">
+<header class="page">
   <h1>The Wolf Book</h1>
   <p class="sub">The language text. Every sample in it was executed by CI.</p>
-  <nav class="site">
-    <a href="/">wolf</a>
-    <a href="/install/">install</a>
-    <a href="/play/">playground</a>
-    <a href="/reading/">the book</a>
-    <a href="/std/">std</a>
-    <a href="/docs/">docs</a>
-    <a href="/spec/">spec</a>
-    <a href="/changelog/">changelog</a>
-  </nav>
 </header>
-
-<main>
 <section>
   <p><a href="/book/"><strong>Read the book</strong></a>. It is set to look like
   a printed page: white ground, one measure, no chrome.</p>
@@ -134,11 +126,14 @@
 
 </main>
 
-<footer>
+<footer class="site">
+<div class="inner">
   <p>The book is rendered from a pinned checkout of
   <a href="https://github.com/wolffe-lang/wolf-book">wolf-book</a> on every
   deploy. If the render fails, the page under <a href="/book/">/book/</a> says
   so rather than serving a stale copy.</p>
+<!-- footer -->
+</div>
 </footer>
 </body>
 </html>

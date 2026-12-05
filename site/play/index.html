@@ -10,22 +10,14 @@
 <script src="/play/lupin.js" type="module"></script>
 </head>
 <body class="wide">
-<header>
+<a class="skip" href="#main">Skip to content</a>
+<!-- masthead -->
+
+<main id="main">
+<header class="page">
   <h1>playground</h1>
   <p class="sub">Programs run in your browser, under the reference interpreter.</p>
-  <nav class="site">
-    <a href="/">wolf</a>
-    <a href="/install/">install</a>
-    <a href="/play/">playground</a>
-    <a href="/reading/">the book</a>
-    <a href="/std/">std</a>
-    <a href="/docs/">docs</a>
-    <a href="/spec/">spec</a>
-    <a href="/changelog/">changelog</a>
-  </nav>
 </header>
-
-<main>
 
 <div class="banner" id="banner">
   <p id="banner-text">Loading the interpreter.</p>
@@ -859,10 +851,13 @@
 
 </main>
 
-<footer>
+<footer class="site">
+<div class="inner">
   <p>The samples are conformance-corpus programs, copied verbatim from the
   pinned compiler checkout, header comment and all. The header states what the
   program is supposed to do; the panel beside it states what happened.</p>
+<!-- footer -->
+</div>
 </footer>
 </body>
 </html>
