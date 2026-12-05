@@ -269,7 +269,7 @@
       a loop whose turn builds temporaries can open a region per turn. A
       value whose type reaches no storage, a struct of scalars among them, is
       no site for the region rules at all (<code>[mem.region.scalar]</code>).
-      v__WOLF_VERSION__ states that a hit of <code>get</code>, <code>first</code>
+      v0.2.42 states that a hit of <code>get</code>, <code>first</code>
       or <code>last</code> answers a value of its own, copied out whole when
       the element reaches heap storage, and what that copy costs
       (<code>[mem.model.value]</code>); that a slice copies each such element
@@ -423,11 +423,17 @@
       its own ambient region through a load and a store the program may
       define (<code>[abi.target.none.ambient.storage]</code>), and states
       what two processors may do at once and what stays undefined
-      (<code>[abi.target.none.ambient.concurrent]</code>). v__WOLF_VERSION__
+      (<code>[abi.target.none.ambient.concurrent]</code>). v0.2.42
       names the native convention <code>wolf-abi-3</code> and versions the
       runtime's entry points by their names: an entry whose contract changes
       is renamed, so an object compiled against one contract fails to link
-      against a runtime of the other (<code>[abi.native]</code>). Anchors
+      against a runtime of the other (<code>[abi.native]</code>). v0.2.43
+      writes that convention's list down: a <code>List</code> value is the
+      address of a 32-byte header of four words, which of them compiled code
+      may read and store, and where a list's buffers live
+      (<code>[abi.native.list]</code>), and the runtime's list entries, each
+      with its arguments, its answer and what it does
+      (<code>[abi.native.list.entries]</code>). Anchors
       <code>[abi.*]</code>.</dd>
 
     <dt><a href="/spec/05-conformance.md">05. Conformance</a> (__KIB_spec/05-conformance.md__ KiB)</dt>
@@ -824,11 +830,17 @@
       (<code>[os.net.peer.cred]</code>). v0.2.41 added a dial with a budget
       (<code>[os.net.connect.within]</code>) and a subreaper that reaps the
       orphans it adopts (<code>[os.proc.subreaper]</code>,
-      <code>[os.proc.poll.adopted]</code>). v__WOLF_VERSION__ added the name of
+      <code>[os.proc.poll.adopted]</code>). v0.2.42 added the name of
       the machine the program runs on, read from the kernel on every call
       (<code>[os.hostname]</code>), and counts a pseudo-terminal's name as
       built in the region it was asked in, as the working directory's is.
-      Anchors <code>[os.*]</code>.</dd>
+      v0.2.43 added a resolver bounded in time, which answers a name's
+      numeric addresses and answers a numeric literal itself, with no lookup
+      (<code>[os.net.resolve]</code>), a dial over numeric addresses that
+      gives every attempt what is left of one end
+      (<code>[os.net.connect.addrs]</code>), and byte reads and writes that
+      wait against an absolute end on <code>time_now_ms</code>'s clock
+      (<code>[os.net.io.until]</code>). Anchors <code>[os.*]</code>.</dd>
   </dl>
 </section>
 
