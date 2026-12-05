@@ -135,6 +135,12 @@ jobs:
       - name: std extractor controls
         run: python3 -m unittest discover -s tests -p '*_test.py'
 
+      # Every colour pair the stylesheet puts together, in both themes, at or
+      # above its floor: 4.5:1 for text, 7:1 for body text, 3:1 for a focus
+      # ring or a state rule. It reads the tokens, so it needs no build.
+      - name: the palette holds its contrast
+        run: python3 scripts/check-contrast.py
+
       - name: build
         run: ./scripts/build.sh
 
