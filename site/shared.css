@@ -82,6 +82,14 @@ pre {
   line-height: 1.5;
 }
 pre code { font-size: inherit; }
+figure.cmd { margin: 1rem 0; }
+figure.cmd pre { margin: 0; }
+figure.cmd figcaption { font-family: var(--sans); font-size: 0.8125rem; color: var(--muted); margin: 0 0 0.25rem; }
+
+/* A table that may be wider than a phone scrolls inside its own region,
+ * which takes focus and is labelled by the table's caption. */
+.scroll { overflow-x: auto; margin: 1rem 0; }
+.scroll:focus-visible { outline-offset: 0; }
 
 table { border-collapse: collapse; font-family: var(--sans); font-size: 0.9375rem; }
 caption { text-align: left; font-weight: 600; padding: 0 0 0.4rem; }

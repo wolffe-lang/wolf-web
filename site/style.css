@@ -70,8 +70,39 @@ dl.index { margin: 0 0 1rem; }
 dl.index dt { margin: 0.9rem 0 0.1rem; font-weight: 700; }
 dl.index dd { margin: 0; color: var(--muted); }
 
-/* Today's tables scroll inside themselves, never the page. */
+/* Today's tables scroll inside themselves, never the page; a table in a
+ * labelled scroll region leaves the scrolling to the region. */
 main table { width: 100%; margin: 1rem 0; display: block; overflow-x: auto; }
+main .scroll table { display: table; width: auto; margin: 0; }
+thead th { white-space: nowrap; }
+
+/* A project page: a manual page's running head and foot (NAME(N) at both
+ * ends, decorative, so hidden from assistive technology), the article, and
+ * its facts beside it from 56rem. */
+.lede { font-size: 1.1875rem; line-height: 1.55; }
+.runhead, .runfoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin: 0 0 1.75rem;
+}
+.runfoot { margin: 3rem 0 0; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.project { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 3rem; }
+@media (min-width: 56rem) {
+  .project { grid-template-columns: minmax(0, var(--measure)) 17rem; }
+  .project .facts { grid-column: 2; grid-row: 1 / span 2; }
+}
+.project h1 { margin: 0 0 0.5rem; }
+.facts { font-family: var(--sans); font-size: 0.9375rem; margin: 0.5rem 0 1rem; }
+.facts h2 { margin-top: 0; }
+.facts dl { margin: 0; }
+.facts dt { font-weight: 600; margin: 0.8rem 0 0.1rem; font-size: 0.8125rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.facts dd { margin: 0; }
+.channels th[scope="row"] { font-weight: 600; white-space: nowrap; }
+.channels code { white-space: nowrap; }
 
 /* The footer: the page's own note, then the line every page shares. */
 footer.site {
