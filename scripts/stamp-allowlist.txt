@@ -6,7 +6,7 @@
 # never fossilize — and that exemption is itself a hole. A sentence like
 # "__WOLF_VERSION__ is a release about writing servers" is true of exactly one
 # release. The stamp moves, the sentence renders with a new number, and it is
-# now false with nothing anywhere to notice. ww15 found two of those and had to
+# now false with nothing anywhere to notice. wolf-web#11 found two of those and had to
 # rewrite them by hand; this file is what stops the next one.
 #
 # `bound=<n>` is how many of the file's occurrences are RELEASE-BOUND: true
@@ -24,24 +24,24 @@
 # release would leave the sentence unread while making it false. The bound
 # __LUPIN_VERSION__ entry is what catches that one.
 #
-# ww20 is the first bump where both clocks moved at once, so all six entries
+# wolf-web#20 is the first bump where both clocks moved at once, so all six entries
 # reddened together and all ten bound sentences were re-read. Four were false
 # and all four were the same mistake: a paragraph telling the LAST release's
 # story under this release's stamp. Three were the front page's (the first
 # chapter, the syscall-first accept, the three net calls) and one was /spec/'s
 # copy of the third. The rewrite is per release, not per stamp.
 #
-# ww21 moves lupin alone, so the two __LUPIN_VERSION__ entries reddened and the
+# wolf-web#21 moves lupin alone, so the two __LUPIN_VERSION__ entries reddened and the
 # four __WOLF_VERSION__ ones did not. Both bound sentences are the pin-lag
 # paragraph, one per page, and both were false in the same way: they named the
 # revision the LAST interpreter release was built to. The gap they state is
 # still one release, because the new revision is still trunk past v0.2.8 — what
 # moved is the sha and the distance, and the distance is a stamp.
 #
-# ww23 moves lupin alone again, so the same two __LUPIN_VERSION__ entries
+# wolf-web#23 moves lupin alone again, so the same two __LUPIN_VERSION__ entries
 # reddened and the four __WOLF_VERSION__ ones did not. Both bound sentences are
 # the pin-lag paragraph and both were false in the same way, but for the
-# opposite reason to ww21's: the gap they stated has CLOSED. lupin 0.1.31 was
+# opposite reason to wolf-web#21's: the gap they stated has CLOSED. lupin 0.1.31 was
 # built at the v0.2.9 tag itself, so both paragraphs are rewritten for a gap of
 # zero, and the distance stamp they carried is gone from both pages because
 # there is no distance to state.
@@ -54,7 +54,7 @@
 # step counts the gap and holds the phrase on both pages, which is where
 # that third sentence is covered; it is not covered here.
 #
-# ww24 moves WOLF alone, so the four __WOLF_VERSION__ entries reddened and the
+# wolf-web#25 moves WOLF alone, so the four __WOLF_VERSION__ entries reddened and the
 # two __LUPIN_VERSION__ ones held. Those four carry SEVEN release-bound
 # sentences between them and all seven were re-read. Three were rewritten and
 # four stood.
