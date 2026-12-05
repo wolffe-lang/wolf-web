@@ -134,7 +134,9 @@ python3 scripts/check-counts.py --also CHANGELOG.md \
 python3 scripts/check-lag-phrases.py \
   site upstream/wolf-lang upstream/wolf-interp
 
-rsync -a site/ "$DIST"/
+# The partials (site/_*.html) and the shared block (site/shared.css) are
+# sources, not pages: the chrome step below puts them where they go.
+rsync -a --exclude '_*.html' --exclude '/shared.css' site/ "$DIST"/
 
 # Stamp the placeholders. dist/ holds only the static site at this point,
 # so the sweep cannot touch the book's rendered pages.
@@ -149,6 +151,14 @@ if grep -rl '__WOLF_VERSION__\|__LUPIN_VERSION__' "$DIST"; then
   exit 1
 fi
 echo "  version prose stamped: wolf $WOLF_VER, lupin $LUPIN_VER"
+
+# The masthead and the footer line every page shares, from one partial each,
+# and the stylesheet: site/style.css with site/shared.css (the block the
+# package site shares byte for byte) put in at its include line, referenced
+# with its content hash so a returning reader never pairs a new page with an
+# old sheet. The std and changelog renderers emit the same parts themselves;
+# scripts/check-masthead.py holds every page outside the book to them.
+python3 scripts/site_chrome.py "$DIST"
 
 # The other class of claim that rots without failing anything: how big a
 # document is. The spec and docs pages print a size beside every link so a

@@ -1,78 +1,59 @@
 /* lupp.us
  *
- * One stylesheet for every page. The nginx CSP is `style-src 'self'`, with no
- * `unsafe-inline`, so there are no <style> blocks and no style attributes
- * anywhere on the site: a state a page needs to show is a class it toggles.
+ * One stylesheet for every page outside the book. The nginx CSP is
+ * `style-src 'self'`, with no `unsafe-inline`, so there are no <style> blocks
+ * and no style attributes anywhere on the site: a state a page needs to show
+ * is a class it toggles.
  *
- * The palette follows the book's design contract (wolf-book
- * principles/DESIGN.md): a warm near-white ground, near-black serif text, one
- * measure, no decorative color. Color carries meaning here and nothing else,
- * which is why a diagnostic is the only red on the page.
+ * The site reads as the system's own manual: prose in the book's serif, every
+ * name a reader types in monospace, navigation and tables in the system sans.
+ * Nothing decorative moves, glows or rounds. Colour carries meaning here and
+ * nothing else, which is why a diagnostic is the only red on the page.
+ *
+ * The build replaces the include line below with site/shared.css, the block
+ * this site and the package site share byte for byte; the tokens live there.
  */
 
-:root {
-  --ink: #1a1a1a;
-  --paper: #fbfaf8;
-  --muted: #5a5a5a;
-  --rule: #d8d4cc;
-  --link: #6b2020;
-  --code-bg: #f4f1ea;
-  --bad: #8c2b18;
-  --warn: #7a5a10;
-  --good: #2c5530;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #e8e6e1;
-    --paper: #16161a;
-    --muted: #a09a92;
-    --rule: #34343c;
-    --link: #d99a9a;
-    --code-bg: #1d1d23;
-    --bad: #e08c78;
-    --warn: #d4b464;
-    --good: #8fc196;
-  }
-}
+/* shared: include site/shared.css */
 
-* { box-sizing: border-box; }
+/* ------------------------------------------------------------------ */
+/* lupp.us only                                                        */
+/* ------------------------------------------------------------------ */
 
-body {
-  margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
-  max-width: 42rem;
-  background: var(--paper);
-  color: var(--ink);
-  font: 16px/1.65 Charter, "Bitstream Charter", "Sitka Text", "Iowan Old Style", Georgia, serif;
-}
+body { font: 1rem/1.6 var(--serif); }
 
-/* The playground needs room the prose pages do not. */
-body.wide { max-width: 60rem; }
+/* A 64rem frame, under the masthead's; prose keeps a 40rem measure inside
+ * it, and a program may run to 50rem. */
+main { display: block; max-width: var(--wide); margin: 0 auto; padding: 2rem var(--gutter) 3rem; }
+main :is(p, ul, ol, dl, blockquote, h1, h2, h3) { max-width: var(--measure); }
+main :is(pre, table, .verdict, .banner) { max-width: 50rem; }
+main code { overflow-wrap: anywhere; }
+main pre code { overflow-wrap: normal; }
 
-header { border-bottom: 1px solid var(--rule); padding-bottom: 1rem; margin-bottom: 1.5rem; }
-h1 { font-size: 2rem; margin: 0; letter-spacing: 0.02em; }
+main > header.page { margin: 0 0 1.5rem; }
+h1 { font-size: 2.125rem; line-height: 1.2; margin: 0; letter-spacing: -0.005em; }
 .sub { color: var(--muted); margin: 0.35rem 0 0; }
-h2 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
-h3 { font-size: 1rem; margin: 1.5rem 0 0.4rem; }
-a { color: var(--link); }
-
-code, pre, textarea, .mono {
-  font-family: "Source Code Pro", "Iosevka", "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.9em;
+h2 {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
 }
-pre {
-  background: var(--code-bg);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  padding: 0.75rem 0.9rem;
-  overflow-x: auto;
-}
-ul { padding-left: 1.2rem; }
+h3 { font-size: 1.0625rem; margin: 1.6rem 0 0.4rem; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.25rem; margin: 0 0 1rem; }
 li { margin: 0.25rem 0; }
 
-/* Site navigation: one line, present on every page but the front. */
-nav.site { margin: 0.6rem 0 0; font-size: 0.9rem; }
-nav.site a { margin-right: 0.9rem; }
+/* The home page: the mark beside its heading. The mark is drawn in black, so
+ * the dark theme inverts it; it repeats the heading, so its alt is empty. */
+.opening { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: center; }
+.opening img.mark { width: 4.5rem; height: 4.5rem; }
+@media (min-width: 40rem) { .opening { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.5rem; } }
+@media (prefers-color-scheme: dark) { img.mark { filter: invert(1); } }
 
 .aside {
   color: var(--muted);
@@ -81,23 +62,26 @@ nav.site a { margin-right: 0.9rem; }
   margin-top: 2.5rem;
   padding-top: 1rem;
 }
-footer {
-  border-top: 1px solid var(--rule);
-  margin-top: 2.5rem;
-  padding-top: 1rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
 
 /* A definition list used as an index of files: term is a link, description is
  * one flat sentence about what the file is. */
-dl.index { margin: 0.5rem 0; }
-dl.index dt { margin-top: 0.9rem; font-weight: 600; }
-dl.index dd { margin: 0.1rem 0 0 0; color: var(--muted); }
+dl.index { margin: 0 0 1rem; }
+dl.index dt { margin: 0.9rem 0 0.1rem; font-weight: 700; }
+dl.index dd { margin: 0; color: var(--muted); }
 
-table { border-collapse: collapse; width: 100%; margin: 1rem 0; display: block; overflow-x: auto; }
-th, td { text-align: left; padding: 0.35rem 0.7rem 0.35rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font-weight: 600; }
+/* Today's tables scroll inside themselves, never the page. */
+main table { width: 100%; margin: 1rem 0; display: block; overflow-x: auto; }
+
+/* The footer: the page's own note, then the line every page shares. */
+footer.site {
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+footer.site .inner { max-width: var(--wide); margin: 0 auto; padding: 1.25rem var(--gutter) 2.5rem; display: grid; gap: 0.5rem; }
+footer.site p { margin: 0; max-width: var(--measure); }
+footer.site a { color: inherit; }
 
 /* ------------------------------------------------------------------ */
 /* the playground                                                      */
@@ -106,10 +90,10 @@ th { font-weight: 600; }
 /* One column — the editor takes the full width and the output sits below
  * it — until the page is wide enough that a side-by-side editor still shows
  * ~80 columns of wolf. At 60rem the old split gave the editor ~30rem: about
- * 50 columns, with wrap=off clipping the rest and the (empty until a run)
- * output pane reading as wasted editor space. When it does split, the editor
- * keeps the larger share. */
-.pad { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+ * 50 columns, with the rest scrolling and the (empty until a run) output
+ * pane reading as wasted editor space. When it does split, the editor keeps
+ * the larger share. */
+.pad { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 96rem) {
   .pad { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }
@@ -123,6 +107,7 @@ th { font-weight: 600; }
   gap: 0.5rem;
   align-items: center;
   margin: 0 0 0.6rem;
+  font-family: var(--sans);
   font-size: 0.9rem;
 }
 .bar .spacer { flex: 1 1 auto; }
@@ -131,9 +116,8 @@ button, select {
   font: inherit;
   font-size: 0.9rem;
   color: var(--ink);
-  background: var(--code-bg);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
+  background: var(--code);
+  border: 1px solid var(--edge);
   padding: 0.3rem 0.7rem;
 }
 button { cursor: pointer; }
@@ -151,13 +135,13 @@ kbd {
  * auto-grows to its content, so there is NO inner vertical scroll context —
  * the page is the only thing that scrolls, and gutter line N sits beside
  * source line N by construction (same font, size, line-height, padding).
- * Long lines still scroll horizontally inside the textarea (wrap=off);
- * horizontal motion cannot desync a vertical gutter. */
+ * Long lines still scroll horizontally inside the textarea (white-space:
+ * pre); horizontal motion cannot desync a vertical gutter. */
 .editor {
   display: flex;
   border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: var(--code-bg);
+  border-left: 3px solid var(--edge);
+  background: var(--code);
   overflow: hidden;
 }
 .gutter {
@@ -172,7 +156,7 @@ kbd {
   user-select: none;
   font-size: 0.9em;
   line-height: 1.5;
-  font-family: "Source Code Pro", ui-monospace, monospace;
+  font-family: var(--mono);
 }
 #source {
   flex: 1 1 auto;
@@ -182,6 +166,8 @@ kbd {
   border: 0;
   background: transparent;
   color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.9em;
   line-height: 1.5;
   resize: none;
   white-space: pre;
@@ -214,7 +200,7 @@ kbd {
   white-space: pre;
   line-height: 1.5;
   tab-size: 4;
-  font-family: "Source Code Pro", "Iosevka", "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--mono);
   font-size: 0.9em;
 }
 .mc-caret {
@@ -251,13 +237,13 @@ kbd {
   padding: 0.5rem 0.7rem;
   border: 1px solid var(--rule);
   border-left-width: 3px;
-  border-radius: 3px;
-  background: var(--code-bg);
+  background: var(--code);
+  font-family: var(--sans);
   font-size: 0.9rem;
 }
-.verdict .v { font-weight: 600; font-family: "Source Code Pro", ui-monospace, monospace; }
+.verdict .v { font-weight: 600; font-family: var(--mono); }
 .verdict .k { color: var(--muted); }
-.verdict.ok { border-left-color: var(--good); }
+.verdict.ok { border-left-color: var(--ok); }
 .verdict.fault { border-left-color: var(--bad); }
 .verdict.declined { border-left-color: var(--warn); }
 
@@ -266,7 +252,7 @@ kbd {
 
 pre.diag { color: var(--bad); }
 pre.warn { color: var(--warn); }
-.note { color: var(--muted); font-size: 0.9rem; }
+.note { color: var(--muted); font-size: 0.9375rem; }
 /* A sample the pinned interpreter declines: the provenance line says so
    before the reader presses Run. */
 .note .dark { color: var(--warn); }
@@ -278,8 +264,7 @@ pre.warn { color: var(--warn); }
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--rule);
   border-left: 3px solid var(--warn);
-  border-radius: 3px;
-  background: var(--code-bg);
+  background: var(--code);
   font-size: 0.95rem;
 }
 .banner.broken { border-left-color: var(--bad); }
