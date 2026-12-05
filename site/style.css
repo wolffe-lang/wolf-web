@@ -23,8 +23,9 @@
 body { font: 1rem/1.6 var(--serif); }
 
 /* A 64rem frame, under the masthead's; prose keeps a 40rem measure inside
- * it, and a program may run to 50rem. */
-main { display: block; max-width: var(--wide); margin: 0 auto; padding: 2rem var(--gutter) 3rem; }
+ * it, and a program may run to 50rem. A word longer than a phone's line (a
+ * path, a file name) breaks rather than pushing the page sideways. */
+main { display: block; max-width: var(--wide); margin: 0 auto; padding: 2rem var(--gutter) 3rem; overflow-wrap: break-word; }
 main :is(p, ul, ol, dl, blockquote, h1, h2, h3) { max-width: var(--measure); }
 main :is(pre, table, .verdict, .banner) { max-width: 50rem; }
 main code { overflow-wrap: anywhere; }
@@ -75,6 +76,7 @@ main table { width: 100%; margin: 1rem 0; display: block; overflow-x: auto; }
 /* The footer: the page's own note, then the line every page shares. */
 footer.site {
   border-top: 1px solid var(--rule);
+  overflow-wrap: break-word;
   font-family: var(--sans);
   font-size: 0.875rem;
   color: var(--muted);
