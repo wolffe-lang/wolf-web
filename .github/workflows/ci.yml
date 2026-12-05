@@ -266,6 +266,22 @@ jobs:
           WOLF_WEB_REQUIRE_MODULE: "1"
         run: node --test tests/tab-target.test.mjs
 
+      # The deploy publishes this build and no other. The checked dist/ is
+      # packed once; the deploy is rehearsed on this runner with that tarball,
+      # into a scratch webroot (staged only: nothing flipped, pruned or
+      # probed); and every file it staged is held to the tarball's, byte for
+      # byte. A deploy that rebuilt instead would stage another build.
+      - name: the deploy publishes the checked build
+        run: |
+          tar -C dist -czf "$RUNNER_TEMP/site.tar.gz" .
+          sha256sum "$RUNNER_TEMP/site.tar.gz" | cut -c1-64 > "$RUNNER_TEMP/site.sha256"
+          mkdir -p "$RUNNER_TEMP/checked" "$RUNNER_TEMP/webroot/releases"
+          tar -xzf "$RUNNER_TEMP/site.tar.gz" -C "$RUNNER_TEMP/checked"
+          DEPLOY_WEBROOT="$RUNNER_TEMP/webroot" DEPLOY_DRY_RUN=1 \
+            SSH_ORIGINAL_COMMAND="deploy sha256=$(cat "$RUNNER_TEMP/site.sha256") commit=$(git rev-parse HEAD)" \
+            ./scripts/deploy.sh < "$RUNNER_TEMP/site.tar.gz"
+          python3 scripts/check-deployed.py "$(ls -d "$RUNNER_TEMP"/webroot/releases/*/)" "$RUNNER_TEMP/checked"
+
   deploy:
     name: deploy to lupp.us
     needs: [build, std-reference]
