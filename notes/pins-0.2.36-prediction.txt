@@ -16,7 +16,7 @@ The pins, each read twice:
                        book's merge head differs, this pin moves to it first)
   upstream/wolf-std    5f49efd -> dee6206f (wolf-std trunk after wolf-std#110; its
                        own compiler gitlink is 5adf3d91, the pairing the std
-                       reference requires, as wolf-web#73 set out)
+                       reference requires, R-ww50-4)
 
 Predicted, per page:
 - version.json after the deploy: lupin "0.1.58"; pins wolf-lang "5adf3d9",
