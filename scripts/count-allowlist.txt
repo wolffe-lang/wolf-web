@@ -21,7 +21,7 @@
 #   audited-at-book=    the book, which publishes no version, so its pin
 #
 # A count a machine CAN measure but that no source here could reach was the
-# ww20 finding: the distance in commits from the specification revision the
+# wolf-web#20 finding: the distance in commits from the specification revision the
 # interpreter was built to, to the commit the compiler was tagged at. It is a
 # `__COUNT_speccommits_word__` stamp now, counted with git over the two pinned
 # gitlinks, and it is on both /install/ and /play/ — which is why neither
@@ -62,19 +62,19 @@
 #             and in wording. The one verdict 0.1.31 moved left the
 #             `unsupported` class altogether (`strings/concat_mix_char.lu`),
 #             so it took no reason string with it.
-#   /play/    `Five` corpus programs part — RETIRED at ww21. lupin 0.1.30
+#   /play/    `Five` corpus programs part — RETIRED at wolf-web#21. lupin 0.1.30
 #             mirrors three of the four rulings the table was built on, so it
 #             is one row now (concat_mix_char, wolf-interp#78) and one is
 #             ordinary English: this file's vocabulary starts at five, and a
 #             number below that line gets no entry. The row that remains is
 #             re-measured through the module the build publishes, the way the
-#             five were. At ww23 the row is gone too — the interpreter serves
+#             five were. At wolf-web#23 the row is gone too — the interpreter serves
 #             `str + char` now — and the table itself is retired: the census
 #             moved exactly one verdict and it was that one, so /play/ states
 #             a parting of none in prose and carries no number at all.
 #   /reading/ 33 chapter files at book d3536df. ALL FOUR STAND, for the third
 #             bump running, and no two of the three stood for the same reason.
-#             bs40 rewrites chapter 5 on the map alone — 307 lines, the largest
+#             wolf-book#34 rewrites chapter 5 on the map alone — 307 lines, the largest
 #             single hunk the book has taken at a site bump — and touches ch01,
 #             ch03, ch04, ch06, ch10-ch15, ch33, four back-matter pages, the
 #             exercise corpus, the vendored spec artifacts and two xtask files.
@@ -118,7 +118,7 @@
 #             arrived; at f1eb3bb, d001309 and here none did. A clock that
 #             reddens when nothing moved is the clock working — the re-read is
 #             the point, not the edit.
-#             ww26 (-> a27b684) and ww28 (-> 27a2379) neither moved a number
+#             wolf-web#36 (-> a27b684) and wolf-web#39 (-> 27a2379) neither moved a number
 #             nor extended this note by much, and the re-reads were done at
 #             the checkout both times. At 27a2379 the diff is ch01, ch03,
 #             ch05, ch06, ch08, ch10-ch12, ch14-ch17, ch22, ch30, the colophon
@@ -134,7 +134,7 @@
 #             all the same, and is 33 at each.
 #             ww28e (-> 4650a68) makes it four bumps running with nothing
 #             moved, and this one is the first where the BOOK's own pins moved
-#             under the site's: bs44 re-pins the book at wolf v0.2.12 and lupin
+#             under the site's: wolf-book#41 re-pins the book at wolf v0.2.12 and lupin
 #             0.1.34, so its `--version` transcripts, its two-clock pair and
 #             its own audited-at clocks all moved. None of that is a number
 #             this file counts. The diff is ch01, ch05, ch06, ch12, ch15, ch22,
@@ -150,9 +150,9 @@
 #             so the chapter /reading/ quotes by title was checked rather than
 #             skipped: its H1 and all six `## 5.N` headings are unchanged, and
 #             exercise 5-7 is still the grade book.
-#             ww29 (-> 119b269) and ww30 (-> b3cb0db) moved nothing here and
-#             left no note; ww31 (-> bcad859) moves nothing either, and it
-#             RETIRES a false clause in the correction above. bs50 writes
+#             wolf-web#46 (-> 119b269) and wolf-web#47 (-> b3cb0db) moved nothing here and
+#             left no note; wolf-web#48 (-> bcad859) moves nothing either, and it
+#             RETIRES a false clause in the correction above. wolf-book#59 writes
 #             §13.1, so "ch13 carries §13.2 alone (§13.1 is vacant by its own
 #             rp01 hold)" is no longer true of any pin this file audits: ch13
 #             carries §13.1 and §13.2 now, and the TOC row drops its `(held)`
@@ -166,7 +166,7 @@
 #             still six programs (`count`, `rpn`, `wordtree`, `tinyvm`,
 #             `pargrep`, `logden`) with ch32 the coda. SUMMARY.md is not in
 #             the b3cb0db..bcad859 diff and no book file is added or removed.
-#   /         `seven characters` — NEW at ww24. The commit a development
+#   /         `seven characters` — NEW at wolf-web#25. The commit a development
 #             build's version string carries is seven hex characters from
 #             every clone, by decision (wolf-lang#301), rather than whatever
 #             `git rev-parse --short` picks from the object count. It is a
@@ -176,7 +176,7 @@
 #             sentence quoting a width the toolchain has stopped using is the
 #             class of rot this file exists for.
 #
-# The wolf clock moved at ww24 (0.2.9 -> 0.2.10) and the six wolf entries were
+# The wolf clock moved at wolf-web#25 (0.2.9 -> 0.2.10) and the six wolf entries were
 # re-read. `five packages on the AUR` was read live and is still five —
 # wolf-lang, wolf-lang-bin, lupin, lupin-bin, lobo-bin. The five named Windows
 # refusals are unchanged, because v0.2.10 is a language release and touches no
@@ -192,7 +192,7 @@
 # carries no clock, because an entry records what one wave measured at one set
 # of pins and no later bump can make that false. What the lines buy is the
 # thing that was missing: a number written into a served sentence costs an
-# allowlist line, so its author derives it. ww24's entry claimed three counts
+# allowlist line, so its author derives it. wolf-web#25's entry claimed three counts
 # of its own allowlists in a paragraph about counting, two of them wrong, and
 # the build was green from its first commit to its last.
 #
@@ -297,16 +297,16 @@ install/index.html Six 1 counted=1 audited-at-lupin=0.1.63
 # answering differently under 0.1.56's module and 0.1.58's.
 install/index.html eight 5 counted=1 audited-at-wolf=0.2.44
 install/index.html Nine 1 counted=1 audited-at-lupin=0.1.63
-# ww45: the lag phrase moved from `eight releases` to `nine releases`, so
+# wolf-web#64: the lag phrase moved from `eight releases` to `nine releases`, so
 # /install/'s third `eight` left (the two left are the low eight bits of a
 # status, a property of the platform) and its `nine` arrived. The `nine` is
 # the lag phrase, held page-wide by check-lag-phrases.py against the two
 # gitlinks and not by any clock here, so it is frozen like `six` below.
-# ww46: the lag phrase moved from `nine releases` to `ten releases` (lupin
+# wolf-web#66: the lag phrase moved from `nine releases` to `ten releases` (lupin
 # 0.1.55 released beside the compiler and kept the v0.2.24 pin), so the `nine`
 # left and the `ten` arrived, the lag phrase again and frozen for the same
 # reason.
-# ww43: the lag phrase moved from `five releases` to `six releases`, so
+# wolf-web#62: the lag phrase moved from `five releases` to `six releases`, so
 # /install/'s second `five` left and its second `six` arrived. The `five`
 # counted here is the AUR's packages; the new `six` is the lag phrase, held
 # page-wide by check-lag-phrases.py against the two gitlinks and not by any
@@ -320,7 +320,7 @@ install/index.html six 2 counted=0
 install/index.html sixteen 1 counted=0
 install/index.html thirty-six 2 counted=2 audited-at-wolf=0.2.44
 install/index.html twenty-one 1 counted=0
-# ww43: /play/'s second `six` is the lag phrase, held page-wide by
+# wolf-web#62: /play/'s second `six` is the lag phrase, held page-wide by
 # check-lag-phrases.py and not by this clock; the one counted here is the
 # six programs a release brought, as before.
 # 0.2.42: /play/'s lag phrase is `six releases`, held page-wide by check-lag-phrases.py and
@@ -331,7 +331,7 @@ play/index.html six 3 counted=1 audited-at-wolf=0.2.44
 play/index.html fifteen 1 counted=0
 play/index.html Twenty-two 1 counted=0
 play/index.html twenty-two 2 counted=0
-# ww47: os_random now reads OS entropy at a terminal, even with a schedule
+# wolf-web#69: os_random now reads OS entropy at a terminal, even with a schedule
 # seed, while this wasm build declines it without a host entropy shim. The tab's
 # own reason strings are seven tiers that a terminal serves: tasks, procs, time,
 # the process and signal tier, net, OS entropy, and the filesystem.
@@ -341,24 +341,24 @@ play/index.html twenty-two 2 counted=0
 # which word they are refused with.
 play/index.html Six 1 counted=1 audited-at-lupin=0.1.63
 play/index.html Seven 1 counted=1 audited-at-lupin=0.1.63
-# ww43: /play/'s lag-phrase `five` left with `five releases`; the five
-# counted here are the ones ww42 counted, and the sixth is frozen as before.
+# wolf-web#62: /play/'s lag-phrase `five` left with `five releases`; the five
+# counted here are the ones wolf-web#61 counted, and the sixth is frozen as before.
 # 0.2.42: the lag-phrase `five` left with `five releases`; the gap's `five steps` is history
 # at v0.2.41's pin now, and so is the second walk's `five`, which arrived beside it. Nine in
 # all, seven counted.
 play/index.html five 9 counted=7 audited-at-lupin=0.1.63
-# ww45: /play/'s lag-phrase `eight` left with `eight releases` and its
+# wolf-web#64: /play/'s lag-phrase `eight` left with `eight releases` and its
 # second `nine` is `nine releases`, held page-wide by check-lag-phrases.py
 # and not by this clock; the one counted here is the nine running `if_then`
 # witnesses, as before.
-# ww46: `nine releases` left with the lag's step to ten, so the one `nine` is
+# wolf-web#66: `nine releases` left with the lag's step to ten, so the one `nine` is
 # the `if_then` witnesses, counted as before, and the lag phrase's `ten`
 # arrives, held by check-lag-phrases.py and frozen here.
 play/index.html nine 2 counted=2 audited-at-lupin=0.1.63
 # r41q: the lag's `eleven` left with `eleven releases`. `eight` counts the
 # programs the release install advertises brought; `Nine` the programs the
 # second walk found answering differently under the two modules. The new
-# `thirteen` is history: the calls v0.2.35 added, frozen beside ww19's.
+# `thirteen` is history: the calls v0.2.35 added, frozen beside wolf-web#18's.
 play/index.html eight 3 counted=2 audited-at-wolf=0.2.44
 play/index.html thirteen 2 counted=0
 play/index.html twelve 1 counted=0
