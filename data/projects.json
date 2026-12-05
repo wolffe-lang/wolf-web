@@ -1,0 +1,769 @@
+{
+  "entries": [
+    {
+      "repo": "wolf-lang",
+      "name": "wolf",
+      "section": "1",
+      "group": "Language and toolchain",
+      "lede": "The compiler for wolf, a systems language whose memory lives in regions the compiler infers, so a program carries no lifetime annotations.",
+      "about": [
+        "Allocation goes through arenas by default, and a region moves between tasks rather than being shared, which is what keeps concurrent access safe. Arithmetic is checked in every profile, release included.",
+        "Wolf is pre-alpha, and its surface still moves. The [book](/reading/), the [specification](/spec/) and the [standard library reference](/std/) on this site follow the release it advertises."
+      ],
+      "status": {
+        "state": "Released",
+        "version": "0.2.44",
+        "url": "https://github.com/wolffe-lang/wolf-lang/releases/tag/v0.2.44",
+        "note": "The release this site is built against."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "Available",
+          "how": "The `wolf` formula, built from the tagged source. The tap must be trusted first.",
+          "lines": [
+            "brew trust wolffe-lang/wolf",
+            "brew tap wolffe-lang/wolf",
+            "brew install wolf"
+          ],
+          "url": "https://github.com/wolffe-lang/homebrew-wolf"
+        },
+        {
+          "where": "AUR",
+          "state": "Available",
+          "how": "`wolf-lang-bin` installs the release's archive; `wolf-lang` builds at the tag.",
+          "lines": [
+            "git clone https://aur.archlinux.org/wolf-lang-bin.git"
+          ],
+          "url": "https://aur.archlinux.org/packages/wolf-lang-bin"
+        },
+        {
+          "where": "Release archive",
+          "state": "Available",
+          "how": "An archive for each platform under Builds on.",
+          "url": "https://github.com/wolffe-lang/wolf-lang/releases/tag/v0.2.44"
+        }
+      ],
+      "pax": {
+        "state": "Dev image",
+        "note": "The dev image's compiler, `/usr/bin/wolf`."
+      },
+      "platforms": "Linux x86-64 and arm64, macOS arm64, Windows x86-64; PAX, in the dev image",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Runtime Library Exception](https://github.com/wolffe-lang/wolf-lang/blob/trunk/crates/wolf_rt/LICENSE-EXCEPTION), so programs you compile are yours, and [the wolf Training Data Permission](https://github.com/wolffe-lang/wolf-lang/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "[lupin](/projects/wolf-interp/), differentially, over a shared corpus of programs",
+      "source": {
+        "caption": "With a Rust toolchain",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/wolf-lang",
+          "cd wolf-lang",
+          "cargo build --release -p wolf_driver -p wolf_rt",
+          "./target/release/wolf run corpus/hello.lu"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/wolf-lang#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Specification",
+          "url": "https://github.com/wolffe-lang/wolf-lang/tree/trunk/spec",
+          "what": "The normative language specification, also [served here](/spec/)."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/wolf-lang/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "wolf-interp"
+      ],
+      "reread": "2026-12-05"
+    },
+    {
+      "repo": "wolf-interp",
+      "name": "lupin",
+      "section": "1",
+      "group": "Language and toolchain",
+      "lede": "The reference interpreter for wolf: it runs programs straight from source by its own reading of the specification, so the compiler always has a second implementation to be measured against.",
+      "about": [
+        "It shares nothing with the compiler but the pinned specification, the pinned corpus of programs and the way their output is compared, so a disagreement between the two points at one of them and not both.",
+        "It has a REPL, and compiled to WebAssembly it is what the [playground](/play/) on this site runs."
+      ],
+      "status": {
+        "state": "Released",
+        "version": "0.1.63",
+        "url": "https://github.com/wolffe-lang/wolf-interp/releases/tag/v0.1.63",
+        "note": "The interpreter the playground runs."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "Available",
+          "how": "The `lupin` formula, built from the tagged source. The tap must be trusted first.",
+          "lines": [
+            "brew trust wolffe-lang/wolf",
+            "brew tap wolffe-lang/wolf",
+            "brew install lupin"
+          ],
+          "url": "https://github.com/wolffe-lang/homebrew-wolf"
+        },
+        {
+          "where": "AUR",
+          "state": "Available",
+          "how": "`lupin-bin` installs the release's archive; `lupin` builds at the tag.",
+          "lines": [
+            "git clone https://aur.archlinux.org/lupin-bin.git"
+          ],
+          "url": "https://aur.archlinux.org/packages/lupin-bin"
+        },
+        {
+          "where": "Release archive",
+          "state": "Available",
+          "how": "An archive for each platform under Builds on.",
+          "url": "https://github.com/wolffe-lang/wolf-interp/releases/tag/v0.1.63"
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "`/bin/lupin`, with the standard library beside it."
+      },
+      "platforms": "Linux x86-64, arm64 and static musl, macOS arm64, Windows x86-64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "held_to": "the wolf specification, at the revision it pins",
+      "source": {
+        "caption": "With a Rust toolchain",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/wolf-interp",
+          "cd wolf-interp",
+          "cargo build --release"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/wolf-interp#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Manual",
+          "url": "https://github.com/wolffe-lang/wolf-interp/blob/trunk/docs/manual/README.md",
+          "what": "Building it, running programs, the REPL and the phases."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/wolf-interp/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "wolf-lang"
+      ],
+      "reread": "2026-12-05"
+    },
+    {
+      "repo": "lobo",
+      "name": "lobo",
+      "section": "8",
+      "group": "Tools",
+      "lede": "A web server written in wolf that reads nginx configuration files and works with the certificate tooling you already have.",
+      "about": [
+        "It aims to stand in for nginx in its common uses, with the same configuration files and prefork workers, and it is compared with a pinned nginx to hold that aim. Where it differs, and where it stops, its own documents say."
+      ],
+      "status": {
+        "state": "Released",
+        "version": "0.1.5",
+        "url": "https://github.com/wolffe-lang/lobo/releases/tag/v0.1.5",
+        "note": "Archives with checksums for the platforms under Builds on."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "Available",
+          "how": "The `lobo` formula. The tap must be trusted first.",
+          "lines": [
+            "brew trust wolffe-lang/wolf",
+            "brew tap wolffe-lang/wolf",
+            "brew install lobo"
+          ],
+          "url": "https://github.com/wolffe-lang/homebrew-wolf"
+        },
+        {
+          "where": "AUR",
+          "state": "Available",
+          "how": "`lobo-bin` installs the release's archive.",
+          "lines": [
+            "git clone https://aur.archlinux.org/lobo-bin.git"
+          ],
+          "url": "https://aur.archlinux.org/packages/lobo-bin"
+        },
+        {
+          "where": "Release archive",
+          "state": "Available",
+          "how": "An archive and its checksum for each platform under Builds on.",
+          "url": "https://github.com/wolffe-lang/lobo/releases/tag/v0.1.5"
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "The web server, with its own service account."
+      },
+      "platforms": "Linux x86-64, macOS arm64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/lobo/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "a pinned nginx, compared request by request",
+      "source": {
+        "caption": "With the pinned toolchain in `.wolf-bin/` and the pinned nginx in `tests/differential/bin/`",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/lobo",
+          "cd lobo",
+          "tools/lobo-gauntlet",
+          "tools/lobo-dist"
+        ],
+        "note": "The build takes only the compiler, interpreter and standard library its toolchain file pins, which is why the packages are prebuilt; the README says how to put them in place."
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/lobo#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Getting started",
+          "url": "https://github.com/wolffe-lang/lobo/blob/trunk/docs/GETTING-STARTED.md",
+          "what": "Serving a first site."
+        },
+        {
+          "title": "The nginx comparison",
+          "url": "https://github.com/wolffe-lang/lobo/blob/trunk/docs/DIFFERENTIAL.md",
+          "what": "How lobo is held to nginx."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/lobo/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "wolf-lang"
+      ],
+      "reread": "2026-12-05"
+    },
+    {
+      "repo": "paxage",
+      "name": "pxg",
+      "section": "8",
+      "group": "The operating system",
+      "lede": "The package manager for PAX, and experimental by its own word: it checks, plans and installs signed packages, and publishes the repositories they come from.",
+      "about": [
+        "It never holds a production signing key. Its commands write the bytes to be signed, a separate signer signs them, and it checks the signature before attaching it.",
+        "Installs, upgrades and removals are crash-safe transactions on journalled Linux filesystems under test. On PAX it does not yet transact on the live root."
+      ],
+      "status": {
+        "state": "Preview",
+        "version": "0.2.1",
+        "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.2.1",
+        "note": "A prerelease; the project calls itself experimental."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "Prepared",
+          "how": "A recipe is written in the tap's repository and waits for a published release.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+        },
+        {
+          "where": "AUR",
+          "state": "Prepared",
+          "how": "A recipe is written in the tap's repository and waits for a published release.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+        },
+        {
+          "where": "Release archive",
+          "state": "Available",
+          "how": "The prerelease's archives, each with its checksum.",
+          "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.2.1"
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "`/bin/pxg`, which does not yet transact on the live root."
+      },
+      "platforms": "Linux x86-64, macOS arm64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/paxage/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "With the platform C linker, Python, curl, git and tar",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/paxage",
+          "cd paxage",
+          "tools/fetch-toolchain",
+          "tools/build",
+          "target/bin/paxage version"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/paxage#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Commands",
+          "url": "https://github.com/wolffe-lang/paxage/blob/trunk/docs/CLI.md",
+          "what": "Every command it takes."
+        },
+        {
+          "title": "A first package",
+          "url": "https://github.com/wolffe-lang/paxage/blob/trunk/docs/FIRST-PACKAGE.md",
+          "what": "Making and publishing a package."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/paxage/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "pelt",
+        "boreutils"
+      ],
+      "reread": "2026-12-05"
+    },
+    {
+      "repo": "burrow",
+      "name": "burrow",
+      "section": "1",
+      "group": "Tools",
+      "lede": "An ssh client and server written in wolf, compatible with OpenSSH, built from the protocol's documents alone.",
+      "about": [
+        "Its first user is [den](/projects/den/), which speaks Git's protocol through it; its second is a person typing `ssh` on PAX.",
+        "It logs in with `Ed25519` keys in OpenSSH's own format and checks the server's key against `known_hosts`, strictly by default. The server, `burrowd`, runs commands."
+      ],
+      "status": {
+        "state": "Preview",
+        "version": "0.1.0",
+        "url": "https://github.com/wolffe-lang/burrow/releases/tag/v0.1.0",
+        "note": "A prerelease."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged. The AUR's `burrow-bin` is another project."
+        },
+        {
+          "where": "Release archive",
+          "state": "Available",
+          "how": "The prerelease's archives, each with its checksum.",
+          "url": "https://github.com/wolffe-lang/burrow/releases/tag/v0.1.0"
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "`/bin/ssh`, `/bin/burrow-keygen` and the server `/bin/burrowd`."
+      },
+      "platforms": "Linux x86-64, macOS arm64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/burrow/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "OpenSSH, built in a pinned image",
+      "source": {
+        "caption": "Linux x86-64 or macOS arm64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/burrow",
+          "cd burrow",
+          "tools/fetch-toolchain",
+          "tools/build --all"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/burrow#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Map",
+          "url": "https://github.com/wolffe-lang/burrow/blob/trunk/docs/MAP.md",
+          "what": "Where things are in the repository."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/burrow/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "den"
+      ],
+      "reread": "2026-12-05"
+    },
+    {
+      "repo": "scent",
+      "name": "scent",
+      "section": "1",
+      "group": "Tools",
+      "lede": "`grep`, written in wolf and compared byte for byte with GNU grep.",
+      "about": [
+        "It matches bytes, as GNU grep does with Perl regular expressions turned off, and keeps case matching and encoding errors consistent with it. Every difference from GNU that remains is published."
+      ],
+      "status": {
+        "state": "Released",
+        "version": "0.2.0",
+        "url": "https://github.com/wolffe-lang/scent/releases/tag/v0.2.0",
+        "note": "A source tag, with no archive."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "The release is a source tag; build it from source.",
+          "url": "https://github.com/wolffe-lang/scent/releases/tag/v0.2.0"
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "`/bin/scent`, with `grep` a link to it."
+      },
+      "platforms": "Linux x86-64, macOS arm64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/scent/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "GNU grep, configured without Perl regular expressions",
+      "source": {
+        "caption": "Linux x86-64 or macOS arm64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/scent",
+          "cd scent",
+          "tools/fetch-toolchain",
+          "tools/build --all",
+          "tools/check-test"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/scent#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Map",
+          "url": "https://github.com/wolffe-lang/scent/blob/trunk/docs/MAP.md",
+          "what": "Where things are in the repository."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/scent/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "boreutils",
+        "pelt"
+      ],
+      "reread": "2026-12-05"
+    },
+    {
+      "repo": "den",
+      "name": "den",
+      "section": "1",
+      "group": "Tools",
+      "lede": "Version control written in wolf, working towards Git's repository formats and wire protocols.",
+      "about": [
+        "It is not a replacement for Git yet. Loose and packed objects, the index and work tree, local history and experimental wire services work, within limits its README measures and names.",
+        "It is written clean-room: Git is its oracle, run and compared, never read."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet; the project's release workflow prepares one as a draft before anything goes out."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "Prepared",
+          "how": "A recipe is written in the tap's repository and waits for a published release.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+        },
+        {
+          "where": "AUR",
+          "state": "Prepared",
+          "how": "A recipe is written in the tap's repository and waits for a published release. The AUR's `den` is another project.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "`/bin/den`, with `git` a link to it."
+      },
+      "platforms": "Linux x86-64, macOS arm64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/den/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "Git, pinned, built from its signed source",
+      "source": {
+        "caption": "Inside the pinned Ubuntu container, as the README sets out",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/den",
+          "cd den",
+          "tools/gate"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/den#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Map",
+          "url": "https://github.com/wolffe-lang/den/blob/trunk/docs/MAP.md",
+          "what": "Where things are in the repository."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/den/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "burrow"
+      ],
+      "reread": "2026-12-05"
+    },
+    {
+      "repo": "pelt",
+      "name": "pelt",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A POSIX shell written in wolf: `/bin/sh` on PAX, the prompt it boots to, and an ordinary program on Linux and macOS.",
+      "about": [
+        "It targets the POSIX Shell Command Language first, and adds anything of its own only after that. Every behaviour is recorded from `dash` and checked against `bash --posix`, and no shell's source is read.",
+        "How much of the standard it meets is measured clause by clause, every miss named, in [the census](https://github.com/wolffe-lang/pelt/blob/trunk/docs/CENSUS.md)."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet; the project's release workflow prepares one as a draft before anything goes out."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "Prepared",
+          "how": "A recipe is written in the tap's repository and waits for a published release.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+        },
+        {
+          "where": "AUR",
+          "state": "Prepared",
+          "how": "A recipe is written in the tap's repository and waits for a published release.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "The shell, and the first process at the console of the dev and release images."
+      },
+      "platforms": "Linux x86-64, macOS arm64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/pelt/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "`dash`, and checked against `bash --posix`",
+      "source": {
+        "caption": "Linux x86-64 or macOS arm64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/pelt",
+          "cd pelt",
+          "tools/fetch-toolchain",
+          "tools/build",
+          "target/release/pelt"
+        ],
+        "note": "Try it by running the built program; do not make a preview your login shell."
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/pelt#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Census",
+          "url": "https://github.com/wolffe-lang/pelt/blob/trunk/docs/CENSUS.md",
+          "what": "What it lacks, measured against the standard and real scripts."
+        },
+        {
+          "title": "Plan",
+          "url": "https://github.com/wolffe-lang/pelt/blob/trunk/docs/PLAN.md",
+          "what": "What comes next."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/pelt/blob/trunk/docs/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "den",
+        "boreutils",
+        "scent"
+      ],
+      "reread": "2026-12-05"
+    },
+    {
+      "repo": "boreutils",
+      "name": "boreutils",
+      "section": "1",
+      "group": "Tools",
+      "lede": "The GNU core utilities, rewritten in wolf one program at a time and tested against GNU's own.",
+      "about": [
+        "Each utility aims to be a drop-in for the behaviour users and scripts rely on and, where wolf allows, to be faster than GNU's. Speed is measured per utility and never promised.",
+        "It is written clean-room: GNU coreutils is its oracle, run and compared, never read."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet; the project's release workflow prepares one as a draft before anything goes out."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "Prepared",
+          "how": "A recipe is written in the tap's repository and waits for a published release.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+        },
+        {
+          "where": "AUR",
+          "state": "Prepared",
+          "how": "A recipe is written in the tap's repository and waits for a published release.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "The utilities, in `/bin`."
+      },
+      "platforms": "Linux x86-64, macOS arm64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/boreutils/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "GNU coreutils, differentially",
+      "source": {
+        "caption": "Linux x86-64 or macOS arm64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/boreutils",
+          "cd boreutils",
+          "tools/fetch-toolchain",
+          "tools/build"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/boreutils#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/boreutils/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "pelt",
+        "scent"
+      ],
+      "reread": "2026-12-05"
+    },
+    {
+      "repo": "lope",
+      "name": "lope",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A directory jumper written in wolf: type part of a path you visit often, and it takes you there.",
+      "about": [
+        "It is a port of gump, renamed, and held to gump's behaviour: every message and exit status matches a recording of gump."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "The directory jumper."
+      },
+      "platforms": "Linux x86-64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/lope/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "gump, the program it ports",
+      "source": {
+        "caption": "Linux x86-64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/lope",
+          "cd lope",
+          "tools/fetch-toolchain",
+          "tools/build --release",
+          "cp target/release/lope ~/.local/bin/"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/lope#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/lope/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "pelt"
+      ],
+      "reread": "2026-12-05"
+    }
+  ]
+}
