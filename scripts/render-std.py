@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('std_reference', ROOT / 'scripts/std-reference.py')
 ref = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ref)
+chrome_spec = importlib.util.spec_from_file_location('site_chrome', ROOT / 'scripts/site_chrome.py')
+chrome = importlib.util.module_from_spec(chrome_spec)
+chrome_spec.loader.exec_module(chrome)
 E = html.escape
 SECTIONS = [('types', 'Types and traits'), ('functions', 'Functions and methods'),
             ('constants', 'Constants'), ('errors', 'Errors and row tags')]
@@ -73,35 +76,33 @@ def page(title, body, toc, data):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s · wolf</title>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="%s">
 <link rel="stylesheet" href="/std/reference.css?v=%s">
 <link rel="icon" href="/wolf.svg" type="image/svg+xml">
 <script src="/std/toc.js?v=%s" defer></script>
 </head>
 <body class="std-reference">
 <a class="std-skip" href="#reference">Skip to reference</a>
-<header>
+%s
+<div class="std-head">
 <h1>%s</h1>
-<nav class="site" aria-label="Site">
-<a href="/">wolf</a><a href="/install/">install</a><a href="/play/">playground</a>
-<a href="/reading/">the book</a><a href="/std/">std</a><a href="/spec/">spec</a>
-<a href="/docs/">docs</a><a href="/changelog/">changelog</a>
-</nav>
 <p class="note">wolf-std <a href="https://github.com/wolffe-lang/wolf-std/tree/%s"><code>%s</code></a>
  · the library wolf %s ships (release commit <code>%s</code>).
 Source signatures and documentation; execution support is stated in each module.</p>
 <button id="std-toggle" type="button" aria-controls="std-toc" aria-expanded="false" hidden>Contents</button>
-</header>
+</div>
 <nav id="std-toc" aria-label="On this page">
 <button id="std-close" type="button" hidden>Close contents</button>
 <h2>On this page</h2>%s</nav>
 <main id="reference" tabindex="-1">%s</main>
-<footer><p>Generated from the pinned library source. <a href="/std/index.txt">Whole surface as plain text</a>.
+<footer class="site"><div class="inner"><p>Generated from the pinned library source. <a href="/std/index.txt">Whole surface as plain text</a>.
 <a href="/std/reference.json">JSON with source lines</a>.
-<a href="https://github.com/wolffe-lang/wolf-std/blob/%s/API-CONVENTIONS.md">API conventions</a>.</p></footer>
+<a href="https://github.com/wolffe-lang/wolf-std/blob/%s/API-CONVENTIONS.md">API conventions</a>.</p>
+%s
+</div></footer>
 </body></html>
-''' % (E(title), css, asset, E(title), pin, pin[:7], E(data['wolf_version']),
-       data['compiler_pin'][:7], toc, body, pin)
+''' % (E(title), chrome.style_href(), css, asset, chrome.masthead('/std/'), E(title), pin, pin[:7],
+       E(data['wolf_version']), data['compiler_pin'][:7], toc, body, pin, chrome.footer())
 
 
 def render(data):
