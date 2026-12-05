@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Move an explicitly named input, never track its moving trunk at build time.
-# Move compiler and std together; build.sh refuses different compiler pins.
+# Move compiler and std together: the std reference refuses any std but the one
+# the compiler's release ships (its crates/wolf_driver/STD-PIN).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ $# == 2 ]] || { echo 'usage: scripts/pin.sh wolf-book|wolf-interp|wolf-lang|wolf-std REVISION' >&2; exit 2; }
