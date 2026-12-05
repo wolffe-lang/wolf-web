@@ -144,15 +144,33 @@ class Ratchet(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('index.html is written here', out)
 
-    def test_history_admits_the_site_changelog_only(self):
-        page = {'changelog/site/index.html': 'qz12\n'}
-        code, out = run(page, LIST, 'changelog/site/index.html lane 1\n')
-        self.assertEqual(code, 1)
-        code, out = run(page, LIST, 'history changelog/site/index.html\nchangelog/site/index.html lane 1\n')
+    PAGE = ('<header>site</header>\n'
+            '<h2 id="b">Newer entry \u2014 2026-12-09</h2>\n<p>NEW</p>\n'
+            '<h2 id="a">The site exists \u2014 2026-08-13 to 2026-08-22</h2>\n<p>qz12 then</p>\n')
+
+    def page(self, new_text):
+        return {'changelog/site/index.html': self.PAGE.replace('NEW', new_text)}
+
+    def test_history_admits_old_entries_of_the_site_changelog(self):
+        line = 'history changelog/site/index.html through 2026-12-01\nchangelog/site/index.html lane 1\n'
+        code, out = run(self.page('clean'), LIST, line)
         self.assertEqual(code, 0, out)
-        code, out = run(self.UP, LIST, 'history std/up.txt\nstd/up.txt lane 2\n')
+        code, out = run(self.page('clean'), LIST, 'changelog/site/index.html lane 1\n')
+        self.assertEqual(code, 1)
+        self.assertIn('is written here', out)
+
+    def test_a_newer_entry_fails_whatever_the_count(self):
+        line = 'history changelog/site/index.html through 2026-12-01\nchangelog/site/index.html lane 2\n'
+        code, out = run(self.page('qz13 now'), LIST, line)
+        self.assertEqual(code, 1)
+        self.assertIn('changelog/site/index.html:3 rule=lane (an entry after 2026-12-01)', out)
+
+    def test_history_names_only_text_written_here(self):
+        code, out = run(self.UP, LIST, 'history std/up.txt through 2026-12-01\nstd/up.txt lane 2\n')
         self.assertEqual(code, 1)
         self.assertIn('history names std/up.txt', out)
+        code, out = run(self.UP, LIST, 'history changelog/site/index.html\n')
+        self.assertEqual(code, 2)
 
     def test_literal_counts_wait_for_the_list(self):
         code, out = run(self.UP, None, 'std/up.txt lane 2\n')

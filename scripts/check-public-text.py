@@ -39,8 +39,11 @@ and a path's findings of a kind may number at most its COUNT. A count that
 measures lower must be lowered in the same change, so the file only falls,
 and a line for a path the site no longer serves is stale. A path this
 repository writes (a page from site/, or the site's own changelog) may not
-have a line, except a path the file names on a line `history PATH`: old
-text the project chose to keep as it was written. Lines of the literal
+have a line, except a path the file names on a line
+`history PATH through DATE`: old text the project chose to keep as it was
+written, in the entries whose heading date is DATE or earlier. Findings in a
+later entry, or outside any entry, fail however the count stands: new text
+is held to the rules in full. Lines of the literal
 kinds (word, lane) are held only when PUBLIC_TEXT_DENY is set. Findings on a
 path with no line are printed one by one; a path over its count is named
 with both numbers.
@@ -109,23 +112,42 @@ def owned(served):
 
 def read_baseline(path):
     """({(path, kind): count}, {history paths}), or exit 2 naming a bad line."""
-    counts, history = {}, set()
+    counts, history = {}, {}
     for number, raw in enumerate(Path(path).read_text().splitlines(), 1):
         line = raw.split('#', 1)[0].strip()
         if not line:
             continue
         parts = line.split()
-        if len(parts) == 2 and parts[0] == 'history':
-            history.add(parts[1])
+        if len(parts) == 4 and parts[0] == 'history' and parts[2] == 'through' \
+                and re.fullmatch(r'\d{4}-\d\d-\d\d', parts[3]):
+            history[parts[1]] = parts[3]
         elif len(parts) == 3 and parts[1] in KINDS and parts[2].isdigit() and int(parts[2]) > 0:
             if (parts[0], parts[1]) in counts:
                 print('::error::public-text baseline line %d repeats %s %s' % (number, parts[0], parts[1]))
                 sys.exit(2)
             counts[(parts[0], parts[1])] = int(parts[2])
         else:
-            print('::error::public-text baseline line %d is not PATH KIND COUNT or history PATH' % number)
+            print('::error::public-text baseline line %d is not PATH KIND COUNT or history PATH through DATE' % number)
             sys.exit(2)
     return counts, history
+
+
+HEADING_DATE = re.compile(r'<h2\b[^>]*>.*?\u2014\s*(\d{4}-\d\d-\d\d)')
+_dates = {}
+
+
+def in_history(path, line, through):
+    """Whether a line of a changelog page falls in an entry dated `through` or earlier."""
+    if path not in _dates:
+        marks, current = [], None
+        for text in path.read_bytes().decode('utf-8', 'replace').splitlines():
+            if '<h2' in text:
+                found = HEADING_DATE.search(text)
+                current = found[1] if found else None
+            marks.append(current)
+        _dates[path] = marks
+    date = _dates[path][line - 1]
+    return date is not None and date <= through
 
 
 def main(argv):
@@ -146,7 +168,7 @@ def main(argv):
         literal = deny_rules(listed)
         rules += literal
         print('public text: %d literal rules from PUBLIC_TEXT_DENY' % len(literal))
-    counts, history = read_baseline(baseline) if baseline else ({}, set())
+    counts, history = read_baseline(baseline) if baseline else ({}, {})
     files = sorted(p for p in dist.rglob('*') if p.is_file() and p.suffix in TEXT)
     served = {str(p.relative_to(dist)) for p in files}
     bad = 0
@@ -166,6 +188,14 @@ def main(argv):
         rel = str(path.relative_to(dist))
         found = scan(path, rules)
         findings += len(found)
+        if rel in history:
+            new = [(n, k) for n, k in found if not in_history(path, n, history[rel])]
+            for n, k in new:
+                if k in LITERAL and not literal_on:
+                    continue
+                print('::error::public text: %s:%d rule=%s (an entry after %s)' % (rel, n, k, history[rel]))
+                bad += 1
+            found = [f for f in found if f not in new]
         for kind in sorted({k for _, k in found} | {k for (p, k) in counts if p == rel}):
             if kind in LITERAL and not literal_on:
                 continue
