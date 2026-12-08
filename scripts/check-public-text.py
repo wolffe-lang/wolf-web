@@ -38,8 +38,9 @@ not write. FILE holds one line per served path and rule kind,
 and a path's findings of a kind may number at most its COUNT. A count that
 measures lower must be lowered in the same change, so the file only falls,
 and a line for a path the site no longer serves is stale. A path this
-repository writes (a page from site/, or the site's own changelog) may not
-have a line, except a path the file names on a line
+repository writes (a page from site/, the site's own changelog, or a project
+page rendered from data/projects.json) may not have a line, except a path the
+file names on a line
 `history PATH through DATE`: old text the project chose to keep as it was
 written, in the entries whose heading date is DATE or earlier. Findings in a
 later entry, or outside any entry, fail however the count stands: new text
@@ -107,7 +108,8 @@ KINDS = {name for name, _ in GENERAL} | set(LITERAL)
 
 def owned(served):
     """Whether this repository writes the served path's text."""
-    return (ROOT / 'site' / served).is_file() or served.startswith('changelog/site/')
+    return ((ROOT / 'site' / served).is_file() or served.startswith('changelog/site/')
+            or served.startswith('projects/'))
 
 
 def read_baseline(path):
