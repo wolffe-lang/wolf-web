@@ -41,7 +41,7 @@ function withSite(edit) {
   const dir = mkdtempSync(join(tmpdir(), "lag-"));
   try {
     cpSync(join(root, "site"), dir, { recursive: true });
-    for (const rel of ["install/index.html", "play/index.html"]) {
+    for (const rel of ["install/wolf/index.html", "play/index.html"]) {
       const page = join(dir, rel);
       const next = edit(readFileSync(page, "utf-8"), rel);
       if (next !== null) writeFileSync(page, next, "utf-8");
@@ -130,10 +130,10 @@ test("a page that drops the phrase for the counted gap reds", () => {
   if (!f) return noPins();
   /* The phrase is asked for, not spelled — see measured() above. */
   const out = withSite((html, rel) =>
-    rel === "install/index.html" ? html.split(f.phrase).join("the lag") : null,
+    rel === "install/wolf/index.html" ? html.split(f.phrase).join("the lag") : null,
   );
   assert.equal(out.status, 1, "the check must notice the page stopped saying it");
-  assert.match(out.stderr, /install[\\/]index\.html/);
+  assert.match(out.stderr, /install[\\/]wolf[\\/]index\.html/);
   assert.match(out.stderr, /must carry the phrase/);
 });
 
