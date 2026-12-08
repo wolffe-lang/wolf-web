@@ -408,8 +408,10 @@ def live(registry, fetch, out=print):
         out('NOT MEASURED registry-live %s: %s' % (url, why))
     for note in notes:
         out('NOTE registry-live %s' % note)
-    out('registry-live: %d public repositories, %d in the registry (%d with a page, %d listed); %d red, %d not measured'
-        % (len(public), len(named), len(entries), len(listed), len(red), len(gaps)))
+    # A listing that never came back is no count of 0.
+    seen = '%d public repositories' % len(public) if whole else 'the public repositories not read'
+    out('registry-live: %s, %d in the registry (%d with a page, %d listed); %d red, %d not measured'
+        % (seen, len(named), len(entries), len(listed), len(red), len(gaps)))
     return 1 if red else 3 if gaps else 0
 
 
