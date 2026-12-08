@@ -176,7 +176,7 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   That is a development revision of the compiler's trunk rather than a
   release tag, a commit the compiler made after v0.2.36 and before v0.2.37,
   so the newest release whose text the interpreter carries whole is
-  eight releases behind the compiler you are installing,
+  nine releases behind the compiler you are installing,
   __COUNT_speccommits_word__ commits back. lupin 0.1.60 moved its pin there,
   and every interpreter release since has kept it, mirroring instead what
   each compiler release added. That is the shape the gap had once before:
@@ -281,9 +281,15 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   were dropped, and the program was declined, naming the function that does
   not resolve (wolf-web#55).</p>
 
-  <p>The eight releases since v0.2.36 brought 100 programs into the corpus's
+  <p>The nine releases since v0.2.36 brought 104 programs into the corpus's
   running set: 22 at v0.2.37, 16 at v0.2.38, 14 at v0.2.39, 1 at v0.2.40,
-  18 at v0.2.41 and 29 at v0.2.42, and none at v0.2.43 or v__WOLF_VERSION__.
+  18 at v0.2.41, 29 at v0.2.42 and 4 at v__WOLF_VERSION__, and none at
+  v0.2.43 or v0.2.44. The four this release brought,
+  <code>corpus/fs/dir_stream.lu</code>, <code>open_regular.lu</code>,
+  <code>rename_noreplace.lu</code> and <code>set_times_fd.lu</code>, each
+  call one of the file operations it added, and the interpreter resolves
+  none of them: each is declined in the tab and stops at that call at a
+  terminal, where the compiler runs it to the lines its header says.
   v0.2.43 lengthened two programs already in the running set,
   <code>corpus/memory/read_lend_frame.lu</code> and
   <code>read_lend_value_semantics.lu</code>, and both still print their
@@ -291,7 +297,8 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   program in the corpus, and each, made alone, stops at the call in both
   places, because the interpreter does not resolve it. At a terminal, measured with the interpreter's macOS
   arm64 release archive, 84 print what their headers say or trap as they
-  say, and 15 are declined by name. The held-directory calls of
+  say, and 19 are declined by name: the four above, and the rest for the
+  reasons that follow. The held-directory calls of
   <code>corpus/fs/at_rows.lu</code>, <code>link_at.lu</code>,
   <code>mkdir_at.lu</code> and <code>symlink_at.lu</code>,
   <code>corpus/fs/statfs_rows.lu</code>,
@@ -305,8 +312,8 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   machine's name, <code>corpus/os/hostname_rows.lu</code> and
   <code>corpus/memory/region_os_hostname_charged.lu</code>, at
   <code>os_hostname</code>. In the tab 79 print what their headers say or
-  trap as they say, and 20 are declined: the filesystem, process and socket
-  tiers decline the programs above that reach them, and
+  trap as they say, and 24 are declined: the four above; the filesystem,
+  process and socket tiers decline the programs above that reach them, and
   <code>corpus/fs/mode_fd.lu</code>, <code>open_directory.lu</code> and
   <code>corpus/os/term_lf_rows.lu</code> too, which print their headers'
   lines at a terminal; <code>corpus/os/pty_rows.lu</code>,
@@ -324,8 +331,8 @@ paired with lupin __LUPIN_VERSION__ (reference interpreter), pin …</code></pre
   verdicts; a second walk feeds every running program in the corpus to two
   modules, the one lupp.us served until now and the one this build
   publishes, both built from the same interpreter revision, and compares
-  what each prints: all 830 print the same. Under the module this build
-  publishes 611 programs exit, 57 trap and 162 are declined, where the
+  what each prints: all 834 print the same. Under the module this build
+  publishes 611 programs exit, 57 trap and 166 are declined, where the
   corpus at v0.2.41's pin gave 586, 55 and 160 of 801. At that pin the
   walk set lupin 0.1.58's module, which this site served until then, beside
   the one that build published, and five programs printed differently, each
