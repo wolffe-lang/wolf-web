@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAX · wolffe-lang</title>
+<meta name="description" content="PAX, a Linux-compatible operating system written in wolf: what it is, what it ships, how it boots, its packages and their root key.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/wolf.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- masthead -->
+
+<main id="main">
+<header class="page">
+  <h1>PAX</h1>
+  <p class="sub">A Linux-compatible operating system written in wolf.
+  Pre-alpha.</p>
+</header>
+
+<section aria-labelledby="what">
+  <h2 id="what">What it is</h2>
+  <p>A kernel that runs Linux's x86-64 programs unmodified, statically linked
+  and with Linux's system call numbers, and a userspace built in wolf. It is a
+  clean-room implementation of Linux's userspace interface: it contains,
+  translates and derives from no Linux kernel source, and its repository lists
+  what each part was written from. Every behaviour its README claims is a
+  scripted test under QEMU that CI runs, and where the behaviour is Linux's, the
+  test holds PAX byte for byte to a real Linux booted the same way.</p>
+  <p><strong>PAX is not a security boundary.</strong> Its permission checks hold
+  for honest programs; the kernel has never been fuzzed or audited, and a live
+  stick, like an installed console until its owner sets a password, lets
+  <code>root</code> in without one.</p>
+</section>
+
+<section aria-labelledby="ships">
+  <h2 id="ships">What it ships</h2>
+  <p>The images carry their programs, each written in wolf:
+  <a href="/projects/pelt/">pelt</a> is the shell,
+  <a href="/projects/boreutils/">boreutils</a> fills <code>/bin</code>,
+  <a href="/projects/scent/">scent</a> answers as <code>grep</code>,
+  <a href="/projects/den/">den</a> as <code>git</code> and
+  <a href="/projects/burrow/">burrow</a> as <code>ssh</code>, with its server.
+  <a href="/projects/lobo/">lobo</a> serves the web,
+  <a href="/projects/wolf-interp/">lupin</a> runs wolf with its standard library
+  beside it, and an editor, a debugger, a service manager, the
+  <a href="/projects/lope/">directory jumper</a> and the package client are there
+  too. The installer puts the games, with their source, in the user's
+  <code>~/Games</code>.</p>
+  <p><code>/etc/pax-release</code> on a running system names the exact input of
+  every program in the image, and the kernel prints its own commit and digest on
+  every boot, so a transcript says which kernel ran.</p>
+</section>
+
+<section aria-labelledby="boot">
+  <h2 id="boot">How it boots</h2>
+  <p>From one hybrid ISO, under BIOS and under UEFI; from a GPT disk; or from a
+  live USB stick, with a guided installer onto the disk the stick names. Building
+  an image and booting it needs a Linux x86-64 host with QEMU;
+  <a href="https://github.com/wolffe-lang/pax#readme">its README</a> walks
+  through each step, the disks and the network it drives, and what it does not
+  do yet.</p>
+</section>
+
+<section aria-labelledby="packages">
+  <h2 id="packages">Packages</h2>
+  <p>The <a href="https://pkg.lupp.us/packages/">package repository</a> is
+  experimental. Its client, <a href="/projects/paxage/">pxg</a>, installs into a
+  disposable root on a filesystem of its own, never into the running system;
+  <a href="https://github.com/wolffe-lang/paxage/blob/trunk/docs/FIRST-PACKAGE.md">your
+  first package</a> walks through it, starting with the root key below.</p>
+</section>
+
+<section aria-labelledby="root-key">
+  <h2 id="root-key">The repository's root key</h2>
+  <p>The repository's trust root is its first root metadata file,
+  <code>metadata/1.root.json</code>. Check its bytes before you pass it to the
+  client: if they do not match, stop.</p>
+  <dl class="facts">
+    <dt>SHA-256</dt><dd><code>__PAX_ROOT_SHA256__</code></dd>
+    <dt>Size</dt><dd>__PAX_ROOT_SIZE__ bytes</dd>
+    <dt>Expires</dt><dd><code>__PAX_ROOT_EXPIRES__</code></dd>
+    <dt>Root threshold</dt><dd>__PAX_ROOT_THRESHOLD__</dd>
+  </dl>
+  <p>Its root-role key IDs:</p>
+<pre><code>__PAX_ROOT_KEYS__</code></pre>
+  <p class="note">Printed from a pinned copy of paxage's
+  <a href="https://github.com/wolffe-lang/paxage/blob/trunk/docs/TRUST-ANCHOR.md">trust
+  anchor</a>, which stays the canonical record and says how to check the file.
+  This page publishes the same identity apart from the repository it
+  authenticates, and the build refuses a copy that is not the one it pinned.</p>
+</section>
+
+<section aria-labelledby="licence">
+  <h2 id="licence">Licence</h2>
+  <p>GPL-3.0, with the wolf Training Data Permission, as its repository
+  states.</p>
+</section>
+</main>
+
+<footer class="site">
+<div class="inner">
+<!-- footer -->
+</div>
+</footer>
+</body>
+</html>
