@@ -152,6 +152,11 @@ if grep -rl '__WOLF_VERSION__\|__LUPIN_VERSION__' "$DIST"; then
 fi
 echo "  version prose stamped: wolf $WOLF_VER, lupin $LUPIN_VER"
 
+# /pax/ prints the package repository's root key from data/pax/, a pinned copy
+# of paxage's trust anchor. The stamp refuses a copy that is not the blob
+# data/pax/SOURCE records.
+python3 scripts/pax-anchor.py --stamp "$DIST"
+
 # The other class of claim that rots without failing anything: how big a
 # document is. The spec and docs pages print a size beside every link so a
 # reader knows what one costs before following it, and those numbers were
@@ -386,7 +391,7 @@ done
 # reader, and did: the 2026-09-02 changelog entry quoting `__WOLF_VERSION__` reached
 # dist/ with the token intact, past a guard that had already run. Sweep the
 # finished tree, where every generated page is finally present.
-if grep -rl '__WOLF_VERSION__\|__LUPIN_VERSION__\|__KIB_\|__COUNT_\|__PIN_' "$DIST"; then
+if grep -rl '__WOLF_VERSION__\|__LUPIN_VERSION__\|__KIB_\|__COUNT_\|__PIN_\|__PAX_' "$DIST"; then
   echo "a placeholder reached the finished dist/ (the files above)" >&2
   echo "the early sweep runs on site/ only; a generated page needs its own" >&2
   exit 1
