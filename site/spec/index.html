@@ -832,7 +832,17 @@
       gives every attempt what is left of one end
       (<code>[os.net.connect.addrs]</code>), and byte reads and writes that
       wait against an absolute end on <code>time_now_ms</code>'s clock
-      (<code>[os.net.io.until]</code>). Anchors <code>[os.*]</code>.</dd>
+      (<code>[os.net.io.until]</code>). v0.2.45 added a directory read
+      through one fixed buffer (<code>[os.fs.dir.stream]</code>), three file
+      operations that do exactly what they say: a held file's times set on its
+      inode, an open that grants only the access asked for and truncates only
+      a regular file, and a rename that never replaces or copies
+      (<code>[os.fs.times.fd]</code>, <code>[os.fs.open.regular]</code>,
+      <code>[os.fs.rename.noreplace]</code>), and the calls a backup inventory
+      needs: a cursor over a held directory that stops at the limits its caller
+      sets, and calls that each address one raw-byte name inside it
+      (<code>[os.fs.cursor]</code>, <code>[os.fs.component]</code>).
+      Anchors <code>[os.*]</code>.</dd>
   </dl>
 </section>
 
