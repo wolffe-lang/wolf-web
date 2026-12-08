@@ -163,6 +163,12 @@ jobs:
       - name: the project pages are the registry, rendered
         run: python3 scripts/render-projects.py data/projects.json dist --check
 
+      # /pax/ prints the package repository's root key. The pinned copy of
+      # paxage's trust anchor must be the blob it records, and the page must
+      # state every part of the identity that copy states.
+      - name: the PAX root key is the pinned trust anchor's
+        run: python3 scripts/pax-anchor.py --check dist
+
       - name: the site has what it advertises
         run: |
           test -s dist/index.html
