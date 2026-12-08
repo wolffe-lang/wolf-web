@@ -121,6 +121,40 @@ class Render(unittest.TestCase):
             with self.assertRaises(ValueError):
                 render.fill_install(DATA['entries'], d)
 
+    def test_a_listed_repository_is_on_the_index_with_no_page(self):
+        out = render.render(DATA)
+        self.assertNotIn('gamma/index.html', out)
+        self.assertIn('<dt><a href="https://github.com/wolffe-lang/gamma">gamma</a></dt>', out['index.html'])
+        self.assertIn(DATA['listed'][0]['note'], out['index.html'])
+        self.assertEqual(json.loads(out['index.json'])['listed'], DATA['listed'])
+
+    def test_a_licence_not_stated_links_no_file(self):
+        data = copy.deepcopy(DATA)
+        data['entries'][1]['licence'] = 'Not stated'
+        page = render.render(data)['beta/index.html']
+        self.assertIn('<dd>Not stated in the repository</dd>', page)
+        self.assertNotIn('beta/blob/trunk/LICENSE', page)
+
+    def test_the_hub_groups_projects_without_a_channel_by_their_pax_state(self):
+        data = copy.deepcopy(DATA)
+        def quiet(repo, pax):
+            e = copy.deepcopy(data['entries'][1])
+            e.update(repo=repo, name=repo, see_also=[], pax={'state': pax, 'note': 'For the test.'})
+            e['channels'] = [{'where': w, 'state': 'None', 'how': 'Not packaged.'} for w in render.CHANNELS]
+            return e
+        data['entries'] += [quiet('delta', 'In the image'), quiet('zeta', 'None'), quiet('epsilon', 'In the image'),
+                            quiet('eta', 'Installer')]
+        table = render.install_table(data['entries'])
+        rows = table.split('<tbody>')[1].split('</tbody>')[0].strip().split('\n')
+        self.assertEqual(len(rows), 4)
+        self.assertIn('<a href="/projects/alpha-lang/">alpha</a>', rows[0])
+        self.assertIn('<a href="/projects/beta/">beta</a>', rows[1])
+        self.assertIn('<th scope="row"><a href="/projects/delta/">delta</a>, '
+                      '<a href="/projects/epsilon/">epsilon</a></th>', rows[2])
+        self.assertIn('In the image', rows[2])
+        self.assertIn('<a href="/projects/eta/">eta</a></th>', rows[3])
+        self.assertNotIn('zeta', table)
+
 
 if __name__ == '__main__':
     unittest.main()
