@@ -121,7 +121,7 @@
   __LUPIN_VERSION__, was built to <code>__PIN_specrev_short__</code>, which is
   a development revision of the compiler's trunk and not a release tag, a
   commit the compiler made after v0.2.36 and before v0.2.37. So the newest
-  release whose text this tab reads whole is eight releases behind the one
+  release whose text this tab reads whole is nine releases behind the one
   <a href="/install/">install</a> advertises,
   __COUNT_speccommits_word__ commits of the compiler's own history back.
   lupin 0.1.60 moved the pin there, and each interpreter release since has
@@ -177,8 +177,10 @@
   each time, every time on a revision short of the first of those tags, so
   the gap was five steps at v0.2.41's pin — and then the compiler tagging
   once more with no mirror release at all, so it was six steps at v0.2.42's
-  — and now the compiler tagging twice more, again with no mirror release,
-  so the gap this page shows is eight steps. The two
+  — and then the compiler tagging twice more, again with no mirror release,
+  so it was two steps wider at v0.2.44's — and now the compiler tagging once
+  more, still with no mirror release, so the gap this page shows is a step
+  wider again. The two
   implementations tag on their own schedules and the interpreter follows the compiler, so a gap opens at every compiler release
   and closes when the mirror catches up. A program that answers differently
   here from a __WOLF_VERSION__ you download today may be a disagreement about
@@ -262,7 +264,7 @@
   that exits 0 on both sides, so every running program in the corpus was
   walked a second time, through this module and through the one this page
   served before it. At these pins the two are one interpreter release built
-  from one revision, and all 830 print the same. At v0.2.41's pin the one
+  from one revision, and all 834 print the same. At v0.2.41's pin the one
   before was lupin 0.1.58's, and five printed differently under the two,
   each a program that was declined or trapped under the old module and
   printed its header's lines under the new one: the three that had waited
@@ -312,8 +314,14 @@
   specification makes it and prints what the compiler prints.</p>
 
   <p><strong>The compiler's newest calls do not resolve here yet.</strong>
-  The release <a href="/install/">install</a> advertises brought no program
-  into the corpus's running set, and neither did v0.2.43. That release added
+  The release <a href="/install/">install</a> advertises brought four
+  programs into the corpus's running set, <code>corpus/fs/dir_stream.lu</code>,
+  <code>open_regular.lu</code>, <code>rename_noreplace.lu</code> and
+  <code>set_times_fd.lu</code>, each calling one of the file operations it
+  added. This interpreter resolves none of them, so the tab declines each,
+  naming the call that does not resolve, and at a terminal each stops at
+  that call the same way; the compiler runs each to the lines its header
+  says. v0.2.44 brought none, and neither did v0.2.43. That release added
   one program the compiler refuses, a struct lent for a call and handed
   <code>mut</code> in the same call (E1002), and lengthened two that run
   here, <code>corpus/memory/read_lend_frame.lu</code> and
