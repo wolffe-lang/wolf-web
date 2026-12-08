@@ -42,11 +42,16 @@ def partial(name):
 
 
 def current_href(rel):
-    """The href the masthead marks on the page at dist-relative path REL, or None."""
+    """The href the masthead marks on the page at dist-relative path REL, or None.
+
+    A page marks the entry for its top-level section when the masthead has one:
+    /std/net/ marks nothing, since std is reached through Docs, not the
+    masthead; /install/wolf/ marks Install."""
     parts = rel.split('/')
     if len(parts) == 1:
         return '/' if parts[0] == 'index.html' else None
-    return '/' + parts[0] + '/'
+    href = '/' + parts[0] + '/'
+    return href if 'href="%s"' % href in partial('_masthead.html') else None
 
 
 def masthead(current):
