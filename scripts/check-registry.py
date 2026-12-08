@@ -64,8 +64,7 @@ def validate(value, schema, where):
     if kind and not isinstance(value, TYPES[kind]):
         return [(where, 'is not %s %s' % ('an' if kind[0] in 'aeio' else 'a', kind))]
     if 'enum' in schema and value not in schema['enum']:
-        out.append((where, '%r is not one of %s' % (
-            value, ', '.join(x if isinstance(x, str) else json.dumps(x) for x in schema['enum']))))
+        out.append((where, '%r is not one of %s' % (value, ', '.join(schema['enum']))))
     if isinstance(value, str):
         if 'pattern' in schema and not re.search(schema['pattern'], value):
             out.append((where, 'does not match %s' % schema['pattern']))
