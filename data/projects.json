@@ -994,7 +994,7 @@
       "group": "Language and toolchain",
       "lede": "The wolf language text: the book this site serves, also as one markdown file and a PDF.",
       "about": [
-        "The edition [on this site](/reading/) is the canonical one, typeset to read like a printed book; the single-file markdown and the PDF come from the same source. Most chapters are written; the rest, and a few sections, wait for features the toolchain cannot run yet, and say so on their own pages.",
+        "The edition [on this site](/reading/) is the canonical one, typeset to read like a printed book; the markdown edition in one file and the PDF come from the same source. Most chapters are written; the rest, and a few sections, wait for features the toolchain cannot run yet, and say so on their own pages.",
         "Every code sample in it runs: a tool extracts each one and executes it against the pinned compiler and interpreter, replays its console blocks and compares their output byte for byte."
       ],
       "status": {
@@ -1067,7 +1067,7 @@
       "lede": "Another wolf compiler, this one written in wolf, on its way to compiling itself.",
       "about": [
         "It works from wolf's specification, and the reference compiler is its judge: over a shared corpus, every program it compiles has to produce the same output, exit status and traps. Its backend hands assembly to [clef](/projects/clef/) and objects to [ligature](/projects/ligature/), both in wolf, so building a program with it involves no Rust, LLVM or binutils.",
-        "Today it compiles a core of the language to a static Linux executable, and refuses a program outside that core by name. The aim is a fixed point: the reference compiler builds fenrir, that fenrir builds itself, the result builds itself once more, and the last two binaries are the same byte for byte."
+        "Today it compiles a core of the language to a static Linux executable, and refuses a program outside that core by name. The aim is a fixed point: built by the reference compiler, fenrir builds itself, that build builds itself once more, and the last two binaries are the same byte for byte."
       ],
       "status": {
         "state": "Unreleased",
@@ -2055,7 +2055,7 @@
       "name": "sync-repos",
       "section": "1",
       "group": "Tools",
-      "lede": "Clones each repository of the GitHub organizations you name, and fast-forwards the clones you already have.",
+      "lede": "Clones every repository in the GitHub organizations you name, and fast-forwards the clones you already have.",
       "about": [
         "It does without `gh`: it asks GitHub's API over HTTPS for an organization's repositories, then clones and pulls with `git`, or on PAX with [den](/projects/den/). It is written for PAX first, and builds on Linux and macOS as well."
       ],
@@ -2187,7 +2187,7 @@
       "group": "Tools",
       "lede": "A `make` for the plain Makefile subset of GNU make, written by a language model trained to write wolf, under human review.",
       "about": [
-        "It covers targets and prerequisites, recipes, every flavour of variable, the automatic variables, rebuilding by modification time, `-n`, `-k`, `-j`, `include`, conditionals, `define` and GNU make's functions. Whatever it refuses, it names, and where it differs, it says so. Its tests run each case next to GNU make and compare the output, the exit status and the files each one writes.",
+        "It covers targets and prerequisites, recipes, every flavour of variable, the automatic variables, rebuilding by modification time, `-n`, `-k`, `-j`, `include`, conditionals, `define` and GNU make's functions. Whatever it refuses, it names, and where it differs, it says so. Its tests run each case next to GNU make and compare what each prints, its exit status and the files it writes.",
         "A reviewer judged each phase of the work and wrote the prompt for the next."
       ],
       "status": {
@@ -2758,7 +2758,7 @@
       "name": "wolf-web",
       "section": "7",
       "group": "This project",
-      "lede": "This site: the book, a playground that runs wolf in your browser, the docs and the standard-library reference, all built from pinned sources.",
+      "lede": "This site: the book, a playground that runs wolf in your browser, the documentation and the standard-library reference, all built from pinned sources.",
       "about": [
         "Each page is generated from pinned checkouts of the compiler, the interpreter, the standard library and the book, so no page can name a wolf version that was never released. The [playground](/play/) runs lupin, compiled to WebAssembly, in your browser, and the [about page](/about/) says how the site is built and checked."
       ],
