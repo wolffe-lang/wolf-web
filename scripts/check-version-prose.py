@@ -62,7 +62,7 @@ a fact about that day.
 
 So the grammar admits a third column in the clock's place:
 
-    site/install/index.html v0.2.9 3 audited-at-wolf=0.2.11   re-read at a bump
+    site/install/wolf/index.html v0.2.9 3 audited-at-wolf=0.2.11   re-read at a bump
     CHANGELOG.md            v0.2.9 2 frozen                   history, no clock
 
 `frozen` is `counted=0` spelled for literals — the idea count-allowlist.txt
@@ -193,7 +193,7 @@ for (path, literal) in sorted(set(allowed) - set(found)):
 # Half three: the placeholders. Their clock is their own name, so a
 # __LUPIN_VERSION__ sentence is re-read when the interpreter tags even when
 # every literal beside it rides the wolf clock — which is the pin-lag
-# paragraph on /install/ and /play/, exactly.
+# paragraph on /install/wolf/ and /play/, exactly.
 PLACEHOLDER = {"__WOLF_VERSION__": "wolf", "__LUPIN_VERSION__": "lupin"}
 STAMP = re.compile(
     r"^(\S+)\s+(__(?:WOLF|LUPIN)_VERSION__)\s+(\d+)\s+bound=(\d+)"
