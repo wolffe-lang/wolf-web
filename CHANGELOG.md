@@ -20,6 +20,17 @@ at one set of pins, and no later pin can make that false. The audits are not
 asking you to re-read them. They are making you derive a number, and check a
 version, before you serve it.
 
+## Every public project — 2026-12-08
+
+/projects/ now covers every public repository of the project: each one with a
+README has a page, and the ones without are listed by name until they have
+one. The tools a language model wrote say so in their first line, and name no
+model. The install hub's table keeps a row for each project that installs
+from a channel and gathers the rest by what PAX carries them as; a project
+with neither builds from source alone. The docs hub and /pax/ link the new
+pages. The registry's check now also holds its licence words, See also lines
+that name only pages, and the sentence the model-written tools carry.
+
 ## The front door — 2026-12-08
 
 The front page is new: wolffe-lang as a whole, the language, the system and
