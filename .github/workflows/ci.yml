@@ -325,6 +325,49 @@ jobs:
         if: github.ref == 'refs/heads/trunk' && github.event_name == 'push'
         with: {name: site, path: "${{ runner.temp }}/site.tar.gz", retention-days: 7, if-no-files-found: error}
 
+  registry-live:
+    # The registry is what the world says: the nightly reads GitHub, the AUR and
+    # the package repository, and goes red on drift (a release, a formula, an AUR
+    # package or a README that no longer matches its entry) and is never green
+    # when a read did not come back (exit 3, not measured). Scheduled and manual
+    # runs only: a pull request or a push is no reason to read the world.
+    if: ${{ (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'full-matrix') || contains(github.event.pull_request.labels.*.name, 'ci') || contains(github.event.pull_request.labels.*.name, 'release-matrix')) && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+    name: the registry is what the world says
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.9'}
+      - name: every entry against the releases, the tap, the AUR, the package repository and its README
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check-registry.py --live
+
+  nightly-red:
+    # A red scheduled run on trunk opens one issue, "nightly red: CI on trunk",
+    # labelled nightly-red, or comments on the one already open; it is closed by
+    # hand once a nightly is green again.
+    name: nightly red, an issue
+    needs: [std-reference, build, registry-live]
+    if: ${{ failure() && github.event_name == 'schedule' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: open or update the nightly-red issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          WORKFLOW: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: ci/nightly-red.sh
+
   deploy:
     name: deploy to lupp.us
     needs: [build, std-reference]
