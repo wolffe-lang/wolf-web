@@ -149,6 +149,11 @@ class Ratchet(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('index.html is written here', out)
 
+    def test_the_project_pages_are_written_here(self):
+        code, out = run({'projects/x/index.html': 'qz12\n'}, LIST, 'projects/x/index.html lane 1\n')
+        self.assertEqual(code, 1)
+        self.assertIn('projects/x/index.html is written here', out)
+
     PAGE = ('<header>site</header>\n'
             '<h2 id="b">Newer entry \u2014 2026-12-09</h2>\n<p>NEW</p>\n'
             '<h2 id="a">The site exists \u2014 2026-08-13 to 2026-08-22</h2>\n<p>qz12 then</p>\n')
