@@ -115,5 +115,13 @@
       ],
       "reread": "2026-12-08"
     }
+  ],
+  "listed": [
+    {
+      "repo": "gamma",
+      "name": "gamma",
+      "group": "Tools",
+      "note": "An invented repository with no README, so it has no page."
+    }
   ]
 }

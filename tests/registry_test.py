@@ -83,6 +83,49 @@ class Registry(unittest.TestCase):
         self.assertIn('the repository alpha-lang has more than one entry', found)
         self.assertIn('the channel %s has more than one row' % e['channels'][0]['where'], found)
 
+    def test_a_listed_repository_carries_its_name_group_and_note_only(self):
+        data = copy.deepcopy(DATA)
+        self.assertEqual(registry.validate(data, SCHEMA, 'registry'), [])
+        data['listed'][0]['about'] = ['A paragraph a listed repository has no page to show.']
+        self.assertIn(('registry.listed[0]', 'has an unknown field about'), registry.validate(data, SCHEMA, 'registry'))
+
+    def test_see_also_goes_to_a_page_not_a_listed_repository(self):
+        e = entry('beta')
+        e['see_also'] = ['gamma']
+        found, _ = registry.rules([e], DATA['listed'])
+        self.assertIn('See also names gamma, which is listed without a page', [why for _, why in found])
+
+    def test_a_listed_repository_is_one_entry_like_any_other(self):
+        listed = [dict(DATA['listed'][0], repo='beta')]
+        found, _ = registry.rules([entry('beta')], listed)
+        self.assertIn('the repository beta has more than one entry', [why for _, why in found])
+
+    def test_a_listed_note_writes_no_version_and_no_count(self):
+        listed = [dict(DATA['listed'][0], note='Recipes at 0.3.1, ' + 'twelve' + ' of them, with no README yet.')]
+        found = [why for _, why in registry.rules([], listed)[0]]
+        self.assertIn('note writes a version; versions live in the status', found)
+        self.assertIn("note writes a count; counts belong to the project's own pages, linked", found)
+
+    def test_a_model_written_entry_says_so_in_its_lede(self):
+        e = entry('beta')
+        e['see_also'] = []
+        e['model_written'] = True
+        self.assertEqual(registry.validate({'entries': [e]}, SCHEMA, 'registry'), [])
+        self.assertIn('a model-written entry\'s lede says it was ' + registry.MODEL_WRITTEN, whys([e]))
+        e['lede'] = 'A tool for the tests, %s.' % registry.MODEL_WRITTEN
+        self.assertEqual(whys([e]), [])
+        del e['model_written']
+        self.assertIn('the lede says a language model wrote it; the entry is not marked model_written', whys([e]))
+        e['model_written'] = False
+        self.assertTrue(registry.validate({'entries': [e]}, SCHEMA, 'registry'))
+
+    def test_the_licence_words(self):
+        for word, ok in (('GPL-3.0-only', True), ('GPL-3.0', True), ('Apache-2.0', True), ('Not stated', True),
+                         ('MIT', False), ('None', False)):
+            e = entry('beta')
+            e['licence'] = word
+            self.assertEqual(registry.validate({'entries': [e]}, SCHEMA, 'registry') == [], ok, word)
+
 
 if __name__ == '__main__':
     unittest.main()
