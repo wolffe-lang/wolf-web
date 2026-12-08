@@ -2155,7 +2155,7 @@
       "name": "mk",
       "section": "1",
       "group": "Tools",
-      "lede": "A `make` for the plain Makefile subset of GNU make, written by a language model trained to write wolf, under human review.",
+      "lede": "A `make` for the plain Makefile subset of GNU make.",
       "about": [
         "It covers targets and prerequisites, recipes, every flavour of variable, the automatic variables, rebuilding by modification time, `-n`, `-k`, `-j`, `include`, conditionals, `define` and GNU make's functions. Whatever it refuses, it names, and where it differs, it says so. Its tests run each case next to GNU make and compare the output, the exit status and the files each one writes.",
         "A reviewer judged each phase of the work and wrote the prompt for the next."
