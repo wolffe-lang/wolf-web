@@ -1,0 +1,6 @@
+# data/pax/TRUST-ANCHOR.md is this file of paxage, byte for byte. paxage's copy
+# is canonical; /pax/ prints the identity it states (scripts/pax-anchor.py).
+repository https://github.com/wolffe-lang/paxage
+commit bd0b719a6ae5cd15c47b45c96b48282e801b4d90
+path docs/TRUST-ANCHOR.md
+blob 91dba76b09349aab7de62fcdcbfd46f5eccbc2f7
