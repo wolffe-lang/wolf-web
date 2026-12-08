@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>wolf</title>
-<meta name="description" content="Wolf is a compiled systems language. Memory lives in regions the compiler infers, so a program carries no lifetime annotations.">
+<title>wolffe-lang: wolf, PAX and the programs written in them</title>
+<meta name="description" content="wolffe-lang builds wolf, a compiled systems language, PAX, an operating system written in it, and the programs PAX runs.">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/wolf.svg" type="image/svg+xml">
 </head>
@@ -16,17 +16,60 @@
 <header class="page opening">
   <img class="mark" src="/wolf.svg" alt="" width="72" height="72">
   <div>
-    <h1>wolf</h1>
-    <p class="sub">A compiled systems language. Pre-alpha; the surface still moves.</p>
+    <h1>wolffe-lang</h1>
+    <p class="lede">A compiled systems language, <strong>wolf</strong>; an
+    operating system written in it, <strong>PAX</strong>; and the programs PAX
+    runs, each written in wolf and tested against the program it replaces.</p>
+    <p class="note">All of it is pre-alpha. The language's surface still moves,
+    and PAX is not a security boundary.</p>
   </div>
 </header>
-<section>
+
+<div class="parts">
+<section class="part" aria-labelledby="part-language">
+  <h2 id="part-language">The language</h2>
+  <p class="what">wolf __WOLF_VERSION__</p>
   <p>Memory lives in regions the compiler infers, so a program carries no
-  lifetime annotations. Allocation goes through arenas by default. A region
-  moves between tasks instead of being shared, which is what keeps concurrent
-  access safe, and the aliasing that falls out of that is information the
-  optimizer gets to use. Arithmetic is checked in every profile, including
-  release.</p>
+  lifetime annotations. Arithmetic is checked in every build profile.
+  Programs compile to native code through the compiler's own backend.</p>
+  <ul>
+    <li><a href="/language/">What wolf is</a></li>
+    <li><a href="/play/">Run it in the browser</a></li>
+    <li><a href="/reading/">The Wolf Book</a></li>
+    <li><a href="/spec/">The specification</a></li>
+  </ul>
+</section>
+<section class="part" aria-labelledby="part-system">
+  <h2 id="part-system">The system</h2>
+  <p class="what">PAX</p>
+  <p>A kernel that runs Linux's x86-64 programs unmodified, written from the
+  documented interface rather than from Linux's source, with a userspace in
+  wolf. It boots under BIOS and UEFI from an ISO, a disk or a USB stick.</p>
+  <ul>
+    <li><a href="/pax/">What PAX is</a></li>
+    <li><a href="https://pkg.lupp.us/packages/">Its packages</a></li>
+    <li><a href="/pax/#boot">Build and boot it</a></li>
+  </ul>
+</section>
+<section class="part" aria-labelledby="part-programs">
+  <h2 id="part-programs">The programs</h2>
+  <p class="what">pelt, den, yew, warren&nbsp;…</p>
+  <p>A shell, version control, an editor, a terminal multiplexer, coreutils,
+  grep, tar, ssh, a debugger, a web server, and games. PAX ships most of them;
+  most also build on Linux and macOS.</p>
+  <ul>
+    <li><a href="/projects/">Every project</a></li>
+    <li><a href="/projects/pelt/">pelt, the shell</a></li>
+    <li><a href="/install/">What installs where</a></li>
+  </ul>
+</section>
+</div>
+
+<section class="sample" aria-labelledby="first">
+  <h2 id="first">A first program</h2>
+  <p>The callee allocates into the caller's region, so the list lives in
+  <code>tmp</code> and is freed with it. The bracketed names are the
+  specification clauses the program is held to.</p>
 
 <pre><code>fn fill(n: int) -&gt; List[int] {
     var xs = List[int]()           // lands in the caller's current region
@@ -43,916 +86,42 @@ fn main() -&gt; !int {
     if total == 4950 { 0 } else { 1 }
 }</code></pre>
 
-  <p>That is <code>corpus/memory/region_ambient_ok.lu</code>, verbatim below its
-  header. The callee allocates into the caller's region, so the list lives in
-  <code>tmp</code> and dies with it, and the bracketed names in the comments are
-  the specification clauses the program is pinned to.
-  <a href="/play/">Run it in the browser</a>, along with __COUNT_samples_odd__ other
-  programs from the same corpus.</p>
+  <p class="note">From the conformance corpus,
+  <code>memory/region_ambient_ok.lu</code>.
+  <a href="/play/">Open it in the playground</a>.</p>
 </section>
 
-<section>
-  <h2>What runs today</h2>
-  <!-- __WOLF_VERSION__ is stamped by build.sh from the pinned wolf-lang
-       CHANGELOG, so this claim tracks the pin instead of fossilizing. -->
-  <p>v__WOLF_VERSION__ is tagged, still under the codename wolfgang. <code>wolf
-  build</code> and <code>wolf run</code> compile <code>.lu</code> source to
-  native machine code through the compiler's own backend, with no LLVM in the
-  loop. <code>wolf build --release</code> emits textual LLVM IR and hands it
-  to the system clang — no LLVM libraries linked, no new dependencies. Both
-  tiers produce the same verdict and the same output on every corpus program
-  they both execute, and CI holds a floor under how many that is, so the
-  comparison cannot quietly shrink to nothing. A binary never claims a release
-  it is not: <code>wolf --version</code> built anywhere but the tag answers
-  with the build's commit.</p>
-
-  <p><strong><code>match</code> is the switch you were reaching for.</strong>
-  In statement position it is what a reader from any C-family language expects,
-  and the arm that was missing is there:</p>
-
-<pre><code>match n {
-    0 =&gt; ...,
-    1 | 2 =&gt; ...,
-    3..=9 =&gt; ...,
-    n if n % 2 == 0 =&gt; ...,
-    _ =&gt; ...,
-}</code></pre>
-
-  <p><code>lo..hi</code> and <code>lo..=hi</code>, over integer and
-  <code>char</code> literals, in any pattern position, composed with
-  <code>|</code>, with guards and with <code>@</code>. Both ends are literals:
-  no identifiers, no expressions, and no open ends, because <code>..hi</code>
-  and <code>lo..</code> are how a slice is spelled — and a parser that refuses
-  one now says the word "range" instead of leaving you to work out which of the
-  two you had written. A range no value can match is <code>E0815</code> before
-  the program runs. Exhaustiveness computes no union, so a <code>_</code> or a
-  binder arm is still required after range arms, and when one is missing the
-  diagnostic names the first value nothing covers. The guarded arm in that
-  chain is new as well. Native lowering used to refuse <code>n if n % 2 ==
-  0 =&gt;</code> standing before a <code>_</code> — as conservatism, while the
-  checked machine and the interpreter both ran it — and the refusal named the
-  wrong arm. It lowers on both tiers now, and the switch above is
-  byte-identical on both.</p>
-
-  <p><strong>And the compiler stopped blaming itself for your program.</strong>
-  <code>s[l-1..l] = "{t}"</code>, which is a reasonable thing to try when you
-  want to change the last character of a string, was answered <code>cannot
-  compile this yet</code> and a pointer at the ledger of things the backend has
-  not got to. That was backwards. A <code>str</code> never changes after it is
-  built and a slice of one is a view, so there is no place on the left of that
-  <code>=</code>, today or ever. <code>[mem.str.imm]</code> rules it and
-  <strong>E0416</strong> says it — <code>cannot assign through a str slice: s
-  is immutable</code> — with the three spellings that do work in the note.</p>
-
-  <p><strong>A send in a loop body is a warning, not a mismatch.</strong>
-  <code>chan.send</code> is typed <code>() ! {closed, cancelled}</code> now,
-  which is the row <code>[conc.chan.close]</code> had always described, and
-  typing it raised a question: what does a fallible <code>()</code> mean where
-  <code>()</code> is expected? <code>[type.unit]</code> answers it. The body of
-  a loop, an else-less <code>if</code> and a unit function are unit contexts,
-  and a <code>!()</code> tail in one is a warned discard — W0601 — never an
-  error. <code>ch.send(v)?</code> hands the failure to the enclosing scope and
-  <code>else</code> handles it on the spot; the corpus spells the first. A task
-  closure's tail is the one different case, and the clause says why: the scope
-  consumes it and re-raises the row when it exits.</p>
-
-  <p>Around those three, that release was the language reading what a signature
-  already said. A body's tail is checked against the declared result
-  (<code>[type.fn.ret]</code>, E0401 at the tail rather than somewhere
-  downstream of it), and a <code>!T</code> is two values that no operator reads
-  (<code>[type.row.operand]</code>, E0409 on either side). Nothing moved in the
-  compiler for either one: both rules were being enforced and neither was
-  written down, and <code>lupin</code> enforces both. Two more, for anyone who
-  records a number: a module's interface hash is over the interface alone, so a
-  toolchain bump no longer moves every hash in the file; and the commit in a
-  development build's version string is seven characters by decision, from
-  every clone, rather than whatever the object count makes <code>git rev-parse
-  --short</code> guess.</p>
-
-  <!-- The three showcases above are the language, not this release: they came
-       in with an earlier one and they are what a reader meets first. The
-       paragraph below is what the advertised release itself moved. Keeping the two
-       apart is the point — a showcase written at one release and left under
-       the next release's stamp reads as a claim about the wrong release, and
-       the stamp cannot fossilize, so nothing else would catch it. -->
-  <p><strong>The release this page advertises keeps the kernel's answer when a
-  program is started by a path that runs through a file, and lets a release
-  build inline the small helpers it used to call.</strong> A spawn whose
-  program name holds a <code>/</code>, and whose path runs through a regular
-  file (<code>file/prog</code>), answers <code>io</code> with
-  <code>os_error()</code> 20, the kernel's ENOTDIR, where a spawn with a
-  descriptor map and a job spawn answered <code>not_found</code> and 2; off
-  Linux with glibc the plain spawn changes the same way, and a bare name's
-  <code>PATH</code> search does not change (wolf-lang#1283). A small helper
-  that takes a <code>mut</code> parameter and has no loop now inlines in a
-  release build, so such a build's code, its size and its profile can change
-  while its output does not (wolf-lang#978, wolf-lang#1238).
-  <code>wolf build --strip=debug</code> leaves the debug information out of an
-  executable, and <code>--strip=all</code> the symbol table too, while a
-  trap report keeps its <code>at file:line:col</code>; a build without the
-  flag does not change. A proc's teardown no longer wakes a condition
-  variable nobody waits on (wolf-lang#1249). There are no new prelude names,
-  the native ABI is still <code>wolf-abi-3</code>, and the
-  <code>std/</code> in the archive is the one v0.2.43 bundled. The
-  interpreter tested beside this release is the one tested beside the three
-  before it, so it does not resolve <code>os_hostname</code> or v0.2.43's
-  network calls: the <a href="/play/">playground</a> measures the
-  difference.</p>
-
-  <p><strong>v0.2.43 resolved a name inside a bound, dialled numeric
-  addresses against one end, and let a byte read or write carry an absolute
-  end.</strong> <code>net_resolve</code> and <code>net_resolve_until</code>
-  answer the host resolver's numeric addresses for a name, or
-  <code>timeout</code> once the bound is spent;
-  <code>net_connect_addrs_within</code> and
-  <code>net_connect_addrs_until</code> dial a list of numeric addresses under
-  one end, with a new row, <code>unreachable</code>, among their answers; and
-  <code>net_read_bytes_until</code> and <code>net_write_bytes_until</code>
-  wait until the earlier of an end read on <code>time_now_ms</code>'s clock
-  and the socket's own budget (wolf-lang#831). <code>wolf build --release
-  --one-unit</code> builds a program as one codegen unit, and an unrelated
-  edit no longer reshuffles the units a release build splits a program into
-  (wolf-lang#1238). Programs built on Ubuntu 24.04 and other new Linux hosts
-  start on glibc 2.34 again, which gives back the start-up saving v0.2.42
-  made (wolf-lang#1242, wolf-lang#1243); a proc is one task
-  (wolf-lang#1249), socket calls no longer queue on one lock
-  (wolf-lang#1230), and name resolution is linear in the program again
-  (wolf-lang#1255). Its <code>std/</code> added deadline helpers to
-  <code>std.time</code>, <code>connect_within</code> to <code>std.net</code>
-  and ALPN to the experimental TLS client.</p>
-
-  <p><strong>v0.2.42 gave every value a program keeps a copy of its own,
-  refused two ways a borrowed name could outlive what it named, and told a
-  program the name of the machine it runs on.</strong> A <code>for</code>
-  loop's binding, the answer of <code>get</code>, <code>first</code> and
-  <code>last</code>, a slice's elements and a pool's <code>init</code> each
-  hold a value of their own, where every compiling machine used to hand back
-  the element itself (wolf-lang#1169, wolf-lang#1184, wolf-lang#1191,
-  wolf-lang#1183). A piece of a <code>read</code> parameter that a pattern
-  takes apart is lent, so keeping it is E1002 and writing through it E1014,
-  and a pty's name carried out of the <code>region</code> it was asked in is
-  E1010 (wolf-lang#1179). <code>os_hostname</code> answers the kernel's node
-  name (wolf-lang#858), the release tier stopped proving a list element's
-  range from the wrong list (wolf-lang#1205), an empty list costs 32 bytes
-  under the native ABI <code>wolf-abi-3</code>, and a very large program
-  builds in less than half the memory it used to (wolf-lang#1216). Its
-  <code>std/</code> wrapped more of the released filesystem calls.</p>
-
-  <p><strong>v0.2.41 let a program adopt the orphans of its children and reap
-  them, gave a connection attempt a time budget, and refused a
-  <code>select</code> that a cancellation could leave with nowhere to
-  go.</strong> <code>os_subreaper_set</code> marks the process a child
-  subreaper and <code>os_wait_adopted_poll</code> reaps each orphan the
-  process table does not hold (wolf-lang#1153), and
-  <code>net_connect_within</code> dials under one budget for every address a
-  name resolves to (wolf-lang#1146). A <code>?</code> that carries an error
-  payload built inside a <code>region</code> block out of it is E1010, a write
-  to a closure parameter declared without a mode is E1014, and a
-  <code>select</code> that can block with no <code>timeout</code> arm in a
-  function with no row for <code>cancelled</code> is E0604. A join returned
-  only once its proc had exited, and builds placed functions by module and
-  name. Its <code>std/</code> added Bech32, strict raw base64, a guarded OS
-  random source, a constant-time byte comparison and <code>std.poll</code>.</p>
-
-  <p><strong>v0.2.40 gave a program one wait over files, sockets and
-  signals, and the answer for every ready entry.</strong>
-  <code>os_wait_ready</code> takes file and socket handles together, a
-  signal set and a deadline, and answers every element that is ready with
-  what it is ready for; a readiness set the kernel holds
-  (<code>os_ready_open</code>, <code>os_ready_set</code>,
-  <code>os_ready_wait</code>, <code>os_ready_close</code>) answers in the
-  kernel's order, through epoll on Linux and kqueue on macOS, and a
-  handle's close removes it from every set. <code>net_write_some</code>
-  sends once and answers how much the host took, never parking, and
-  <code>net_peer_cred</code> answers a Unix-domain peer's process, user and
-  group. Its <code>std/</code> wrapped the previous release's sessions and
-  pseudo-terminals.</p>
-
-  <p><strong>v0.2.39 gave a program sessions and pseudo-terminals, and wrote
-  down what the front end does where the specification had been
-  silent.</strong> <code>os_spawn_session</code> starts a child that leads a
-  session of its own, <code>os_setsid</code> moves the process into one and
-  <code>os_sid</code> reads it; <code>os_term_open_pty</code> opens a
-  pseudo-terminal pair; its size is set with <code>os_term_set_size</code>
-  and each of its settings by the RFC 4254 opcode a remote shell sends. A literal pattern its
-  scrutinee's type cannot hold is E0415, a name bound twice in one pattern
-  or a parameter declared twice is E0827, the alternatives of an
-  or-pattern bind the same names (E0828), a type that holds itself by
-  value is E0404, and a name a <code>match</code> arm or a <code>for</code>
-  header binds cannot be assigned (E0410). A
-  capitalized name nothing declares is E0301 at the name, where the
-  compiler used to blame itself, <code>min</code> compiles on every tier,
-  and on Linux <code>wolf build</code> names the lld it links with.</p>
-
-  <p><strong>v0.2.38 described wolf's types to a debugger, and found a
-  map's keys by hashing.</strong> With <code>-g</code>, structures, lists,
-  maps, enums and error unions reach gdb and lldb as what they are, and the
-  call frames a debugger unwinds with are written too. A <code>Map</code>
-  keeps a hashed index over its entries, so 100,000 string inserts and
-  lookups that took 16.0 s natively on x86-64 Linux take 0.020 s. A bare variant inside a payload pattern tests that variant on
-  every tier, a <code>let</code> that binds a name spelling a variant warns
-  (W0801), and a <code>select</code> arm that spells one is refused
-  (E0806).</p>
-
-  <p><strong>v0.2.37 let a program work relative to a directory it holds,
-  and gave a coreutils written in wolf the calls it had asked
-  for.</strong> <code>fs_open_at</code>, <code>fs_stat_at</code>,
-  <code>fs_remove_at</code>, <code>fs_create_dir_at</code>,
-  <code>fs_symlink_at</code>, <code>fs_link_at</code> and
-  <code>fs_read_dir_entries_at</code> look a name up in a directory handle,
-  whatever its path has become, so a walk cannot be carried out of its tree
-  by a swapped symbolic link; <code>fs_statfs</code>,
-  <code>os_chroot</code>, <code>os_getpriority</code>,
-  <code>os_setpriority</code> and <code>os_signal_action_one</code> serve
-  <code>df</code>, <code>chroot</code>, <code>nice</code> and
-  <code>env</code>. A plain push of a heap value into a list that outlives
-  its <code>region</code> block is E1010, and long builds report their
-  progress on a terminal.</p>
-
-  <p><strong>v0.2.36 let a program call into C with a variable argument
-  list and be called that way, and read the name it was started by and its
-  arguments byte for byte.</strong>
-  <code>VaList</code> and its four operations, <code>va_start</code>,
-  <code>va_arg</code>, <code>va_copy</code> and <code>va_end</code>, join the
-  prelude: a hand-declared C call and an exported variadic definition work on
-  hosted linux x86-64 and the freestanding <code>x86_64-unknown-none</code>
-  target, on the native and release tiers, the way the SysV calling convention
-  lays them out; other targets refuse both by name (E0826), and so does the
-  checked machine. <code>env_arg0()</code> answers the name a program was
-  started by and <code>env_args_bytes()</code> every argument as bytes,
-  <code>argv[0]</code> first, and a text argument that is not UTF-8 now traps
-  by its index (<code>argument-utf8</code>) where it used to abort. A program
-  linked statically against musl reads its arguments too, because the entry
-  the compiler emits hands <code>argc</code>, <code>argv</code> and the
-  environment to the runtime. Programs start about as fast as they did at
-  v0.2.34 again; every spawn and a failed <code>os_exec</code> carry the
-  host's error number; <code>--linker</code> and <code>--assembler</code>
-  choose the tools by path; and the release publishes the musl runtime beside
-  its four host archives. The <code>std/</code> in the archive moved on to
-  wrap the previous release's calls — <code>fs.access</code>,
-  <code>fs.lock</code>, <code>fs.read_into</code>,
-  <code>process.core_limit</code> among them — and its list helpers now change
-  a list in place. The interpreter tested beside it, lupin 0.1.58,
-  moved its specification pin to a development revision short of that
-  release, ran the previous release's region and list programs, though not
-  yet its new calls or that release's own, and recognized a variadic
-  declaration while refusing to run one by name, as the checked machine
-  does.</p>
-
-  <p><strong>v0.2.35 compiled the enums whose payloads disagree, gave a loop a
-  region for each turn, and named a stack overflow.</strong> An enum such as
-  <code>enum Value { Int(int), Text(str) }</code> builds natively and on the
-  release tier, each conflicting payload slot a union sized for its largest
-  member, which is what <code>std.json</code> needed. A <code>region</code>
-  block can write a scalar or an explicit <code>copy</code> into an outer
-  value without keeping the block's data, and <code>List.reserve</code> and
-  <code>List.reset</code> keep a buffer across turns. A main-thread stack
-  overflow reports <code>wolf-trap: stack-overflow</code> and exits 134
-  where it used to die without a word. A member read on an unhandled
-  <code>!T</code> is E0409 at the base, and the note spells the two ways to
-  handle it. A program gained the filesystem calls a shell and an editor ask
-  for — <code>fs_access</code>, <code>fs_lock</code>,
-  <code>fs_mkfifo</code>, <code>fs_set_nonblock</code>, a whole
-  <code>fs_fstat_record</code>, an open that refuses a symbolic link — and
-  process calls for a core limit, an adopted descriptor and the names of
-  the operating system and the architecture; <code>wolf test</code> took
-  <code>--nocapture</code>. The interpreter it was tested against released
-  beside it without re-reading the specification, so the gap widened at that
-  release too.</p>
-
-  <p><strong>v0.2.34 let a forked child keep
-  running wolf code, and gave an editor the calls it asks of the
-  host.</strong> <code>os_fork</code> answers the parent the child's
-  process id and a handle the waits and polls serve, and answers the child
-  <code>(0, -1)</code>; the child is one thread, the caller's, with the
-  program's memory as it was. It answers <code>busy</code>, before the host
-  is asked, while any task is live, from a task or a proc handler, or under
-  the deterministic scheduler, so a fork never copies a lock another thread
-  holds; the checked machine and windows answer <code>unsupported</code>
-  (wolf-lang#803). An editor can have the runtime restore its terminal at
-  every exit the runtime owns (<code>os_term_restore_at_exit</code>,
-  wolf-lang#794), wait over several descriptors, a signal set and a
-  deadline at once (<code>os_signal_wait_fds</code>, #795), sync a file and
-  its directory for an atomic save (<code>fs_sync</code>,
-  <code>fs_sync_dir</code>, #796), resolve a canonical path
-  (<code>fs_realpath</code>, #797) and read a clock in nanoseconds
-  (<code>os_clock_ns</code>, #798). Three answers a running program can see
-  moved: a terminal mode's bits 5 to 7 are fields now, the raw carriage
-  return, raw output and stripped input, so a mode without them writes the
-  usual setting where the release before left each as found (#802);
-  <code>wolf test</code> runs a test file's own <code>test_*</code>, never
-  those of a plain file that sorted before it (#799); and a program that
-  names <code>os_signal_wait_fds</code> makes the signal hub and its wake
-  pipe before <code>main</code>, as one that names
-  <code>os_signal_wait_fd</code> does. The <code>std/</code> in its archive
-  wrapped the previous release's calls —
-  <code>signal.ignore_one</code> and <code>signal.reset_one</code>,
-  <code>process.exit_signal</code>, and the core read beside
-  <code>process.Status</code>, never inside it — with
-  <code>net.Addr</code> beside them, and none of its own, so a program
-  called those as the prelude spells them. The interpreter tested beside it
-  had learned the previous release's calls and none of these.</p>
-
-  <p><strong>v0.2.33 let a program choose for
-  one signal at a time, end itself by a signal, and learn that a child
-  dumped core.</strong> <code>os_signal_ignore_one</code> and
-  <code>os_signal_default_one</code> set one meaning's signal ignored, or
-  back to what the host does by default, in the shape the sending calls
-  take — a meaning only sent, such as a fault, or a host's own number as
-  <code>-N</code> — which a set cannot hold, so a program can ignore the
-  signal it is about to send its own group and live through it, as GNU
-  <code>timeout -s SEGV</code> does; 0, <code>KILL</code> and
-  <code>STOP</code> are <code>invalid</code> (wolf-lang#783).
-  <code>os_exit_signal</code> ends the process by a signal, so that its
-  parent reads the end as that signal's and a shell reports <code>128 +
-  N</code>, and exits with <code>128 + N</code> if the process lives on
-  (wolf-lang#784). <code>os_wait_status_core</code> and
-  <code>os_wait_poll_core</code> are the wait and the poll of the children
-  again, with an end that dumped core answered <code>-(256 + N)</code>; the
-  wait and the poll a program already calls still answer <code>-N</code>,
-  core or not, so code that compares a status with <code>-N</code> reads
-  what it read before (wolf-lang#785). Three answers a running program can
-  see moved: <code>os_signal_text(0)</code> gives the host's words where it
-  answered <code>invalid</code> (wolf-lang#787); a SEGV or BUS another
-  process sends ends the program under the default disposition, where a
-  program that had run a task lived through the first one, while a real
-  fault is still the runtime's own (wolf-lang#784); and a program that names
-  <code>os_signal_wait_fd</code> starts with two more descriptors, one wake
-  pipe every descriptor wait shares, made before <code>main</code>
-  (wolf-lang#781). The <code>std/</code> in the archive moved on to wrap the
-  group sends, the poll and a signal's numbers and words:
-  <code>process.poll</code> and <code>process.Status</code>,
-  <code>process.Group</code> with <code>lead_group</code> and
-  <code>join_group</code>, and <code>signal.send_group</code>,
-  <code>signal.send_all</code>, <code>signal.last</code>,
-  <code>signal.realtime</code>, <code>signal.text</code> and
-  <code>signal.host</code>. It wraps none of that release's new calls, so a
-  program calls them as the prelude spells them. The interpreter tested
-  beside that release did not know its new names; the one beside the
-  release above answers their shapes and the core siblings, and refuses the
-  rest by name.</p>
-
-  <p><strong>v0.2.32 kept a closed standard
-  descriptor closed, and let the checked machine's waits and writes make
-  way for the tasks they wait on.</strong> At v0.2.31 a program on the dev
-  tier, <code>wolf build</code> and <code>wolf run</code>, that imported
-  <code>std.signal</code> or <code>std.net</code> and was started with
-  descriptor 0, 1 or 2 closed found it open before <code>main</code>: the
-  runtime made its signal hub or its readiness set at start, the host put
-  their pipes on the lowest free numbers, and a program run
-  <code>prog &gt;&amp;-</code> wrote its output into the runtime's pipe where
-  it should have failed (wolf-lang#778). The runtime's own descriptors have
-  never taken 0, 1 or 2 since, on either tier, so a standard descriptor the
-  program was started without stays closed, and the hub and the set are made
-  only where a program reaches a call that needs one: an import alone makes
-  nothing. On the checked machine, <code>wolf conform-run --checked</code>,
-  <code>net_wait</code> beside other tasks waits a millisecond at a time and
-  lets them run, so a loop waiting on connections from tasks it spawned
-  answers instead of hanging, and a socket write too large for the buffers
-  does the same beside the task that will read it (wolf-lang#720, #777).
-  It added no call and no prelude name, and the archive's <code>std/</code>
-  and the interpreter it was tested against were those of the release
-  before it.</p>
-
-  <p><strong>v0.2.31 made a shift arithmetic, refused to start a program
-  the runtime could not set up, and let a shell wait for its jobs.</strong> A shift on a plain integer is arithmetic on
-  its value (<code>[type.int.shift]</code>, wolf-lang#736): <code>x &lt;&lt;
-  n</code> is <code>x</code> times two to the <code>n</code> and traps
-  <code>overflow</code> when that leaves the type, <code>x &gt;&gt; n</code>
-  is the floor of <code>x</code> over two to the <code>n</code>, and a
-  negative count traps. Native and release had computed the machine's masked
-  shift, so <code>255 &lt;&lt; 1</code> at <code>u8</code> printed 254;
-  <code>wrapping[T]</code> keeps those bits for code that wants them, and
-  the checked machine answers a plain shift it had refused by name. A
-  program that names a call which can park in the reactor, or listens or
-  waits for a signal, has its readiness set or its signal hub made before
-  <code>main</code>, and when the host refuses one, at a descriptor limit
-  already reached at start, the program does not start: one line on stderr
-  and exit 71, where it had run and ended with <code>SIGABRT</code> at its
-  first park or listen. <code>os_wait_poll</code> asks, without blocking,
-  whether a child the program started has ended or stopped, and reports a
-  stop as <code>256 + N</code> beside an exit code and <code>-N</code> for
-  an end by signal N; <code>os_signal_wait</code> stopped waking on a timer,
-  so an idle wait makes no context switch at all (wolf-lang#680).
-  <code>os_signal_send_group</code> and <code>os_signal_send_all</code>
-  reach a process group and every process, <code>os_set_pgid</code> moves
-  the caller into a group, the sends take a host's own signal number as
-  <code>-N</code>, <code>os_signal_last</code> and
-  <code>os_signal_realtime</code> say how far the host's numbers go, and
-  <code>os_signal_text</code> gives a signal's words: what <code>kill
-  0</code>, <code>kill -1</code>, <code>kill %job</code> and <code>kill
-  -l</code> are made of (wolf-lang#739, #740, #741, #762). The
-  <code>std/</code> in that archive had moved on to wrap the release before
-  it: <code>env.uid</code> and the other id reads,
-  <code>fs.set_owner</code>, <code>process.set_ids</code>,
-  <code>term.size</code>, <code>term.chars</code> and
-  <code>signal.wait_fd</code>, with <code>std.os.users</code> to read the
-  user and group files; it wrapped none of that release's new calls. The
-  interpreter it was tested against, the one the two releases after it
-  were tested against too, mirrors the shift rule, answers the poll with no
-  child left and the shape rows of the group calls, refuses each
-  well-formed group call by name, and had released without re-reading the
-  specification, so the gap widened at that release too.</p>
-
-  <p><strong>v0.2.30 fixed a crash in the compiled tiers, and told a
-  program who it runs as and what its terminal is.</strong> The release
-  before it panicked in <code>wolf build</code>
-  and <code>wolf run</code>, on native and on release, at a function with
-  no branch, loop, call or index that declared a local, then compared two
-  <code>str</code>s, narrowed or changed the sign of an integer with
-  <code>as</code>, turned an <code>int</code> into a <code>char</code> or
-  took a signed wrapping <code>/</code> or <code>%</code> by a divisor that
-  is not a constant, and then read the local (wolf-lang#755). The checked
-  machine and <code>lupin</code> always answered those programs, and every
-  compiled tier did from then on. A
-  function that spawns a proc handed a parameter's bytes, or its caller's
-  region, must meet that proc on every path out — <code>p.join()</code>, an
-  exit received from <code>p.monitor()</code>, or <code>p</code> handed to a
-  function that does so — and every call to one that may leave it running
-  became <code>E1010</code> at the argument a region block would free under
-  it (wolf-lang#678), where native and release had printed the bytes the
-  next region put there. <code>os_term_size</code>
-  reads the window's rows and columns, <code>os_term_chars</code> the
-  user's erase, kill and interrupt keys and the rest, and
-  <code>os_signal_wait_fd</code> is one wait that a key and a signal both
-  end, which is what a line editor asks of its terminal (wolf-lang#719); a
-  terminal mode gained <code>FLOW</code> and <code>EXTENDED</code>.
-  <code>os_uid</code>, <code>os_euid</code>, <code>os_gid</code>,
-  <code>os_egid</code> and <code>os_groups</code> say who the process runs
-  as, <code>fs_set_owner</code> and <code>fs_set_owner_fd</code> change a
-  file's owner, and <code>os_set_ids</code> becomes another user for good:
-  it returns with every id as asked or every id as it was, and ends the
-  process rather than leave it in between (wolf-lang#633, #701, #742).
-  linux serves the drop and macOS answers <code>unsupported</code> for it;
-  windows answers <code>unsupported</code> for every one of these calls.
-  The interpreter it was tested against served the owner calls, refused the
-  id reads, the drop and the terminal calls by name, and released without
-  re-reading the specification, so the gap widened at that release too.</p>
-
-  <p><strong>v0.2.29 let a server park a task for every connection, and
-  gave a shell the signals it is made of.</strong> A task parked in a wait — <code>net_read</code>,
-  <code>net_accept</code>, a channel <code>recv</code>, a <code>when</code>
-  or a sleep — holds a thread, and the pool adds a worker beside it. That
-  had stopped at a fixed number of workers a core, so a program that parked
-  more tasks at once stopped with them, the task that would have woken them
-  queued behind them (wolf-lang#713). The pool lost its cap: the host's
-  thread limit is the last word, and a thread the host refuses is one line
-  on stderr, never an abort. A parked task costs its thread and no cpu,
-  where every parked wait had woken many times a second to look for a
-  cancellation; <code>os_signal_wait</code> still polled then. Every signal POSIX
-  names gained a meaning in the signal set, the ones a program may listen
-  for, ignore, wait for and poll, and <code>KILL</code>, <code>STOP</code>
-  and the fault signals, which it may only send; a set holding a bit that
-  is not a listenable meaning became <code>io</code> at every call that
-  takes one, where a listen had dropped the bit and answered ok.
-  <code>os_signal_ignored</code> reads which meanings are ignored, at start
-  the ones the program was started ignoring; a poll stopped trailing a
-  delivery; <code>os_pid</code> and
-  <code>os_ppid</code> are this process's id and its parent's,
-  <code>os_signal_send</code> signals a process by its id, and
-  <code>os_signal_number</code> is the one way to a host's number — what
-  <code>trap</code>, <code>kill</code>, <code>$$</code> and
-  <code>$PPID</code> are made of. A published meaning keeps its bit in every
-  later release (<code>[os.signal.set.stable]</code>), so a set a program
-  holds today means the same signals under the next compiler.
-  <code>wolf lsp</code> began to find the standard
-  library as <code>wolf build</code> does, where an editor had shown a false
-  <code>E0301</code> on every std method outside the builtins
-  (wolf-lang#724). The <code>std/</code> in that archive had been written
-  against the release before it and wrapped none of its new calls. The
-  interpreter it was tested against mirrored the calls it could serve
-  without <code>unsafe</code> and refused the send and the ignored set by
-  name, and released without re-reading the specification, so the gap
-  widened at that release too.</p>
-
-  <p><strong>v0.2.28 closed two ways a program
-  could read freed bytes through a call, and its checked machine ran
-  concurrent code.</strong> A callee handed a <code>mut</code> argument may
-  keep what else it is handed in it, and a callee handed a channel may send
-  it on; when the bytes came from a string built in a region block, the block
-  freed them while the caller's list or the receiver still held them, and
-  native, release and the checked machine read what was left
-  (wolf-lang#660, #665). Both shapes became
-  <code>E1010</code> at the call, read from the callee's signature and
-  never from its body, and the message names the edit that is sound there:
-  <code>"{s}"</code> inside the <code>in</code> block builds the bytes where
-  the callee allocates. It is a compile-time refusal, so no accepted program
-  changed and nothing costs time at run time; some programs that were
-  correct are refused too, and the release notes say which shapes. The
-  checked machine, <code>wolf conform-run --checked</code>, runs
-  <code>scope</code>, <code>spawn</code>, procs, <code>select</code>,
-  <code>when</code>, closures and <code>xs.par(f)</code> one task at a time
-  under a deterministic scheduler, where it had refused them by name, so the
-  machine that watches for undefined behaviour reaches concurrent programs. A
-  program can change a file as well as read one —
-  <code>fs_set_mode</code>, <code>fs_symlink</code>, <code>fs_link</code>,
-  <code>fs_truncate</code>, <code>fs_set_times</code>, a creation's
-  permission bits and <code>os_umask</code>, what <code>chmod</code>,
-  <code>ln</code>, <code>touch</code> and <code>mkdir -m</code> are made of.
-  A long-running server stopped growing in the runtime, and a
-  <code>List</code> slice became one copy where it was a loop of pushes.</p>
-
-  <p><strong>v0.2.27 shipped the standard library
-  in the archive and fixed three integer answers.</strong> Every archive
-  carries wolf-std as <code>std/</code> beside <code>wolf</code>, and that
-  copy is where <code>use std.env</code> resolves when nothing else is
-  configured. Unsigned and wrapping integers print and compute as the values
-  their types hold, where the compiled tiers had printed a
-  <code>wrapping[u64]</code> as signed and refused or trapped its division
-  (wolf-lang#551, #538, #553). A program can survive Ctrl-C, run a job in its
-  own process group and own the terminal; become another program with
-  <code>os_exec</code> and remove a variable; read the full stat record, a
-  link and a typed directory listing. A repeated json name answers its last
-  occurrence, a module named <code>c</code> links, and a C declaration needs
-  the <code>ffi</code> capability as <code>import c</code> does. The
-  interpreter it was tested against released beside it and beside v0.2.28
-  without re-reading the specification, so the gap between them widened at
-  each.</p>
-
-  <p><strong>v0.2.26 fixed one more answer the
-  compiled tiers got wrong without a word, and handed a program its own
-  plumbing.</strong> A call to a function returning a <code>str</code> left
-  no record of the region it was made in, so <code>region scratch { out =
-  build(7) }</code> handed <code>out</code> freed bytes on the checked,
-  native and release tiers, where <code>lupin</code> trapped; that call became
-  an allocation site, and holding its result past the region
-  <code>E1010</code>. The way to keep a region block's result came with it:
-  <code>copy region { … }</code> runs the block, copies its value out into
-  the region it was entered from and frees the rest, so a loop keeps each
-  turn's answer and nothing else (<code>[mem.region.copyout]</code>). A
-  program's standard streams take bytes on descriptors 0, 1 and 2;
-  <code>os_spawn_fds</code>, <code>os_pipe</code> and <code>os_chdir</code>
-  build a pipeline, a redirection and a <code>cd</code> from the program's
-  own argv, and <code>os_isatty</code> asks whether a descriptor is a
-  terminal. <code>-&gt; never</code> declares a function that never returns,
-  so <code>bad =&gt; die("…")</code> fits an arm that wants an
-  <code>int</code>; <code>!</code> on an integer is its bitwise complement at
-  the operand's width, so <code>x &amp; !0xfff</code> is the mask it looks
-  like; <code>p[i].f = v</code> stores one field through a raw pointer to a
-  struct; and another module's <code>pub const</code> reads as
-  <code>m.K</code>. A package's capabilities are what its code reaches now, a
-  host builtin it calls as much as a module it imports, and <code>wolf
-  audit</code> prints why each one is there. The interpreter it was tested
-  against released beside it without re-reading the specification, so the
-  two were two releases apart where they had been one.</p>
-
-  <p><strong>v0.2.25 fixed three answers the
-  compiled tiers got wrong without a word.</strong> A store to a module
-  <code>var</code>, to <code>extern "c" let</code> storage or through any raw
-  pointer was carried across a call to a function that wrote the same memory,
-  so the caller read back its own stale value: the checked machine and
-  <code>lupin</code> printed <code>99</code> where native and release printed
-  <code>0</code>. Loads had the same fault, a read after such a call reusing
-  the value from before it. Every call now ends what the caller knew about
-  that memory, which <code>[mem.static.2]</code> says on every machine; a list
-  lent to the callee stays frozen for the call, as a read parameter promises,
-  so its loads are still reused. And on release a branch on the top half of
-  an unsigned shift, <code>a &gt;&gt; 63 == 1</code>, was deleted, because
-  the range pass bounded the shift by the signed maximum. The interpreter it
-  was tested against had re-read the specification at the tag before it, so
-  the two were one release apart where they had been two.</p>
-
-  <p><strong>v0.2.24 let a kernel share a word
-  between cpus and allocate.</strong> On a <code>*T</code> whose pointee is
-  a fixed-width integer, inside <code>unsafe</code>, <code>atomic_load</code>,
-  <code>atomic_store</code>, <code>atomic_swap</code>,
-  <code>atomic_add</code>, <code>atomic_sub</code>, <code>atomic_and</code>,
-  <code>atomic_or</code>, <code>atomic_xor</code> and
-  <code>atomic_cas</code> each take an order
-  written at the call, <code>Order.relaxed</code> through
-  <code>Order.seq_cst</code>, and the builtin <code>fence(o)</code> sits
-  beside them. A pointee that is not an integer is <code>E1308</code> and an
-  order the operation does not admit is <code>E1309</code>. On the
-  freestanding target <code>List</code>, <code>Map</code>, interpolation,
-  closures and <code>region</code> compile against a
-  <code>wolf_alloc</code> and <code>wolf_free</code> the program supplies. A
-  raw access at an address that is not a multiple of its pointee's alignment
-  is undefined, row L4, where the machines had disagreed about it. A module
-  string holds the bytes the same literal holds inside a function; every
-  compiler machine had printed its source, quotes and indentation included.
-  And <code>wolf prelude --json</code> lists every name a program gets
-  without an import, with the clause that defines it where one does.</p>
-
-  <p><strong>v0.2.23 let a wolf kernel own its
-  machine.</strong> Integers and pointers convert both ways —
-  <code>int as *T</code>, <code>*T as int</code>, <code>addr</code>,
-  <code>with_addr</code>, <code>expose</code> and <code>is_null</code> — and
-  prefix <code>*p</code> reads and writes through a raw pointer on every tier,
-  where each was <code>unsupported</code>. On the freestanding target an
-  address no allocation owns is the platform's, so <code>0xb8000 as
-  *u16</code> stores to <code>0xb8000</code>. <code>p.read_volatile()</code>
-  and <code>p.write_volatile(v)</code> are one access each, never elided,
-  split or merged, and a pointee that is not one fixed-width integer or
-  <code>byte</code> is <code>E1307</code>. <code>#[repr(c, packed)]</code>
-  and <code>#[repr(c, align(N))]</code> lay a struct out as C does, and
-  <code>size_of</code>, <code>align_of</code> and <code>offset_of</code>
-  answer at compile time, held to gcc and clang in both directions. Module
-  <code>const</code>, <code>let</code> and <code>var</code> compile as data
-  in the image, evaluated at compile time so there is no initialization
-  order to observe, and a <code>var</code> is raw-tier, read and written
-  inside <code>unsafe</code>. <code>#[section(".name")]</code> places code
-  and data, and <code>extern "c" let</code> names a symbol the link defines.
-  An interrupt reaches an <code>export fn</code> through an assembly
-  trampoline the manifest lists. And one wrong answer with no diagnostic
-  is gone: an else-less <code>if</code> at a fallible function's tail
-  handed its branch's error to the caller on every machine, unwarned, and
-  it is the warned discard now, as the same <code>if</code> one line higher
-  already was. Hosted programs that use none of this build byte-for-byte as
-  before.</p>
-
-  <p><strong>v0.2.22 built for a machine with
-  nothing under it.</strong> <code>wolf build --target x86_64-unknown-none
-  --emit=obj</code> emits a kernel object: no <code>main</code> shim, no
-  runtime, one trap hook the program supplies, and everything that needs the
-  hosted runtime or an allocator refused by name before any backend runs.
-  Assembly sources listed in <code>wolf.pkg</code> are assembled and linked
-  beside it. The C membrane opened both ways: an <code>export fn</code> is a C
-  function, a hand-declared <code>extern "c" fn</code> is callable inside
-  <code>unsafe</code>, a <code>#[repr(c)]</code> struct stored through a raw
-  pointer has C's layout where the compiled tiers had packed it, and a
-  <code>*T</code> may stand in a module-private signature or cross to C, never
-  in a <code>pub</code> one. The attribute set is closed — an attribute wolf
-  does not know, or does not implement yet, is <code>E0817</code> by name
-  where it used to compile and mean nothing, <code>#[cfg(target =
-  "…")]</code> is evaluated rather than ignored, and an ABI string other than
-  <code>"c"</code> is <code>E0818</code>. An integer cast keeps its value or
-  traps <code>overflow</code>: native and release had reinterpreted the bits,
-  so <code>-1 as u64</code> printed <code>-1</code>, and the bits are spelled
-  <code>v as wrapping[u64]</code> since. A <code>for</code> piece cannot outlive
-  its region, where the compiled tiers printed it from freed bytes. And a
-  program can seek, tell and read at an offset, with the process's standard
-  streams on the descriptors C gives them, which is what a <code>tail</code>
-  that does not read the whole file needs.</p>
-
-  <p><strong>v0.2.21 let a <code>match</code> take
-  a fallible value apart.</strong> <code>match look(m, k) { none =&gt; -1,
-  v =&gt; v }</code> is the shape a reader reaches for when a function answers
-  <code>int ! {none}</code>, and through v0.2.20 every tier of the compiler
-  answered it <code>unsupported</code> while the interpreter ran it.
-  <code>[type.row.match]</code> rules it now: an arm naming a tag of the
-  scrutinee's row handles the error half, any other pattern handles the value
-  half, the match must cover both, and a tag that is also a variant of the
-  value's own type is <code>E0816</code> rather than a guess. The same release
-  closed three places where a program compiled and answered wrongly without a
-  word. A <code>?</code> inside a <code>defer</code> or an
-  <code>errdefer</code> is refused, <code>E0611</code>
-  (<code>[type.row.defer]</code>): the checked machine dropped the error it
-  raised and the native tiers overflowed the compiler's stack on it. A
-  block's <code>errdefer</code> runs when the block's own value is an error,
-  as a function's does, where the native tiers ran its <code>defer</code>
-  alone. And a literal written at a binding with no annotation takes
-  <code>i32</code> there, so <code>let big = 5000000000</code> is
-  <code>E0415</code> on every tier — a later <code>int</code> use used to
-  widen it after the fact, which <code>lupin</code> never did. Release builds of one program by one compiler are
-  byte-identical again.</p>
-
-  <p><strong>v0.2.20 made arguments
-  two-phase.</strong> Within one call a later argument may read what an
-  earlier <code>mut</code> argument claims — <code>grow(mut xs, xs.len)</code>
-  runs — and may not write, move, re-claim or lend it, a <code>mut</code>
-  receiver included (<code>[mem.tier0.excl.4]</code>). Programs that wrote a
-  claimed place inside a later argument had answered wrongly, some of them
-  differently on different tiers, and are <code>E1002</code> now. Two claims in one call reach two
-  elements through an offset or a loop index the compiler can prove distinct,
-  <code>add2(mut xs[i], mut xs[i + 1])</code>; a struct field's shorthand
-  <code>W { xs }</code> is exactly its longhand and moves <code>xs</code>; an
-  <code>else</code> handles its scrutinee's own row and nothing outside it
-  (<code>[type.row.else]</code>); and a program that inherited a signal
-  blocked hears the signals it arms.</p>
-
-  <p><strong>v0.2.19 let two <code>mut</code> claims reach two elements of
-  one list.</strong>
-  <code>swap(mut xs[0], mut xs[1])</code> is the shape a reader writes first,
-  and through v0.2.18 every tier of the compiler refused it while the
-  interpreter ran it: a claim on an element was a claim on the whole
-  container. <code>[mem.model.place.elem]</code> already said which elements
-  are distinct places for a move, and the rules that ask whether two claims
-  meet — exclusivity, borrows and iteration — read it now too. Two
-  integer-literal indices with different values hold two claims that cannot
-  meet, whether the call is <code>add2(mut xs[0], mut xs[1])</code>, a grid's
-  <code>add2(mut g[0][1], mut g[1][0])</code>, a field below each element, a
-  loan of one element beside a store to the other, or a loop over one element
-  that pushes into the other. A run-time index, the same literal twice and a
-  path beside its own prefix are still one place, and still refused.</p>
-
-  <p>The same clause answers two questions a claim raised. An element and its
-  container's length are different places under a claim as under a move, so
-  <code>bump(mut xs[0], xs.len)</code> runs; and a container's header is read
-  by <code>len</code>, <code>count</code> and <code>is_empty</code> and by
-  nothing else, so each is allowed beside a moved or claimed element, while
-  <code>push</code>, <code>get</code>, <code>pop</code>, a slice and a
-  method's <code>self</code> read the whole container and stay refused beside
-  a moved part. And that release fixed a defect v0.2.18 shipped: two
-  <code>mut</code> fields off one <code>mut</code> parameter,
-  <code>add2(mut r.a, mut r.b)</code>, stopped its release tier with an
-  internal compiler error once the call was inlined. The element pairs above
-  reach the same shape, which is how it was found; such a call stays out of
-  line now and prints the same bytes on every tier.</p>
-
-  <p><strong>v0.2.18 was a point release, and it existed to refuse two
-  programs v0.2.17 compiled and answered wrongly without a word.</strong>
-  Both read a value that had already been moved away. In the
-  first, an element is moved out of a list, a <em>different</em> element is
-  stored into, and the moved one is read: v0.2.17 let the store to the
-  sibling bring the moved element back, so the checked machine trapped at the
-  read while the native tiers printed the moved list through the container —
-  one buffer under two names. A store brings back only the element it names
-  now. In the second, a function moves out of a <code>mut</code> parameter and
-  returns without putting a value back, and the caller went on reading the
-  buffer the callee had moved away and grown. A <code>mut</code> parameter is
-  initialized at every return of the function now
-  (<code>[mem.tier0.mode.mut]</code>), so storing a value back before each
-  return keeps it legal, and both shapes are <code>E1001</code> on every tier
-  of the compiler. They were reading a moved value on every machine that ran
-  them, so nothing that was right stops compiling.</p>
-
-  <p>The rule the first refusal stands on was new text at v0.2.18,
-  <code>[mem.model.place.elem]</code>: which elements of a container are
-  distinct places. Two integer-literal indices with different values are, and
-  so are two literal <code>Map</code> keys and an element against its
-  container's <code>len</code> — so <code>move xs[0]</code> leaves
-  <code>xs[1]</code> readable, where every earlier release refused the read,
-  and a diagnostic names <code>xs[0]</code> where it used to print
-  <code>xs[_]</code>. A run-time index is still one place with every other
-  index, with one exception, the shape a reader writes most: take a value out
-  through <code>m[k]</code>, work on it, store it back through the same
-  <code>k</code> with <code>k</code> unwritten between, and it is yours again,
-  for a key of any copyable type, a <code>str</code> included. And a store
-  evaluates its place's own operands before its right-hand side —
-  <code>xs[idx()] = val()</code> calls <code>idx</code> first — which the
-  native tiers and the interpreter already did and the checked machine does
-  now.</p>
-
-  <p><strong>v0.2.17 gave back what v0.2.16 took away.</strong> v0.2.16 taught the compiler that a container element
-  is a place a <code>mut</code> argument can claim, and the check that came
-  with it refused programs every earlier release and the interpreter ran: call
-  a function with <code>mut lg</code> in both arms of an
-  <code>if</code>/<code>else</code>, call it again after the join, and the
-  second call was refused, naming an arm that had already finished as though
-  it were inside the call. It was the shape the exit convention prescribes,
-  so it was everywhere — the web server and the coreutils this project is
-  writing in wolf both carried workarounds for it rather than stay off that
-  release. The rule was
-  right and the walk was wrong: the check read block numbers as if they were
-  program order, and a branch mints its join before its arms. It has read the
-  call's own arguments since, the workarounds have come out, and the refusals the
-  rule was written for are all still refused.</p>
-
-  <p><strong>That release also fixed the defect v0.2.16 named on its way
-  out.</strong> A
-  function that takes a scope handle as a parameter and spawns into it never
-  returned on the native tier: the task's captured state lived in the frame of
-  a function that returns before the scope it spawned into joins. The runtime
-  copies that state into the scope at the spawn now, and the program answers
-  in under a second where it used to hang; a task spawned in a loop through
-  such a handle is still refused by name rather than compiled. It survived
-  every gate for a reason worth a reader's attention — the debug build of the
-  compiler does not show it, and everything that runs on a developer's machine
-  is a debug build.</p>
-
-  <p>Beside those two, v0.2.17 landed the rulings taken the week it was
-  cut. An
-  index store follows <code>push</code>: <code>xs[i] = v</code> and
-  <code>m[k] = v</code> copy the value in and leave <code>v</code> yours, and
-  <code>xs[i] = take v</code> is how you hand it over instead. A store works
-  out its right-hand side before it decides where the value goes, so a
-  right-hand side that grows the list it is storing into cannot leave the
-  store aimed at memory the list has already left. And a diagnostic that
-  points into a sibling module now says which file it is in, where the
-  record used to give an offset into the wrong one without a word.</p>
-
-  <p><strong>v0.2.16 was the second release in this project's history to
-  change what a program you already wrote means.</strong> The first changed
-  what a program printed; that one changed what the toolchain exits with. A
-  program the compiler <em>rejects</em> exits 2, and one it refuses as outside
-  what it implements exits 4, where both used to be 1 — and 1 is what a
-  program that <em>ran</em> and returned an error out of <code>main</code>
-  exits with, so a harness reading <code>exit 1</code> could not tell a build
-  failure from a program's own answer. <code>[conf.exit]</code> separates
-  them. The same release fixed four programs v0.2.15 got wrong without a word
-  — among them a <code>move</code> out of a copyable place that recorded no
-  move at all, so reading the place afterwards printed the value that had just
-  been moved away, on every tier. That one was found by a reader working
-  through the <a href="/reading/">book</a>'s chapter on ownership, which is
-  the best argument this project has for writing the book at all.</p>
-
-  <p>v0.2.15 grew a surface, and it is the one the
-  <a href="/play/">playground</a> has the most to say about. A method call is
-  defined as the function it is — <code>xs.map(f)</code> is
-  <code>list.map(xs, f)</code>, resolved in the receiver's own module — and
-  the set of combinators is closed: ten functions, plus one builtin that is
-  not a function at all. <code>xs.par(f)</code> maps over a list in parallel
-  by opening a scope full of spawned tasks between its own parentheses, hands
-  results back in input order, and its cost clause refuses to promise a
-  speedup: a list shorter than the worker count, or an <code>f</code> cheaper
-  than a spawn, makes it slower than the serial version, and both are
-  conforming. <a href="/reading/">The book</a>'s section on it measures its
-  own word counter on eighteen cores and prints the row where parallelizing
-  made the program slower first, which is the honest order. That release also
-  made handing a non-<code>Copy</code> value to a builtin container
-  <strong>copy</strong> the element in, where it used to leave the caller's
-  handle alive inside the container with nothing spelled at the call; before
-  it, v0.2.13 was three spellings the language could not write at all: the
-  list literal, <code>range[int]</code> and <code>range[char]</code> as types,
-  and <code>error IoErrors = {none, parse, io}</code> as a name for a row.
-  What the tab can and cannot do with any of them is measured on the
-  <a href="/play/">playground</a>.</p>
-
-  <p>There is a second implementation. <code>lupin</code> is a reference
-  interpreter written against the same specification, sharing no code with the
-  compiler; the two are compared program by program through a published
-  observation protocol. Neither is allowed to disagree with the other in
-  silence. <code>wolf --version</code> names the lupin release the compiler was
-  differentially tested against, and since v0.2.7 a CI job fetches that lupin
-  by digest and runs the comparison on a runner, so the line cannot go stale
-  somewhere only a laptop would notice. The playground on this site runs that
-  interpreter, compiled to WebAssembly.</p>
-
-  <p>The performance goal the project set for itself, beating naive
-  <code>clang -O3</code> across a kernel suite, was declared met on
-  2026-08-24: three consecutive nightly runs of the benchmark ritual held the
-  suite geometric mean above that baseline — 1.099, 1.066, 1.080 — with two
-  documented exceptions renounced in writing. The suite once measured 0.191 of
-  the same baseline, and the measurements that refuted the goal along the way
-  still ship with the code, beside the protocol for reproducing all of
-  them.</p>
-
-  <p>There are no macros; compile-time evaluation and reflection are the
-  metaprogramming tier. Packages are declarative — reading a dependency graph
-  never executes anything — and there is no hosted registry.</p>
+<div class="two">
+<section aria-labelledby="get">
+  <h2 id="get">Get wolf</h2>
+  <figure class="cmd">
+    <figcaption>macOS and Linux, Homebrew</figcaption>
+<pre><code>brew trust wolffe-lang/wolf
+brew tap wolffe-lang/wolf
+brew install wolf</code></pre>
+  </figure>
+  <figure class="cmd">
+    <figcaption>Arch Linux, from the AUR</figcaption>
+<pre><code>git clone https://aur.archlinux.org/wolf-lang-bin.git</code></pre>
+  </figure>
+  <p><a href="/install/">Windows, archives, PAX and every other project</a></p>
 </section>
-
-<section>
-  <h2>Getting it</h2>
-<pre><code>git clone https://github.com/wolffe-lang/wolf-lang
-cd wolf-lang
-cargo build --release -p wolf_driver
-./target/release/wolf run corpus/hello.lu</code></pre>
-  <p>That prints <code>hello, wolf</code>. To put the toolchain on your path
-  instead, <code>cargo xtask install</code> copies both artifacts to
-  <code>~/.local/bin</code>: the <code>wolf</code> binary and the runtime
-  archive it links programs against. The binary cannot link anything without
-  the archive beside it, which is why the install step exists. Neither step
-  puts a standard library beside the binary, which the published archives
-  do: a toolchain built from source answers <code>use std.…</code> only when
-  <code>--std-root</code>, <code>WOLF_STD</code> or a <code>wolf.pkg</code>
-  <code>std</code> dependency names one.</p>
-  <p>Or let a package manager do it (a Homebrew tap on macOS and linux, five
-  packages on the AUR, all of them the project's own), or take a published
-  archive instead of building one:
-  <a href="/install/">installing wolf</a> has both, and the per-platform
-  story, including Windows, where the compiler builds and runs native programs
-  once Visual Studio Build Tools is installed beside it — tasks, channels and
-  signals included, with five named refusals left and each of the five
-  measured rather than described. That page quotes what a machine without
-  Build Tools sees, and every Windows sentence on it is asserted against the published
-  archive by a job on a Windows runner.</p>
-  <p>The toolchain pin is Rust 1.97.1, recorded in
-  <code>rust-toolchain.toml</code>, and rustup honors it on the first
-  <code>cargo</code> invocation. There are no build scripts anywhere in the
-  wolf ecosystem. CI builds and tests linux x86-64, macOS aarch64 and windows
-  x86-64 on every change, which are also the three hosts native code
-  generation serves; linux aarch64 is tier-1 in the matrix with no compiled
-  tier behind it yet. At v__WOLF_VERSION__ its archive is built and gated on
-  an arm runner when the release is tagged, and the gate asserts what that
-  archive serves: <code>wolf run</code> and <code>wolf run --release</code>
-  each refuse the host by name with exit code 2, and the checked tier runs
-  the program (<code>wolf conform-run --checked</code>). So on linux aarch64
-  the toolchain checks and runs programs on the checked machine and compiles
-  none (wolf-lang#614). Tagged builds upload an archive per tier-1 host to the
-  <a href="https://github.com/wolffe-lang/wolf-lang/releases">releases page</a>
-  — four at v__WOLF_VERSION__, and a job in this site's own CI asks every one
-  of those four URLs for a 200 on every change to this site. The packaging
-  around them is a stub, so building from source is the path that is known to
-  work.</p>
+<section aria-labelledby="release">
+  <h2 id="release">This release</h2>
+  <!-- Both placeholders are stamped by build.sh from the pins. The pairing
+       sentence is true of one pair of releases, so the stamp allowlist names
+       it for a re-read at every bump. -->
+  <p>This is version __WOLF_VERSION__ of wolf. It pairs with the reference
+  interpreter, lupin __LUPIN_VERSION__, and carries its standard library in its
+  archive.</p>
+  <ul>
+    <li><a href="/changelog/wolf/">What changed in each release</a></li>
+    <li><a href="/changelog/">Every changelog</a></li>
+  </ul>
+  <p class="note">The versions on this page are stamped from the checkouts the
+  site was built from; they cannot name a release that does not exist.</p>
 </section>
-
-<section>
-  <h2>Reading</h2>
-  <dl class="index">
-    <dt><a href="/reading/">The Wolf Book</a></dt>
-    <dd>The language text. Every sample in it is executed by CI against a
-      pinned toolchain.</dd>
-    <dt><a href="/play/">The playground</a></dt>
-    <dd>The reference interpreter in your browser, with corpus programs to
-      load.</dd>
-    <dt><a href="/docs/">Diagnostics and warnings</a></dt>
-    <dd>Both catalogues, generated from the compiler's own registry.</dd>
-    <dt><a href="/spec/">The specification</a></dt>
-    <dd>Normative. Both implementations are readings of it.</dd>
-    <dt><a href="/changelog/">The changelogs</a></dt>
-    <dd>What each release changed, per project, rendered from the same pinned
-      checkouts this site is built from.</dd>
-    <dt><a href="https://github.com/wolffe-lang">The source</a></dt>
-    <dd>All of it, including the issue tracker where the open problems and the
-      known divergences live.</dd>
-  </dl>
-</section>
-
-<section class="aside">
-  <p>Bruckner revised the same symphony for twenty years and left several
-  versions behind. This is version __WOLF_VERSION__.</p>
-</section>
+</div>
 </main>
 
 <footer class="site">
