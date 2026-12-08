@@ -56,6 +56,18 @@ li { margin: 0.25rem 0; }
 @media (min-width: 40rem) { .opening { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.5rem; } }
 @media (prefers-color-scheme: dark) { img.mark { filter: invert(1); } }
 
+/* The front page: the three parts, the sample, and two columns at the foot. */
+.parts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 2rem; margin: 1.5rem 0 0; }
+@media (min-width: 52rem) { .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.part { border-top: 2px solid var(--ink); padding: 0.75rem 0 1rem; }
+.part h2 { border: 0; padding: 0; margin: 0 0 0.5rem; }
+.part .what { font-family: var(--mono); font-size: 0.9375rem; margin: 0 0 0.5rem; }
+.part ul { list-style: none; padding: 0; font-family: var(--sans); font-size: 0.9375rem; }
+.part li { margin: 0.2rem 0; }
+.sample p { max-width: var(--measure); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 2.5rem; }
+@media (min-width: 52rem) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
 .aside {
   color: var(--muted);
   font-style: italic;
