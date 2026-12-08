@@ -48,12 +48,7 @@
    "tag_name": "link-bundle-2026-10-25"
   }
  ],
- "https://api.github.com/repos/wolffe-lang/homebrew-wolf/contents/Formula": [
-  {
-   "name": "alpha.rb",
-   "type": "file"
-  }
- ],
+ "https://api.github.com/repos/wolffe-lang/homebrew-wolf/contents/Formula": [],
  "https://aur.archlinux.org/rpc/v5/info?arg%5B%5D=alpha-bin&arg%5B%5D=beta": {
   "resultcount": 2,
   "results": [
