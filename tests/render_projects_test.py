@@ -1,4 +1,5 @@
-"""The project pages (registry-render): one registry, one set of bytes, and the check that holds the build to it."""
+"""The project pages (registry-render): one registry, one set of bytes, and the check that holds the
+build to it, over a small invented registry, so the real one is held only by the row."""
 import copy
 import importlib.util
 import io
@@ -13,7 +14,7 @@ spec = importlib.util.spec_from_file_location('render_projects', ROOT / 'scripts
 render = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(render)
 
-REGISTRY = ROOT / 'data/projects.json'
+REGISTRY = ROOT / 'tests/fixtures/projects-sample.json'
 DATA = json.loads(REGISTRY.read_text())
 
 

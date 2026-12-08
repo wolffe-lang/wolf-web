@@ -1,0 +1,119 @@
+{
+  "entries": [
+    {
+      "repo": "alpha-lang",
+      "name": "alpha",
+      "section": "1",
+      "group": "Language and toolchain",
+      "lede": "An invented project, here only so the tests have something to render.",
+      "about": [
+        "It does one thing, and the page says what that thing is in plain words."
+      ],
+      "status": {
+        "state": "Released",
+        "note": "A note written for the test, with nothing in it to count.",
+        "version": "1.2.3",
+        "url": "https://github.com/wolffe-lang/alpha-lang/releases/tag/v1.2.3"
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "Available",
+          "how": "The `alpha` formula.",
+          "lines": [
+            "brew install alpha"
+          ],
+          "url": "https://github.com/wolffe-lang/tap"
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "Available",
+          "how": "An archive for each platform.",
+          "url": "https://github.com/wolffe-lang/alpha-lang/releases/tag/v1.2.3"
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not part of the image."
+      },
+      "platforms": "Linux x86-64, macOS arm64",
+      "licence": "GPL-3.0-or-later",
+      "held_to": "its own tests",
+      "source": {
+        "caption": "Any host",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/alpha-lang",
+          "cd alpha-lang"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/alpha-lang#readme",
+          "what": "What the project says about itself."
+        }
+      ],
+      "see_also": [
+        "beta"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "beta",
+      "name": "beta",
+      "section": "1",
+      "group": "Tools",
+      "lede": "An invented project, here only so the tests have something to render.",
+      "about": [
+        "It does one thing, and the page says what that thing is in plain words."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "A note written for the test, with nothing in it to count."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "Prepared",
+          "how": "A recipe is written and not published yet.",
+          "url": "https://github.com/wolffe-lang/tap"
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not part of the image."
+      },
+      "platforms": "Linux x86-64, macOS arm64",
+      "licence": "GPL-3.0-or-later",
+      "held_to": "its own tests",
+      "source": {
+        "caption": "Any host",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/beta",
+          "cd beta"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/beta#readme",
+          "what": "What the project says about itself."
+        }
+      ],
+      "see_also": [
+        "alpha-lang"
+      ],
+      "reread": "2026-12-08"
+    }
+  ]
+}
