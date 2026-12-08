@@ -101,7 +101,7 @@ Source signatures and documentation; execution support is stated in each module.
 %s
 </div></footer>
 </body></html>
-''' % (E(title), chrome.style_href(), css, asset, chrome.masthead('/std/'), E(title), pin, pin[:7],
+''' % (E(title), chrome.style_href(), css, asset, chrome.masthead(chrome.current_href('std/index.html')), E(title), pin, pin[:7],
        E(data['wolf_version']), data['compiler_pin'][:7], toc, body, pin, chrome.footer())
 
 
