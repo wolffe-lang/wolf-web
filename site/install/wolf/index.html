@@ -881,7 +881,10 @@ and further platforms follow as their own sprints</code></pre>
   descriptor handoff above — a single-process Windows server accepting on its
   own listener never loses the race in the first place.</p>
 
-  <p>Everything else the language has is here. Tasks and scopes,
+  <p>Everything else the language has is here, except the file calls
+  v0.2.45 added: opening a directory stream or a cursor, the three exact
+  calls and one component's record each answer the <code>unsupported</code>
+  row here by name. Tasks and scopes,
   <code>proc</code>, channels and <code>select</code>, <code>sync</code>/
   <code>when</code>, region transfer, <code>os.signal</code> and network
   deadlines all compile and run, alongside everything a first month of wolf
@@ -960,6 +963,7 @@ wolf fmt --check: ./hello.lu is not canonically formatted</code></pre>
     <tr><td><code>wolf build --release</code></td><td>refuses, exit 2 — the LLVM tier serves linux and macOS</td></tr>
     <tr><td>an external <code>reload</code>/<code>upgrade</code> signal</td><td>no Windows analog — your own program can raise and receive both; another process cannot send them</td></tr>
     <tr><td><code>net_listen_unix</code>, <code>net_connect_unix</code></td><td>the <code>unsupported</code> row, by name — a local control endpoint stays on loopback TCP here</td></tr>
+    <tr><td><code>fs_dir_stream_open</code>, <code>fs_dir_cursor_open</code>, <code>fs_open_regular</code>, <code>fs_rename_noreplace</code>, <code>fs_set_times_fd</code>, <code>fs_lstat_component</code></td><td>the <code>unsupported</code> row, by name — the file calls v0.2.45 added</td></tr>
     <tr><td><code>net_wait</code>, <code>os_cpus</code></td><td>works — readiness over a whole set of handles, and the core count to size a server by</td></tr>
     <tr><td><code>net_accept</code></td><td>works, and this host is one of the three the fair accept names — a hand that loses a race comes back inside its budget rather than parking in the kernel</td></tr>
     <tr><td><code>net_listen_with</code></td><td>works without <code>reuse_port</code>, backlog hint included; with it, the <code>unsupported</code> row, by name</td></tr>

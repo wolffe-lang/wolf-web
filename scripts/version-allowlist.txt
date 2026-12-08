@@ -268,8 +268,10 @@ spec/index.html v0.2.43 2 audited-at-wolf=0.2.45
 # /play/ and /spec/ checked against the release. The corpus sentences were measured again with the module
 # this build publishes: the census and the second walk over every running program, and the four programs
 # 0.2.45 added, in the tab and at a terminal. The entries below are the history the bump wrote: v0.2.44,
-# once the advertised release, and v0.2.45 where /spec/ records the clauses it added.
+# once the advertised release, and v0.2.45 where /spec/ records the clauses it added and /install/wolf/'s
+# Windows section names the file calls it added, which this host declines (asserted by the Windows workflow).
 install/wolf/index.html v0.2.44 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.45 2 audited-at-wolf=0.2.45
 play/index.html v0.2.44 2 audited-at-wolf=0.2.45
 spec/index.html v0.2.45 1 audited-at-wolf=0.2.45
 
