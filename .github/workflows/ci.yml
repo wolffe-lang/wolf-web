@@ -154,6 +154,12 @@ jobs:
           PUBLIC_TEXT_DENY: ${{ secrets.PUBLIC_TEXT_DENY }}
         run: python3 scripts/check-registry.py --offline
 
+      # The registry's prose is written for this site: no entry shares a run
+      # of six words with its project's README, fetched read-only at the
+      # commit the entry records. A README that cannot be fetched fails.
+      - name: the registry's prose is its own
+        run: python3 scripts/check-registry-copy.py
+
       - name: build
         run: ./scripts/build.sh
 
