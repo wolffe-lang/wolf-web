@@ -6,7 +6,8 @@
 
 Writes DIST/projects/index.html (every entry, by group), one page per entry
 at DIST/projects/<repo>/index.html, and DIST/projects/index.json (the
-registry as served). The pages wear the site's masthead, marking Projects,
+registry as served), and puts the channels table into the install hub,
+DIST/install/index.html, at its one `<!-- channels -->` mark. The pages wear the site's masthead, marking Projects,
 and its footer line, through scripts/site_chrome.py like every other page.
 
 Everything on a page comes from the registry; the renderer adds structure
@@ -15,7 +16,8 @@ of one registry are therefore the same bytes.
 
 --check is the registry-render row: it renders twice into two scratch
 directories and requires the two byte-identical and identical to what DIST
-holds, with no other file under DIST/projects/; it refuses a clock read in
+holds, with no other file under DIST/projects/, and the install hub to
+carry the rendered table once and no mark; it refuses a clock read in
 this file's source; and it validates the served index.json against the
 schema (scripts/check-registry.py's validator). Prints
 `FAIL registry-render <where>: <why>` per finding and a summary line.
@@ -225,6 +227,39 @@ def index(entries):
                 'channels; the newest re-read is %s.' % E(newest))
 
 
+CHANNELS = ['Homebrew', 'AUR', 'Release archive']
+INSTALL_MARK = '<!-- channels -->'
+
+
+def install_table(entries):
+    """The install hub's table: every entry, its channels' states and what it is in PAX."""
+    rows = []
+    for e in entries:
+        states = {c['where']: c['state'] for c in e['channels']}
+        cells = ''.join('<td>%s</td>' % state(states.get(w, 'None')) for w in CHANNELS)
+        rows.append('<tr><th scope="row"><a href="/projects/%s/">%s</a></th>%s<td>%s</td></tr>'
+                    % (E(e['repo']), E(e['name']), cells, state(e['pax']['state'])))
+    return ('<ul class="legend">\n'
+            '<li>%s installs today</li>\n<li>%s a recipe is written and not published yet</li>\n'
+            '<li>%s not offered</li>\n</ul>\n'
+            '<div class="scroll" role="region" aria-labelledby="where-cap" tabindex="0">\n'
+            '<table class="channels">\n<caption id="where-cap">Install channels by project</caption>\n'
+            '<thead><tr><th scope="col">Project</th>%s<th scope="col">PAX</th></tr></thead>\n'
+            '<tbody>\n%s\n</tbody>\n</table>\n</div>'
+            % (state('Available'), state('Prepared'), state('None'),
+               ''.join('<th scope="col">%s</th>' % E(w) for w in CHANNELS), '\n'.join(rows)))
+
+
+def fill_install(entries, dist):
+    """Put the table in DIST/install/index.html at its one marker."""
+    hub = Path(dist) / 'install' / 'index.html'
+    text = hub.read_text()
+    if text.count(INSTALL_MARK) != 1:
+        raise ValueError('install/index.html carries %d channel marks, needs 1' % text.count(INSTALL_MARK))
+    hub.write_text(text.replace(INSTALL_MARK, install_table(entries), 1))
+    hub.chmod(0o644)
+
+
 def render(registry):
     entries = registry['entries']
     out = {'index.html': index(entries),
@@ -274,6 +309,13 @@ def check(registry_path, dist, out=print):
         for f in sorted(set(want) & set(have)):
             if (served / f).read_bytes() != (Path(a) / f).read_bytes():
                 findings.append(('projects/' + f, 'differs from a render of the registry'))
+    hub = Path(dist) / 'install' / 'index.html'
+    if hub.is_file():
+        text = hub.read_text()
+        if INSTALL_MARK in text:
+            findings.append(('install/index.html', 'still carries the channel mark; the table was not put in'))
+        elif text.count(install_table(registry['entries'])) != 1:
+            findings.append(('install/index.html', 'does not carry the registry\'s channels table exactly once'))
     registry_check = _load('check_registry', 'scripts/check-registry.py')
     index = served / 'index.json'
     if index.is_file():
@@ -295,7 +337,8 @@ def main(argv):
     registry = json.loads(Path(argv[0]).read_text())
     outputs = render(registry)
     write(outputs, Path(argv[1]) / 'projects')
-    print('  projects: %d pages, index.json' % (len(outputs) - 1))
+    fill_install(registry['entries'], argv[1])
+    print('  projects: %d pages, index.json, and the install hub\'s table' % (len(outputs) - 1))
     return 0
 
 
