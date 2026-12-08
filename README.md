@@ -151,7 +151,11 @@ formula, its AUR package and its README before a change to it. A public
 repository with a README is an entry under `entries`, with a page; one without
 is under `listed`, by name and group only, until it has one. An entry marked
 `model_written` says in its lede that a language model wrote it, under human
-review, and names no model. Hold it to its
+review, and names no model. Each entry records `readme`, the commit of its
+project's README.md it was last re-read against, and
+`python3 scripts/check-registry-copy.py` fetches each README at that commit and
+fails on any run of six words an entry's prose shares with it: the pages are
+written for this site, not copied. Hold it to its
 schema with `python3 scripts/check-registry.py --offline`; the build renders
 it, and `python3 scripts/render-projects.py data/projects.json dist --check`
 holds the build to a fresh render.
