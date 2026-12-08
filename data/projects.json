@@ -2842,7 +2842,10 @@
       "repo": "pantry",
       "name": "pantry",
       "group": "The operating system",
-      "note": "Build recipes for PAX packages. It has no README yet, so it has no page here."
+      "note": "Build recipes for PAX packages. It has no README yet, so it has no page here.",
+      "about": [
+        "The recipes PAX packages are built from, written in wolf."
+      ]
     },
     {
       "repo": "quarry",
