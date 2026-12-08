@@ -15,8 +15,9 @@
 # against a stand-in `gh` (no open issue, one open issue, a label that already
 # exists) and holds what it writes to the site's public-text rules.
 #
-# The same script the organization's other repositories run, so a red nightly
-# here reads like a red nightly anywhere in it.
+# lobo's script, which several of the organization's repositories run, and
+# the label the organization's red nightlies carry, so a red nightly here
+# reads like a red nightly anywhere in it.
 set -euo pipefail
 : "${REPO:?REPO (owner/name) is unset}" "${WORKFLOW:?WORKFLOW is unset}" "${RUN_URL:?RUN_URL is unset}"
 
