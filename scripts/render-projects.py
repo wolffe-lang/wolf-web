@@ -250,7 +250,12 @@ def check(registry_path, dist, out=print):
                     r'\bdatetime\b', r'\bdate\.today\b'):
         if re.search(pattern, source, re.M):
             findings.append(('scripts/render-projects.py', 'reads a clock (%s)' % pattern))
-    registry = json.loads(Path(registry_path).read_text())
+    try:
+        registry = json.loads(Path(registry_path).read_text())
+    except (OSError, ValueError) as err:
+        out('FAIL registry-render %s: cannot be read as JSON: %s' % (registry_path, err))
+        out('registry-render: no registry, nothing rendered')
+        return 1
     with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
         write(render(registry), Path(a))
         write(render(json.loads(Path(registry_path).read_text())), Path(b))
