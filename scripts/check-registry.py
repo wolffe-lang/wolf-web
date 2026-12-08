@@ -170,12 +170,14 @@ def public_text_findings(path):
 
 
 def check(index=None, out=print):
+    for path in (SCHEMA, REGISTRY):
+        try:
+            json.loads(path.read_text())
+        except (OSError, ValueError) as err:
+            out('FAIL registry-schema %s: cannot be read as JSON: %s' % (path.relative_to(ROOT), err))
+            return 1
     schema = json.loads(SCHEMA.read_text())
-    try:
-        data = json.loads(REGISTRY.read_text())
-    except ValueError as err:
-        out('FAIL registry-schema data/projects.json: does not parse: %s' % err)
-        return 1
+    data = json.loads(REGISTRY.read_text())
     findings = validate(data, schema, 'registry')
     entries = data.get('entries', []) if isinstance(data, dict) else []
     more, pinned = rules(entries)
