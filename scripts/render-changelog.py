@@ -154,7 +154,7 @@ page = f"""<!doctype html>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-{chrome.masthead("/changelog/")}
+{chrome.masthead(chrome.current_href("changelog/index.html"))}
 
 <main id="main">
 <header class="page">
