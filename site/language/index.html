@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The language · wolf</title>
+<meta name="description" content="Wolf is a compiled systems language. Memory lives in regions the compiler infers, so a program carries no lifetime annotations.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/wolf.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- masthead -->
+
+<main id="main">
+<header class="page opening">
+  <img class="mark" src="/wolf.svg" alt="" width="72" height="72">
+  <div>
+    <h1>wolf</h1>
+    <p class="sub">A compiled systems language. Pre-alpha; the surface still moves.</p>
+  </div>
+</header>
+<section>
+  <p>Memory lives in regions the compiler infers, so a program carries no
+  lifetime annotations. Allocation goes through arenas by default. A region
+  moves between tasks instead of being shared, which is what keeps concurrent
+  access safe, and the aliasing that falls out of that is information the
+  optimizer gets to use. Arithmetic is checked in every profile, including
+  release.</p>
+
+<pre><code>fn fill(n: int) -&gt; List[int] {
+    var xs = List[int]()           // lands in the caller's current region
+    for i in 0..n { (mut xs).push(i) }
+    xs
+}
+
+fn main() -&gt; !int {
+    var total = 0
+    region tmp {
+        let xs = fill(100)         // allocated in tmp [mem.region.create.3]
+        for x in xs { total += x }
+    }                              // wholesale free [mem.region.intra.2]
+    if total == 4950 { 0 } else { 1 }
+}</code></pre>
+
+  <p>That is <code>corpus/memory/region_ambient_ok.lu</code>, verbatim below its
+  header. The callee allocates into the caller's region, so the list lives in
+  <code>tmp</code> and dies with it, and the bracketed names in the comments are
+  the specification clauses the program is pinned to.
+  <a href="/play/">Run it in the browser</a>, along with __COUNT_samples_odd__ other
+  programs from the same corpus.</p>
+</section>
+
+<section>
+  <h2>What runs today</h2>
+  <!-- __WOLF_VERSION__ is stamped by build.sh from the pinned wolf-lang
+       CHANGELOG, so this claim tracks the pin instead of fossilizing. -->
+  <p>v__WOLF_VERSION__ is tagged, still under the codename wolfgang. <code>wolf
+  build</code> and <code>wolf run</code> compile <code>.lu</code> source to
+  native machine code through the compiler's own backend, with no LLVM in the
+  loop. <code>wolf build --release</code> emits textual LLVM IR and hands it
+  to the system clang — no LLVM libraries linked, no new dependencies. Both
+  tiers produce the same verdict and the same output on every corpus program
+  they both execute, and CI holds a floor under how many that is, so the
+  comparison cannot quietly shrink to nothing. A binary never claims a release
+  it is not: <code>wolf --version</code> built anywhere but the tag answers
+  with the build's commit.</p>
+
+  <p><strong><code>match</code> is the switch you were reaching for.</strong>
+  In statement position it is what a reader from any C-family language expects,
+  and the arm that was missing is there:</p>
+
+<pre><code>match n {
+    0 =&gt; ...,
+    1 | 2 =&gt; ...,
+    3..=9 =&gt; ...,
+    n if n % 2 == 0 =&gt; ...,
+    _ =&gt; ...,
+}</code></pre>
+
+  <p><code>lo..hi</code> and <code>lo..=hi</code>, over integer and
+  <code>char</code> literals, in any pattern position, composed with
+  <code>|</code>, with guards and with <code>@</code>. Both ends are literals:
+  no identifiers, no expressions, and no open ends, because <code>..hi</code>
+  and <code>lo..</code> are how a slice is spelled — and a parser that refuses
+  one now says the word "range" instead of leaving you to work out which of the
+  two you had written. A range no value can match is <code>E0815</code> before
+  the program runs. Exhaustiveness computes no union, so a <code>_</code> or a
+  binder arm is still required after range arms, and when one is missing the
+  diagnostic names the first value nothing covers. The guarded arm in that
+  chain is new as well. Native lowering used to refuse <code>n if n % 2 ==
+  0 =&gt;</code> standing before a <code>_</code> — as conservatism, while the
+  checked machine and the interpreter both ran it — and the refusal named the
+  wrong arm. It lowers on both tiers now, and the switch above is
+  byte-identical on both.</p>
+
+  <p><strong>And the compiler stopped blaming itself for your program.</strong>
+  <code>s[l-1..l] = "{t}"</code>, which is a reasonable thing to try when you
+  want to change the last character of a string, was answered <code>cannot
+  compile this yet</code> and a pointer at the ledger of things the backend has
+  not got to. That was backwards. A <code>str</code> never changes after it is
+  built and a slice of one is a view, so there is no place on the left of that
+  <code>=</code>, today or ever. <code>[mem.str.imm]</code> rules it and
+  <strong>E0416</strong> says it — <code>cannot assign through a str slice: s
+  is immutable</code> — with the three spellings that do work in the note.</p>
+
+  <p><strong>A send in a loop body is a warning, not a mismatch.</strong>
+  <code>chan.send</code> is typed <code>() ! {closed, cancelled}</code> now,
+  which is the row <code>[conc.chan.close]</code> had always described, and
+  typing it raised a question: what does a fallible <code>()</code> mean where
+  <code>()</code> is expected? <code>[type.unit]</code> answers it. The body of
+  a loop, an else-less <code>if</code> and a unit function are unit contexts,
+  and a <code>!()</code> tail in one is a warned discard — W0601 — never an
+  error. <code>ch.send(v)?</code> hands the failure to the enclosing scope and
+  <code>else</code> handles it on the spot; the corpus spells the first. A task
+  closure's tail is the one different case, and the clause says why: the scope
+  consumes it and re-raises the row when it exits.</p>
+
+  <p>Around those three, that release was the language reading what a signature
+  already said. A body's tail is checked against the declared result
+  (<code>[type.fn.ret]</code>, E0401 at the tail rather than somewhere
+  downstream of it), and a <code>!T</code> is two values that no operator reads
+  (<code>[type.row.operand]</code>, E0409 on either side). Nothing moved in the
+  compiler for either one: both rules were being enforced and neither was
+  written down, and <code>lupin</code> enforces both. Two more, for anyone who
+  records a number: a module's interface hash is over the interface alone, so a
+  toolchain bump no longer moves every hash in the file; and the commit in a
+  development build's version string is seven characters by decision, from
+  every clone, rather than whatever the object count makes <code>git rev-parse
+  --short</code> guess.</p>
+
+  <!-- The three showcases above are the language, not this release: they came
+       in with an earlier one and they are what a reader meets first. The
+       paragraph below is what the advertised release itself moved. Keeping the two
+       apart is the point — a showcase written at one release and left under
+       the next release's stamp reads as a claim about the wrong release, and
+       the stamp cannot fossilize, so nothing else would catch it. -->
+  <p><strong>The release this page advertises keeps the kernel's answer when a
+  program is started by a path that runs through a file, and lets a release
+  build inline the small helpers it used to call.</strong> A spawn whose
+  program name holds a <code>/</code>, and whose path runs through a regular
+  file (<code>file/prog</code>), answers <code>io</code> with
+  <code>os_error()</code> 20, the kernel's ENOTDIR, where a spawn with a
+  descriptor map and a job spawn answered <code>not_found</code> and 2; off
+  Linux with glibc the plain spawn changes the same way, and a bare name's
+  <code>PATH</code> search does not change (wolf-lang#1283). A small helper
+  that takes a <code>mut</code> parameter and has no loop now inlines in a
+  release build, so such a build's code, its size and its profile can change
+  while its output does not (wolf-lang#978, wolf-lang#1238).
+  <code>wolf build --strip=debug</code> leaves the debug information out of an
+  executable, and <code>--strip=all</code> the symbol table too, while a
+  trap report keeps its <code>at file:line:col</code>; a build without the
+  flag does not change. A proc's teardown no longer wakes a condition
+  variable nobody waits on (wolf-lang#1249). There are no new prelude names,
+  the native ABI is still <code>wolf-abi-3</code>, and the
+  <code>std/</code> in the archive is the one v0.2.43 bundled. The
+  interpreter tested beside this release is the one tested beside the three
+  before it, so it does not resolve <code>os_hostname</code> or v0.2.43's
+  network calls: the <a href="/play/">playground</a> measures the
+  difference.</p>
+
+  <p>There is a second implementation. <code>lupin</code> is a reference
+  interpreter written against the same specification, sharing no code with the
+  compiler; the two are compared program by program through a published
+  observation protocol. Neither is allowed to disagree with the other in
+  silence. <code>wolf --version</code> names the lupin release the compiler was
+  differentially tested against, and since v0.2.7 a CI job fetches that lupin
+  by digest and runs the comparison on a runner, so the line cannot go stale
+  somewhere only a laptop would notice. The playground on this site runs that
+  interpreter, compiled to WebAssembly.</p>
+
+  <p>The performance goal the project set for itself, beating naive
+  <code>clang -O3</code> across a kernel suite, was declared met on
+  2026-08-24: three consecutive nightly runs of the benchmark ritual held the
+  suite geometric mean above that baseline — 1.099, 1.066, 1.080 — with two
+  documented exceptions renounced in writing. The suite once measured 0.191 of
+  the same baseline, and the measurements that refuted the goal along the way
+  still ship with the code, beside the protocol for reproducing all of
+  them.</p>
+
+  <p>There are no macros; compile-time evaluation and reflection are the
+  metaprogramming tier. Packages are declarative — reading a dependency graph
+  never executes anything — and there is no hosted registry.</p>
+</section>
+
+<section>
+  <h2>Getting it</h2>
+<pre><code>git clone https://github.com/wolffe-lang/wolf-lang
+cd wolf-lang
+cargo build --release -p wolf_driver
+./target/release/wolf run corpus/hello.lu</code></pre>
+  <p>That prints <code>hello, wolf</code>. To put the toolchain on your path
+  instead, <code>cargo xtask install</code> copies both artifacts to
+  <code>~/.local/bin</code>: the <code>wolf</code> binary and the runtime
+  archive it links programs against. The binary cannot link anything without
+  the archive beside it, which is why the install step exists. Neither step
+  puts a standard library beside the binary, which the published archives
+  do: a toolchain built from source answers <code>use std.…</code> only when
+  <code>--std-root</code>, <code>WOLF_STD</code> or a <code>wolf.pkg</code>
+  <code>std</code> dependency names one.</p>
+  <p>Or let a package manager do it (a Homebrew tap on macOS and linux, five
+  packages on the AUR, all of them the project's own), or take a published
+  archive instead of building one:
+  <a href="/install/">installing wolf</a> has both, and the per-platform
+  story, including Windows, where the compiler builds and runs native programs
+  once Visual Studio Build Tools is installed beside it — tasks, channels and
+  signals included, with five named refusals left and each of the five
+  measured rather than described. That page quotes what a machine without
+  Build Tools sees, and every Windows sentence on it is asserted against the published
+  archive by a job on a Windows runner.</p>
+  <p>The toolchain pin is Rust 1.97.1, recorded in
+  <code>rust-toolchain.toml</code>, and rustup honors it on the first
+  <code>cargo</code> invocation. There are no build scripts anywhere in the
+  wolf ecosystem. CI builds and tests linux x86-64, macOS aarch64 and windows
+  x86-64 on every change, which are also the three hosts native code
+  generation serves; linux aarch64 is tier-1 in the matrix with no compiled
+  tier behind it yet. At v__WOLF_VERSION__ its archive is built and gated on
+  an arm runner when the release is tagged, and the gate asserts what that
+  archive serves: <code>wolf run</code> and <code>wolf run --release</code>
+  each refuse the host by name with exit code 2, and the checked tier runs
+  the program (<code>wolf conform-run --checked</code>). So on linux aarch64
+  the toolchain checks and runs programs on the checked machine and compiles
+  none (wolf-lang#614). Tagged builds upload an archive per tier-1 host to the
+  <a href="https://github.com/wolffe-lang/wolf-lang/releases">releases page</a>
+  — four at v__WOLF_VERSION__, and a job in this site's own CI asks every one
+  of those four URLs for a 200 on every change to this site. The packaging
+  around them is a stub, so building from source is the path that is known to
+  work.</p>
+</section>
+
+<section>
+  <h2>Reading</h2>
+  <dl class="index">
+    <dt><a href="/reading/">The Wolf Book</a></dt>
+    <dd>The language text. Every sample in it is executed by CI against a
+      pinned toolchain.</dd>
+    <dt><a href="/play/">The playground</a></dt>
+    <dd>The reference interpreter in your browser, with corpus programs to
+      load.</dd>
+    <dt><a href="/docs/">Diagnostics and warnings</a></dt>
+    <dd>Both catalogues, generated from the compiler's own registry.</dd>
+    <dt><a href="/spec/">The specification</a></dt>
+    <dd>Normative. Both implementations are readings of it.</dd>
+    <dt><a href="/changelog/">The changelogs</a></dt>
+    <dd>What each release changed, per project, rendered from the same pinned
+      checkouts this site is built from.</dd>
+    <dt><a href="https://github.com/wolffe-lang">The source</a></dt>
+    <dd>All of it, including the issue tracker where the open problems and the
+      known divergences live.</dd>
+  </dl>
+</section>
+
+<section class="aside">
+  <p>Bruckner revised the same symphony for twenty years and left several
+  versions behind. This is version __WOLF_VERSION__.</p>
+</section>
+</main>
+
+<footer class="site">
+<div class="inner">
+<!-- footer -->
+</div>
+</footer>
+</body>
+</html>
