@@ -11,7 +11,8 @@ compiled to WebAssembly and run in the visitor's browser.
 ## Layout
 
     site/          the static source: pages, styles, the playground shell
-    data/          projects.json, the registry the project pages render from
+    data/          projects.json, the registry the project pages render from, and
+                   pax/, a pinned copy of paxage's trust anchor that /pax/ prints
     crates/        lupin-wasm, the playground's bridge to the interpreter
     scripts/       build and deploy
     nginx/         the two configs, bootstrap and final
