@@ -1,0 +1,103 @@
+{
+ "https://api.github.com/orgs/wolffe-lang/repos?type=public&per_page=100&page=1": [
+  {
+   "name": "alpha-lang",
+   "private": false
+  },
+  {
+   "name": "beta",
+   "private": false
+  },
+  {
+   "name": "gamma",
+   "private": false
+  }
+ ],
+ "https://api.github.com/orgs/wolffe-lang/repos?type=public&per_page=100&page=2": [],
+ "https://api.github.com/repos/wolffe-lang/alpha-lang/commits?path=README.md&per_page=1": [
+  {
+   "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+ ],
+ "https://api.github.com/repos/wolffe-lang/alpha-lang/releases?per_page=100": [
+  {
+   "assets": [
+    {
+     "name": "alpha-1.2.3-x86_64-linux.tar.gz"
+    }
+   ],
+   "draft": false,
+   "prerelease": false,
+   "tag_name": "v1.2.3"
+  }
+ ],
+ "https://api.github.com/repos/wolffe-lang/beta/commits?path=README.md&per_page=1": [
+  {
+   "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+ ],
+ "https://api.github.com/repos/wolffe-lang/beta/releases?per_page=100": [
+  {
+   "assets": [
+    {
+     "name": "bundle.tar.gz"
+    }
+   ],
+   "draft": false,
+   "prerelease": false,
+   "tag_name": "link-bundle-2026-10-25"
+  }
+ ],
+ "https://api.github.com/repos/wolffe-lang/homebrew-wolf/contents/Formula": [
+  {
+   "name": "alpha.rb",
+   "type": "file"
+  }
+ ],
+ "https://aur.archlinux.org/rpc/v5/info?arg%5B%5D=alpha-bin&arg%5B%5D=beta": {
+  "resultcount": 2,
+  "results": [
+   {
+    "Name": "alpha-bin",
+    "URL": "https://github.com/wolffe-lang/alpha-lang"
+   },
+   {
+    "Name": "beta",
+    "URL": "https://example.org/another-beta"
+   }
+  ],
+  "type": "multiinfo"
+ },
+ "https://pkg.lupp.us/pax/metadata/2.snapshot.json": {
+  "signed": {
+   "_type": "snapshot",
+   "meta": {
+    "targets.json": {
+     "version": 5
+    }
+   },
+   "version": 2
+  }
+ },
+ "https://pkg.lupp.us/pax/metadata/5.targets.json": {
+  "signed": {
+   "_type": "targets",
+   "targets": {
+    "alpha-1.2.3-1.manifest": {},
+    "alpha-1.2.3-1.payload.tar": {}
+   },
+   "version": 5
+  }
+ },
+ "https://pkg.lupp.us/pax/metadata/timestamp.json": {
+  "signed": {
+   "_type": "timestamp",
+   "meta": {
+    "snapshot.json": {
+     "version": 2
+    }
+   },
+   "version": 7
+  }
+ }
+}
