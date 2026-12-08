@@ -171,7 +171,7 @@
       "name": "lobo",
       "section": "8",
       "group": "Tools",
-      "lede": "An nginx-compatible web server in wolf: it takes your nginx configuration files as they are, and the certificate tools you use today.",
+      "lede": "A web server written in wolf that reads nginx configuration files and works with the certificate tooling you already have.",
       "about": [
         "It aims to replace nginx where nginx is commonly used, reading the same configuration files with prefork workers, and a pinned nginx is the yardstick for that aim. Its own documents say where it differs and where it stops."
       ],
