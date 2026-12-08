@@ -151,6 +151,8 @@ class Live(unittest.TestCase):
         code, lines = run(down=tuple(RECORDED))
         self.assertEqual(code, 3)
         self.assertFalse([l for l in lines if l.startswith('FAIL')], lines)
+        self.assertTrue(lines[-1].startswith('registry-live: the public repositories not read, 3 in the registry'),
+                        'a listing that never came back is no count of 0: %s' % lines[-1])
 
 
 if __name__ == '__main__':
