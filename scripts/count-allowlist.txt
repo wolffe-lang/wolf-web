@@ -263,8 +263,6 @@ CHANGELOG.md sixty-one 1 counted=0
 CHANGELOG.md twenty-six 1 counted=0
 CHANGELOG.md Forty 1 counted=0
 language/index.html five 3 counted=3 audited-at-wolf=0.2.44
-language/index.html ten 1 counted=1 audited-at-wolf=0.2.44
-language/index.html eighteen 1 counted=1 audited-at-book=98006e3
 language/index.html seven 1 counted=1 audited-at-wolf=0.2.44
 language/index.html twenty 1 counted=0
 # At the 0.2.42 bump every wolf-clock count below was re-read against what it counts: the
