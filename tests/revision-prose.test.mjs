@@ -108,7 +108,7 @@ test("english prose is not a revision", () => {
 });
 
 test("both pages carry the stamp and neither carries a literal", () => {
-  for (const page of ["install", "play"]) {
+  for (const page of ["install/wolf", "play"]) {
     const html = readFileSync(join(root, "site", page, "index.html"), "utf-8");
     assert.match(
       html,
