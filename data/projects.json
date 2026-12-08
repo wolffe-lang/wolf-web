@@ -81,7 +81,7 @@
       "see_also": [
         "wolf-interp"
       ],
-      "reread": "2026-12-05"
+      "reread": "2026-12-08"
     },
     {
       "repo": "wolf-interp",
@@ -162,7 +162,7 @@
       "see_also": [
         "wolf-lang"
       ],
-      "reread": "2026-12-05"
+      "reread": "2026-12-08"
     },
     {
       "repo": "lobo",
@@ -250,7 +250,7 @@
       "see_also": [
         "wolf-lang"
       ],
-      "reread": "2026-12-05"
+      "reread": "2026-12-08"
     },
     {
       "repo": "paxage",
@@ -331,7 +331,7 @@
         "pelt",
         "boreutils"
       ],
-      "reread": "2026-12-05"
+      "reread": "2026-12-08"
     },
     {
       "repo": "burrow",
@@ -404,7 +404,7 @@
       "see_also": [
         "den"
       ],
-      "reread": "2026-12-05"
+      "reread": "2026-12-08"
     },
     {
       "repo": "scent",
@@ -478,7 +478,7 @@
         "boreutils",
         "pelt"
       ],
-      "reread": "2026-12-05"
+      "reread": "2026-12-08"
     },
     {
       "repo": "den",
@@ -549,7 +549,7 @@
       "see_also": [
         "burrow"
       ],
-      "reread": "2026-12-05"
+      "reread": "2026-12-08"
     },
     {
       "repo": "pelt",
@@ -630,7 +630,7 @@
         "boreutils",
         "scent"
       ],
-      "reread": "2026-12-05"
+      "reread": "2026-12-08"
     },
     {
       "repo": "boreutils",
@@ -643,26 +643,29 @@
         "It is written clean-room: GNU coreutils is its oracle, run and compared, never read."
       ],
       "status": {
-        "state": "Unreleased",
-        "note": "No release is published yet; the project's release workflow prepares one as a draft before anything goes out."
+        "state": "Released",
+        "version": "0.1.1",
+        "url": "https://github.com/wolffe-lang/boreutils/releases/tag/v0.1.1",
+        "note": "The project's first published release."
       },
       "channels": [
         {
           "where": "Homebrew",
           "state": "Prepared",
-          "how": "A recipe is written in the tap's repository and waits for a published release.",
+          "how": "A recipe is written in the tap's repository; it is not published yet.",
           "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
         },
         {
           "where": "AUR",
           "state": "Prepared",
-          "how": "A recipe is written in the tap's repository and waits for a published release.",
+          "how": "A recipe is written in the tap's repository; it is not published yet.",
           "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
         },
         {
           "where": "Release archive",
-          "state": "None",
-          "how": "No release is published yet."
+          "state": "Available",
+          "how": "An archive for each platform under Builds on, beside its checksum file.",
+          "url": "https://github.com/wolffe-lang/boreutils/releases/tag/v0.1.1"
         }
       ],
       "pax": {
@@ -698,7 +701,7 @@
         "pelt",
         "scent"
       ],
-      "reread": "2026-12-05"
+      "reread": "2026-12-08"
     },
     {
       "repo": "lope",
@@ -763,7 +766,7 @@
       "see_also": [
         "pelt"
       ],
-      "reread": "2026-12-05"
+      "reread": "2026-12-08"
     }
   ]
 }
