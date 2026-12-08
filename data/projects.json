@@ -7,7 +7,7 @@
       "group": "Language and toolchain",
       "lede": "The compiler for wolf, a systems language whose memory lives in regions the compiler infers, so a program carries no lifetime annotations.",
       "about": [
-        "Allocation goes through arenas by default, and a region moves between tasks rather than being shared, which is what keeps concurrent access safe. Arithmetic is checked in every profile, release included.",
+        "By default, memory comes from arenas, and a region passes from one task to another instead of being shared between them, and that is how concurrent access stays safe. Every profile checks arithmetic, release builds included.",
         "Wolf is pre-alpha, and its surface still moves. The [book](/reading/), the [specification](/spec/) and the [standard library reference](/std/) on this site follow the release it advertises."
       ],
       "status": {
@@ -171,9 +171,9 @@
       "name": "lobo",
       "section": "8",
       "group": "Tools",
-      "lede": "A web server written in wolf that reads nginx configuration files and works with the certificate tooling you already have.",
+      "lede": "An nginx-compatible web server in wolf: it takes your nginx configuration files as they are, and the certificate tools you use today.",
       "about": [
-        "It aims to stand in for nginx in its common uses, with the same configuration files and prefork workers, and it is compared with a pinned nginx to hold that aim. Where it differs, and where it stops, its own documents say."
+        "It aims to replace nginx where nginx is commonly used, reading the same configuration files with prefork workers, and a pinned nginx is the yardstick for that aim. Its own documents say where it differs and where it stops."
       ],
       "status": {
         "state": "Released",
@@ -263,7 +263,7 @@
       "lede": "The package manager for PAX, and experimental by its own word: it checks, plans and installs signed packages, and publishes the repositories they come from.",
       "about": [
         "It never holds a production signing key. Its commands write the bytes to be signed, a separate signer signs them, and it checks the signature before attaching it.",
-        "Installs, upgrades and removals are crash-safe transactions on journalled Linux filesystems under test. On PAX it does not yet transact on the live root."
+        "Each install, upgrade or removal is a transaction that survives a crash, on the journalled Linux filesystems it is tested on. On PAX it does not yet transact on the live root."
       ],
       "status": {
         "state": "Preview",
@@ -342,9 +342,9 @@
       "name": "burrow",
       "section": "1",
       "group": "Tools",
-      "lede": "An ssh client and server written in wolf, compatible with OpenSSH, built from the protocol's documents alone.",
+      "lede": "An ssh client and server in wolf, compatible with OpenSSH and written from the protocol's documents alone.",
       "about": [
-        "Its first user is [den](/projects/den/), which speaks Git's protocol through it; its second is a person typing `ssh` on PAX.",
+        "Its first user is [den](/projects/den/), which speaks Git's protocol through it; the next is anyone typing `ssh` at a PAX prompt.",
         "It logs in with `Ed25519` keys in OpenSSH's own format and checks the server's key against `known_hosts`, strictly by default. The server, `burrowd`, runs commands."
       ],
       "status": {
@@ -493,7 +493,7 @@
       "group": "Tools",
       "lede": "Version control written in wolf, working towards Git's repository formats and wire protocols.",
       "about": [
-        "It is not a replacement for Git yet. Loose and packed objects, the index and work tree, local history and experimental wire services work, within limits its README measures and names.",
+        "It cannot replace Git yet. Loose and packed objects, the index and work tree, local history and experimental wire services work, within limits its README measures and names.",
         "It is written clean-room: Git is its oracle, run and compared, never read."
       ],
       "status": {
@@ -563,7 +563,7 @@
       "name": "pelt",
       "section": "1",
       "group": "Tools",
-      "lede": "A POSIX shell written in wolf: `/bin/sh` on PAX, the prompt it boots to, and an ordinary program on Linux and macOS.",
+      "lede": "A POSIX shell in wolf: `/bin/sh` on PAX and the prompt it boots to, and a plain program on Linux and macOS.",
       "about": [
         "It targets the POSIX Shell Command Language first, and adds anything of its own only after that. Every behaviour is recorded from `dash` and checked against `bash --posix`, and no shell's source is read.",
         "How much of the standard it meets is measured clause by clause, every miss named, in [the census](https://github.com/wolffe-lang/pelt/blob/trunk/docs/CENSUS.md)."
@@ -647,7 +647,7 @@
       "group": "Tools",
       "lede": "The GNU core utilities, rewritten in wolf one program at a time and tested against GNU's own.",
       "about": [
-        "Each utility aims to be a drop-in for the behaviour users and scripts rely on and, where wolf allows, to be faster than GNU's. Speed is measured per utility and never promised.",
+        "Each utility means to stand in wherever users and scripts depend on its behaviour and, where wolf allows, to outrun GNU's. Its speed is measured utility by utility, and never promised.",
         "It is written clean-room: GNU coreutils is its oracle, run and compared, never read."
       ],
       "status": {
