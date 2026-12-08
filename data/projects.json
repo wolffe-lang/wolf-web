@@ -769,6 +769,570 @@
       "reread": "2026-12-08"
     },
     {
+      "repo": "wolf-std",
+      "name": "std",
+      "section": "3",
+      "group": "Language and toolchain",
+      "lede": "The wolf standard library: the modules a program reaches with `use std.*`.",
+      "about": [
+        "Collections, text and data formats, numbers, and an operating-system tier for files, sockets, processes, time and the terminal. Every function names the capability it reaches. Modules under `std.x` are a nursery, and their surfaces may still change without notice.",
+        "Each wolf release carries a copy of the library beside the compiler, pinned by the compiler. Its tests run three ways, under lupin and under the compiler's checked and native tiers, and a ledger records what each achieved: a test that does better or worse than its ledger says fails. Its reference is [served here](/std/)."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release of its own is published; each wolf release carries a copy."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "No formula of its own."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "No package of its own."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No archive of its own; each wolf release's archive carries a copy beside the compiler."
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "Beside lupin, at `/usr/share/wolf/std`."
+      },
+      "platforms": "Wherever the compiler and lupin run; PAX, beside lupin",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Runtime Library Exception](https://github.com/wolffe-lang/wolf-std/blob/trunk/LICENSE-EXCEPTION), so the programs it compiles into are yours, and [the wolf Training Data Permission](https://github.com/wolffe-lang/wolf-std/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "its own tests, under lupin and both compiler tiers, with a ledger of what each achieved",
+      "source": {
+        "caption": "With wolf installed: a checkout in place of the copy it carries",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/wolf-std",
+          "export WOLF_STD=\"$PWD/wolf-std/std\"",
+          "wolf run main.lu"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/wolf-std#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "API conventions",
+          "url": "https://github.com/wolffe-lang/wolf-std/blob/trunk/API-CONVENTIONS.md",
+          "what": "How a module's surface is shaped and named."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/wolf-std/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "wolf-lang",
+        "wolf-interp"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "wolf-lsp",
+      "name": "wolf-lsp",
+      "section": "1",
+      "group": "Language and toolchain",
+      "lede": "The editor layer for wolf: clients, configurations and a conformance harness for the language server the compiler serves.",
+      "about": [
+        "The server is the compiler itself: `wolf lsp` answers the Language Server Protocol from the same code that compiles, so an editor and a build see the same diagnostics. This project makes editors talk to it, with maintained clients for Neovim and VS Code, configuration for Helix, Zed and Emacs, and notes for JetBrains IDEs.",
+        "Its harness replays recorded sessions against a real `wolf lsp`. A matrix in its docs says which editors are supported, how far each is checked, and when each was last checked. No client is published to a marketplace yet."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No client is published, and there is no tag yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Wherever the compiler runs; the harness needs a Rust toolchain",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/wolf-lsp/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "recorded sessions with the compiler's own server, replayed",
+      "source": {
+        "caption": "With a Rust toolchain: the compiler it drives, then the harness",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/wolf-lsp",
+          "cd wolf-lsp",
+          "git submodule update --init upstream",
+          "(cd upstream && cargo xtask dist)",
+          "export WOLF_BIN=\"$PWD/upstream/target/release/wolf\"",
+          "cargo test"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/wolf-lsp#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Editor matrix",
+          "url": "https://github.com/wolffe-lang/wolf-lsp/blob/trunk/docs/MATRIX.md",
+          "what": "Which editors are supported, how far each is checked, and when."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/wolf-lsp/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "wolf-lang",
+        "tree-sitter-wolf"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "tree-sitter-wolf",
+      "name": "tree-sitter-wolf",
+      "section": "7",
+      "group": "Language and toolchain",
+      "lede": "The tree-sitter grammar for wolf, for syntax highlighting in editors and on GitHub.",
+      "about": [
+        "It was written from the specification alone; the compiler's parser was deliberately not consulted. It exists for highlighting: the parsers that decide what a program means are the compiler's and the interpreter's, and where tolerance helps highlighting, the grammar accepts a little more than the language does.",
+        "Its queries give highlights, locals and injections under the standard capture names, with C injected into `unsafe c` bodies. Its continuous integration parses the compiler's whole corpus and requires no error node. The generated parser is committed, so editors build it from the repository as it is."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published; editors build it from the repository."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Any editor that loads tree-sitter grammars",
+      "licence": "GPL-3.0-or-later",
+      "held_to": "the specification's grammar, and the compiler's corpus, parsed with no error node",
+      "source": {
+        "caption": "The grammar, with its parser already generated",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/tree-sitter-wolf"
+        ],
+        "note": "Helix's `hx -g build` and Zed's extension builder compile the committed parser; nothing needs `tree-sitter generate` first."
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/tree-sitter-wolf#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/tree-sitter-wolf/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "wolf-lsp",
+        "wolf-lang"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "wolf-book",
+      "name": "wolf-book",
+      "section": "7",
+      "group": "Language and toolchain",
+      "lede": "The wolf language text: the book this site serves, also as one markdown file and a PDF.",
+      "about": [
+        "The web edition [on this site](/reading/) is canonical and is set to look like a printed page; the markdown and the PDF are rendered from the same source. Most chapters are written; the rest, and a few sections, wait for features the toolchain cannot run yet, and say so on their own pages.",
+        "Every code sample in it runs: a tool extracts each one and executes it against the pinned compiler and interpreter, replays its console blocks and compares their output byte for byte."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published; this site serves the revision it pins."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published; [read it here](/reading/)."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Any browser; the PDF anywhere",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "for its code samples, with [the wolf Runtime Library Exception](https://github.com/wolffe-lang/wolf-book/blob/trunk/LICENSE-EXCEPTION), so code you take from it is yours; the licence of its prose is not settled yet. [The wolf Training Data Permission](https://github.com/wolffe-lang/wolf-book/blob/trunk/LICENSE-TRAINING-DATA) covers the text",
+      "held_to": "its own samples, each run against the pinned compiler and interpreter",
+      "source": {
+        "caption": "With a Rust toolchain; the PDF needs typst",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/wolf-book",
+          "cd wolf-book",
+          "cargo xtask render all",
+          "cargo xtask samples"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/wolf-book#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Design",
+          "url": "https://github.com/wolffe-lang/wolf-book/blob/trunk/principles/DESIGN.md",
+          "what": "The visual and system contract the book is held to."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/wolf-book/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "wolf-lang",
+        "wolf-web"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "fenrir",
+      "name": "fenrir",
+      "section": "1",
+      "group": "Language and toolchain",
+      "lede": "A second compiler for wolf, written in wolf, aiming to compile itself.",
+      "about": [
+        "It is built from wolf's specification and checked against the reference compiler on its corpus: a program fenrir compiles must print, exit and trap exactly as it does there. Its backend writes assembly for [clef](/projects/clef/) and links with [ligature](/projects/ligature/), so a program it builds needs no Rust, LLVM or binutils on the way.",
+        "Today it compiles a core of the language to a static Linux executable, and refuses a program outside that core by name. The goal is a fixed point: fenrir built by the reference compiler builds fenrir, that build builds it again, and the last two are byte-identical."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged. The AUR's `fenrir` is a different program."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Builds on Linux x86-64 and macOS arm64; the programs it builds are static Linux x86-64 executables",
+      "licence": "GPL-3.0-only",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/fenrir/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "the reference compiler, program by program over its corpus",
+      "source": {
+        "caption": "Linux x86-64 or macOS arm64, with Python, curl and a C toolchain",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/fenrir",
+          "cd fenrir",
+          "tools/fetch-toolchain",
+          "tools/build-tools",
+          "tools/build",
+          "target/fenrir build examples/hello.lu -o target/hello"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/fenrir#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Driver",
+          "url": "https://github.com/wolffe-lang/fenrir/blob/trunk/docs/DRIVER.md",
+          "what": "Its commands, and what each exit status means."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/fenrir/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "clef",
+        "ligature",
+        "wolf-lang"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "clef",
+      "name": "clef",
+      "section": "1",
+      "group": "Language and toolchain",
+      "lede": "An assembler written in wolf, for GNU-style AT&T assembly, writing ELF objects.",
+      "about": [
+        "Its output is held to GNU as: on every source in its census, drawn from PAX, muzzle and the compiler, the section contents, relocations and symbols match. Its first job was PAX's boot stubs, and it assembles what [fenrir](/projects/fenrir/) emits.",
+        "No assembler's source is read or built for it; GNU as is a black box, pinned by digest. PAX's dev image carries it, opt-in."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "Dev image",
+        "note": "Opt-in, at `/usr/bin/clef`."
+      },
+      "platforms": "Linux x86-64; PAX, in the dev image",
+      "licence": "GPL-3.0-only",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/clef/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "GNU as, differentially, over a census of real sources",
+      "source": {
+        "caption": "Linux x86-64, with Podman or Docker",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/clef",
+          "cd clef",
+          "tools/in-container tools/gate"
+        ],
+        "note": "The gate builds and checks everything in a container; the assembler is then `target/clef`."
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/clef#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Formats",
+          "url": "https://github.com/wolffe-lang/clef/blob/trunk/docs/FORMATS.md",
+          "what": "How it encodes instructions and writes relocatable objects."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/clef/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "ligature",
+        "fenrir",
+        "pax"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "ligature",
+      "name": "ligature",
+      "section": "1",
+      "group": "Language and toolchain",
+      "lede": "A linker written in wolf, for static ELF programs on Linux and PAX.",
+      "about": [
+        "It ties a program's objects, wolf's runtime and a C library into an executable: it reads GNU archives, resolves symbols, collects sections, applies relocations and writes the file. It links a static hello that runs on Linux and PAX, and PAX kernels that boot under BIOS and UEFI.",
+        "PAX's dev image carries it beside lld, which stays the default there; setting `WOLF_LD` makes a wolf build link through it. Its releases page carries the musl link bundles its build fetches, not releases of the linker."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release of the linker is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release of the linker is published yet."
+        }
+      ],
+      "pax": {
+        "state": "Dev image",
+        "note": "At `/usr/bin/ligature`, beside lld."
+      },
+      "platforms": "Linux x86-64; PAX, in the dev image",
+      "licence": "GPL-3.0-only",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/ligature/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "LLD, on the archive members it pulls and the names it defines",
+      "source": {
+        "caption": "Linux x86-64, with a C toolchain and Python",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/ligature",
+          "cd ligature",
+          "tools/fetch-toolchain",
+          "tools/fetch-bundle",
+          "tools/build",
+          "target/ligature --version"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/ligature#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Formats",
+          "url": "https://github.com/wolffe-lang/ligature/blob/trunk/docs/FORMATS.md",
+          "what": "Its inspection output, link plans and provenance records."
+        }
+      ],
+      "see_also": [
+        "clef",
+        "fenrir",
+        "pax"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "muzzle",
+      "name": "muzzle",
+      "section": "3",
+      "group": "Language and toolchain",
+      "lede": "The wolf C library: a C library for Linux, written in wolf.",
+      "about": [
+        "It follows the C and POSIX standards, and talks to the kernel only through Linux's system-call interface, so a program linked against it statically is, unchanged, a test of PAX's userspace.",
+        "It grows in layers: system calls, errors, memory and strings and the allocator first, then standard input and output, then the standard library, time and the POSIX file layer. No C library's source is read. Each test case is compiled against the host's glibc and against muzzle alone, and the two must agree byte for byte."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Linux x86-64, with clang",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the muzzle Library Exception](https://github.com/wolffe-lang/muzzle/blob/trunk/LICENSE-EXCEPTION), so a program you link against it is yours, and [the wolf Training Data Permission](https://github.com/wolffe-lang/muzzle/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "glibc, as a black box, case by case",
+      "source": {
+        "caption": "Linux x86-64, with clang",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/muzzle",
+          "cd muzzle",
+          "tools/fetch-toolchain",
+          "tools/build native",
+          "tools/difftest native"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/muzzle#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Ledger",
+          "url": "https://github.com/wolffe-lang/muzzle/blob/trunk/docs/LEDGER.md",
+          "what": "Where the standards leave behaviour open, and which choice it agrees with."
+        },
+        {
+          "title": "Sources",
+          "url": "https://github.com/wolffe-lang/muzzle/blob/trunk/docs/SOURCES.md",
+          "what": "Every source consulted."
+        }
+      ],
+      "see_also": [
+        "pax",
+        "ligature"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
       "repo": "pax",
       "name": "pax",
       "section": "7",
@@ -977,6 +1541,127 @@
       "see_also": [
         "pax",
         "den"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "wolf-web",
+      "name": "wolf-web",
+      "section": "7",
+      "group": "This project",
+      "lede": "This site: the book, a live interpreter, the docs and the standard-library reference, built from pinned sources.",
+      "about": [
+        "Everything it serves is generated from pinned checkouts of the compiler, the interpreter, the standard library and the book, so a page cannot claim a version of wolf that does not exist. The [playground](/play/) runs lupin, compiled to WebAssembly, in your browser. The [about page](/about/) says how the site is built and checked."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "Not released: each change to its trunk deploys this site."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "Not released; it is served here."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Builds on Linux and macOS; served to any browser",
+      "licence": "GPL-3.0",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/wolf-web/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "With the build's tools on the machine; its README names them",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/wolf-web",
+          "cd wolf-web",
+          "git submodule update --init --recursive",
+          "./scripts/build.sh"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/wolf-web#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/wolf-web/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "wolf-book",
+        "wolf-interp"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "homebrew-wolf",
+      "name": "homebrew-wolf",
+      "section": "7",
+      "group": "This project",
+      "lede": "The Homebrew tap for wolf: formulae for the compiler, the interpreter and the web server.",
+      "about": [
+        "Homebrew refuses a third-party tap it has not been told to trust, and reports the refusal as a syntax error, which it is not: trust the tap first and it taps cleanly. The compiler's and the interpreter's formulae build from a tagged source."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "A tap has no releases; its formulae follow their projects'."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "This is the tap; each formula is on its project's page."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "A tap has no releases."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Wherever Homebrew runs",
+      "licence": "Not stated",
+      "source": {
+        "caption": "Homebrew reads the tap from GitHub",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/homebrew-wolf"
+        ],
+        "note": "To use it, Homebrew needs only `brew trust wolffe-lang/wolf`, then `brew tap wolffe-lang/wolf`."
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        }
+      ],
+      "see_also": [
+        "wolf-lang",
+        "wolf-interp",
+        "lobo"
       ],
       "reread": "2026-12-08"
     }
