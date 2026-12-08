@@ -20,6 +20,14 @@ at one set of pins, and no later pin can make that false. The audits are not
 asking you to re-read them. They are making you derive a number, and check a
 version, before you serve it.
 
+## The project pages in their own words — 2026-12-08
+
+The project pages are written for this site, and a check now says so: each
+entry records the commit of its project's README it was re-read against, and
+the build fails on any passage an entry shares, word for word, with that
+README. The passages it found, on the first pages and a few of the newer
+ones, are rewritten.
+
 ## Every public project — 2026-12-08
 
 /projects/ now covers every public repository of the project: each one with a
