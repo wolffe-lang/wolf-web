@@ -1,6 +1,7 @@
 """The masthead stamp and its row: one partial, one mark per page, one hashed stylesheet."""
 import importlib.util
 import tempfile
+import re
 import unittest
 from pathlib import Path
 
@@ -59,9 +60,12 @@ class Mapping(unittest.TestCase):
         self.assertEqual(chrome.current_href('index.html'), '/')
         self.assertIsNone(chrome.current_href('404.html'))
         self.assertEqual(chrome.current_href('install/index.html'), '/install/')
-        self.assertEqual(chrome.current_href('std/index.html'), '/std/')
-        self.assertEqual(chrome.current_href('std/net/index.html'), '/std/')
-        self.assertEqual(chrome.current_href('changelog/site/index.html'), '/changelog/')
+        self.assertEqual(chrome.current_href('install/wolf/index.html'), '/install/')
+        self.assertEqual(chrome.current_href('language/index.html'), '/language/')
+        self.assertIsNone(chrome.current_href('std/index.html'))
+        self.assertIsNone(chrome.current_href('std/net/index.html'))
+        self.assertIsNone(chrome.current_href('changelog/site/index.html'))
+        self.assertIsNone(chrome.current_href('about/index.html'))
 
     def test_the_mark_lands_once_on_its_entry(self):
         home = chrome.masthead('/')
@@ -76,10 +80,18 @@ class Mapping(unittest.TestCase):
         with self.assertRaises(ValueError):
             chrome.masthead('/nowhere/')
 
-    def test_every_destination_of_the_old_nav_is_an_entry(self):
+    def test_the_seven_entries_in_order(self):
         partial = chrome.partial('_masthead.html')
+        hrefs = re.findall(r'<li><a href="([^"]+)">', partial)
+        self.assertEqual(hrefs, ['/language/', '/pax/', '/projects/', 'https://pkg.lupp.us/packages/',
+                                 '/install/', '/docs/', '/play/'])
+        self.assertEqual(partial.count('class="brand" href="/"'), 1)
+
+    def test_every_destination_of_the_old_nav_is_one_hop_away(self):
+        partial = chrome.partial('_masthead.html')
+        docs = (ROOT / 'site/docs/index.html').read_text()
         for href in ('/', '/install/', '/play/', '/reading/', '/std/', '/docs/', '/spec/', '/changelog/'):
-            self.assertEqual(partial.count('href="%s"' % href), 1, href)
+            self.assertTrue('href="%s"' % href in partial or 'href="%s"' % href in docs, href)
 
 
 class Stylesheet(unittest.TestCase):
@@ -127,13 +139,17 @@ class Row(unittest.TestCase):
         self.assertFinding('docs/index.html', 'carries 0 masthead blocks')
 
     def test_a_second_mark_reds(self):
+        self.site.edit('install/index.html', 'href="/docs/"', 'href="/docs/"' + chrome.CURRENT)
+        self.assertFinding('install/index.html', 'marks 2 masthead entries')
+
+    def test_a_mark_where_the_section_has_no_entry_reds(self):
         self.site.edit('std/net/index.html', 'href="/docs/"', 'href="/docs/"' + chrome.CURRENT)
-        self.assertFinding('std/net/index.html', 'marks 2 masthead entries')
+        self.assertFinding('std/net/index.html', 'marks 1 masthead entries; this page marks none')
 
     def test_the_wrong_entry_reds(self):
-        self.site.edit('changelog/wolf/index.html', 'href="/changelog/"' + chrome.CURRENT, 'href="/changelog/"')
-        self.site.edit('changelog/wolf/index.html', 'href="/spec/"', 'href="/spec/"' + chrome.CURRENT)
-        self.assertFinding('changelog/wolf/index.html', 'marks the wrong entry')
+        self.site.edit('install/index.html', 'href="/install/"' + chrome.CURRENT, 'href="/install/"')
+        self.site.edit('install/index.html', 'href="/docs/"', 'href="/docs/"' + chrome.CURRENT)
+        self.assertFinding('install/index.html', 'marks the wrong entry')
 
     def test_a_mark_on_the_not_found_page_reds(self):
         self.site.edit('404.html', 'class="brand" href="/"', 'class="brand" href="/"' + chrome.CURRENT)
