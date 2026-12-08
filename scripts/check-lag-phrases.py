@@ -5,7 +5,7 @@
                                 <pinned-wolf-interp-dir> [--json]
 
 Two implementations are compared against one specification and they do not tag
-together, so the site has to say which one is behind. /install/ and /play/ both
+together, so the site has to say which one is behind. /install/wolf/ and /play/ both
 write that sentence in prose, in a CLOSED SET of twelve phrases — `the same
 commit`, `one release`, `two releases`, `three releases`, `four releases`,
 `five releases`, `six releases`, `seven releases`, `eight releases`, `nine releases`, `ten releases`, `eleven releases` — and the rule is that the page carries the phrase for the
@@ -179,7 +179,7 @@ def facts(lang: Path, interp: Path) -> dict:
     if gap not in PHRASES:
         raise SystemExit(
             f"check-lag-phrases: the interpreter is {gap} releases behind and "
-            f"/install/ and /play/ have prose for 0 through {max(PHRASES)} "
+            f"/install/wolf/ and /play/ have prose for 0 through {max(PHRASES)} "
             f"only — write the sentence, then add its phrase here"
         )
     if gap == 0 and lup != own:
