@@ -147,7 +147,11 @@ and library pins must agree before building. CI deploys after merge.
 The project pages (`/projects/`, a page per project, and
 `/projects/index.json`) are rendered from `data/projects.json`, which is
 written for the site and re-read against each project's releases, its tap
-formula, its AUR package and its README before a change to it. Hold it to its
+formula, its AUR package and its README before a change to it. A public
+repository with a README is an entry under `entries`, with a page; one without
+is under `listed`, by name and group only, until it has one. An entry marked
+`model_written` says in its lede that a language model wrote it, under human
+review, and names no model. Hold it to its
 schema with `python3 scripts/check-registry.py --offline`; the build renders
 it, and `python3 scripts/render-projects.py data/projects.json dist --check`
 holds the build to a fresh render.
