@@ -289,6 +289,14 @@ python3 scripts/render-changelog.py "this site" \
   CHANGELOG.md https://github.com/wolffe-lang/wolf-web \
   "$SELF_REV" "$DIST/changelog/site"
 
+step "The projects"
+# /projects/, a page per project and /projects/index.json, all from the one
+# reviewed registry, data/projects.json. Like the std and changelog
+# renderers it writes the masthead, footer and hashed stylesheet itself, so it
+# runs after the chrome pass. CI holds the registry to its schema before this
+# step and the render to two identical renders after the build.
+python3 scripts/render-projects.py data/projects.json "$DIST"
+
 step "Sample programs for the playground"
 mkdir -p "$DIST/play/samples"
 python3 scripts/collect-samples.py upstream/wolf-lang/corpus "$DIST/play/samples" || {
