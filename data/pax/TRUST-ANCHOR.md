@@ -5,7 +5,7 @@ version 1 metadata file. Its fingerprint was confirmed independently of the
 repository download. This page and the release notes publish that identity
 separately from the repository it authenticates.
 
-SHA-256: `c770e228533144c436ae8e5ee8d62de0a74f56c5bf9e7aade0259701b7b2b0f3`
+SHA-256: `c770e228533144c436ae8e5ee8d62de0a74f56c5bf9e7aade0259701b7b2b0f0`
 
 - File: `metadata/1.root.json`
 - Size: 2,305 bytes
