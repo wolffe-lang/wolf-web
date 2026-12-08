@@ -49,6 +49,12 @@ through one fixed buffer, three exact file operations, and a bounded
 inventory of a held directory that addresses one name at a time. The
 compiler's entry on /projects/ moves to 0.2.45.
 
+**The Windows section names the new file calls.** The release declines them
+on Windows by name, so /install/wolf/ no longer says everything else the
+language has is there without them; it names the calls a program reaches
+first, and the Windows workflow asks each of those for the `unsupported` row
+against the published archive.
+
 ## The project pages in their own words — 2026-12-08
 
 The project pages are written for this site, and a check now says so: each
