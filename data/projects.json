@@ -767,6 +767,232 @@
         "pelt"
       ],
       "reread": "2026-12-08"
+    },
+    {
+      "repo": "pax",
+      "name": "pax",
+      "section": "7",
+      "group": "The operating system",
+      "lede": "A Linux-compatible operating system written in wolf: a kernel that runs Linux's userspace unmodified, and a userspace built in wolf.",
+      "about": [
+        "It is a clean-room implementation of Linux's userspace interface, and contains, translates and derives from no Linux kernel source. Every behaviour claim in its README is a scripted test under QEMU, and where the behaviour is Linux's, the test holds PAX byte for byte to a real Linux booted the same way.",
+        "[The PAX page](/pax/) says what it ships, how it boots and how its packages are signed. It is not a security boundary: its permission checks hold for honest programs, and the kernel has never been fuzzed or audited."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published; images are built from source."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "The kernel, and the images that carry everything else."
+      },
+      "platforms": "Builds on Linux x86-64; boots on x86-64 machines and under QEMU, macOS arm64 included",
+      "licence": "GPL-3.0",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/pax/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "Linux, booted the same way, byte for byte where the behaviour is Linux's",
+      "source": {
+        "caption": "Linux x86-64, with binutils, cc, make, curl, xorriso and QEMU",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/pax",
+          "cd pax",
+          "tools/fetch-limine",
+          "tests/proof",
+          "PAX_WOLF=$(tools/fetch-wolf) tests/mpx3-shell"
+        ],
+        "note": "The README's quick start goes on to build a disk that boots, and to boot it."
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/pax#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Booting",
+          "url": "https://github.com/wolffe-lang/pax/blob/trunk/docs/BOOT.md",
+          "what": "How PAX is loaded, and why it boots through Limine."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/pax/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "paxage",
+        "pelt",
+        "alpha",
+        "denward"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "alpha",
+      "name": "alpha",
+      "section": "8",
+      "group": "The operating system",
+      "lede": "The service manager for PAX: it starts, supervises, restarts and stops the system's services.",
+      "about": [
+        "A unit file says what to run and how. `alpha check` checks every installed unit, or one package's in its place among them, and names a mistake with its line; `alpha manager` starts the units enabled at boot, restarts them by their policy, answers on a control socket and stops them on TERM.",
+        "It is at the start of its development: the image carries it, but ships no unit and starts nothing yet. It runs services on Linux and PAX only, and is tested on Linux in containers, row by row."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "`/bin/alpha`; the image ships no unit yet."
+      },
+      "platforms": "Linux x86-64 and arm64, macOS arm64; services run on Linux and PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/alpha/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "its specification, on a fake clock, and Linux, in containers",
+      "source": {
+        "caption": "With Python; the pinned toolchain is fetched by digest",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/alpha",
+          "cd alpha",
+          "tools/fetch-toolchain",
+          "tools/build",
+          "tools/gate"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/alpha#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Unit files",
+          "url": "https://github.com/wolffe-lang/alpha/blob/trunk/docs/UNIT-1.md",
+          "what": "What a unit file may hold, and how alpha checks it."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/alpha/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "pax",
+        "lobo"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "denward",
+      "name": "denward",
+      "section": "8",
+      "group": "The operating system",
+      "lede": "A backup and restore tool in wolf, for carrying personal data and a system's identity across a fresh PAX install.",
+      "about": [
+        "It does not back up or restore anything yet. Its only commands read: `census` walks a tree without following links and writes what it finds, and `compare` checks a tree against a census and names every difference. Every other operation refuses before it opens anything."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Linux x86-64, macOS arm64",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/denward/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "With Python; the pinned toolchain is fetched by digest",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/denward",
+          "cd denward",
+          "python3 tools/fetch-toolchain.py",
+          "python3 tools/gate.py --suite core",
+          "python3 tools/gate.py --suite native"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/denward#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "The census",
+          "url": "https://github.com/wolffe-lang/denward/blob/trunk/spec/census-v1.md",
+          "what": "What a census records about each name."
+        }
+      ],
+      "see_also": [
+        "pax",
+        "den"
+      ],
+      "reread": "2026-12-08"
+    }
+  ],
+  "listed": [
+    {
+      "repo": "pantry",
+      "name": "pantry",
+      "group": "The operating system",
+      "note": "Build recipes for PAX packages. It has no README yet, so it has no page here."
+    },
+    {
+      "repo": "quarry",
+      "name": "quarry",
+      "group": "This project",
+      "note": "It has no README yet, so it has no page here."
     }
   ]
 }
