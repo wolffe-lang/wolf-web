@@ -77,6 +77,7 @@ def title(e):
 
 
 def page(head_title, description, body, foot_note):
+    foot_note += ' Rendered %s.' % __import__('datetime').datetime.now().isoformat()
     return '''<!doctype html>
 <html lang="en">
 <head>
