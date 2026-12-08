@@ -20,6 +20,35 @@ at one set of pins, and no later pin can make that false. The audits are not
 asking you to re-read them. They are making you derive a number, and check a
 version, before you serve it.
 
+## The site at 0.2.45 (a directory through one buffer, exact file calls) — 2026-12-08
+
+One gitlink moves: the compiler to wolf 0.2.45. The standard library stays at
+wolf-std `20e8daba`, the std the 0.2.45 archives carry, as 0.2.44's did; the
+interpreter stays at lupin 0.1.63, the release 0.2.45 was tested against; and
+the book stays at wolf-book `98006e3e`.
+
+**The lag widens to nine releases, on the same development revision.**
+lupin 0.1.63 is built to `5f1f1c9`, 1,358 commits back now; no interpreter
+release came beside 0.2.45. Both pages' lag paragraphs were rewritten.
+
+**What the tab and a terminal answer, measured again.** Every `phase: run`
+program in the pinned corpus went through the module this build publishes and
+the one lupp.us served until now, both built from the interpreter's one
+revision: 834 programs, 611 exit, 57 trap and 166 declined under each, and a
+second walk found all 834 printing the same. 0.2.45 brought four programs
+into the running set, `corpus/fs/dir_stream.lu`, `open_regular.lu`,
+`rename_noreplace.lu` and `set_times_fd.lu`, each calling one of the file
+operations it added. The interpreter resolves none of those calls, so the tab
+declines each program, and with the interpreter's macOS arm64 release archive
+each stops at that call at a terminal, where wolf 0.2.45's archive runs each
+to the lines its header says.
+
+**The front page advertises 0.2.45,** stamped from the pin, and 0.2.44 is
+written as history. /spec/ lists the clauses 0.2.45 added: a directory read
+through one fixed buffer, three exact file operations, and a bounded
+inventory of a held directory that addresses one name at a time. The
+compiler's entry on /projects/ moves to 0.2.45.
+
 ## The project pages in their own words — 2026-12-08
 
 The project pages are written for this site, and a check now says so: each
