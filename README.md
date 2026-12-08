@@ -160,6 +160,47 @@ schema with `python3 scripts/check-registry.py --offline`; the build renders
 it, and `python3 scripts/render-projects.py data/projects.json dist --check`
 holds the build to a fresh render.
 
+### At each compiler release
+
+1. Read the release's `crates/wolf_driver/PAIRING` and `STD-PIN`, and move
+   only what they name: the compiler, the standard library when its STD-PIN
+   moves, the interpreter when a new lupin release pairs with it.
+2. Build at the bare pins. The version, count and lag audits go red on the
+   compiler's clock and nothing else; re-read each sentence they name,
+   rewrite what moved, and re-stamp it.
+3. Measure what the tab and a terminal answer: the census and the second walk
+   over the corpus's running programs, and each program the release added,
+   with the interpreter's and the compiler's release archives.
+4. Move the compiler's registry entry (its version and release page), and run
+   `python3 scripts/check-registry.py --live`.
+5. Windows. Hold /install/wolf/'s Windows section to the release's own
+   account of that host. The Windows workflow's step "v0.2.45's file calls
+   refuse this host by name" asks `fs_dir_stream_open`,
+   `fs_dir_cursor_open`, `fs_open_regular`, `fs_rename_noreplace`,
+   `fs_set_times_fd` and `fs_lstat_component` for the `unsupported` row. If
+   a release serves one of them on Windows, or declines new calls there,
+   change that step, the page's table row and its sentence together, and
+   re-record the Windows workflow's digest in `ci/local-gate-baseline.json`.
+   Every Windows sentence on the page is asserted by a step of that workflow.
+6. Write the CHANGELOG entry.
+
+## The nightly
+
+The scheduled run (`ci.yml`, daily) builds and checks the site as a push
+does, without deploying, and reads the world the registry describes:
+`python3 scripts/check-registry.py --live` holds each entry against the
+published releases, the tap's formulae, the AUR, the package repository's
+signed targets list and the newest commit to touch its README. It exits 0
+green, 1 on drift (each named), and 3 when a read did not come back, which is
+never green. The site's own README is left out of the last check, because it
+changes in the same reviewed pull requests as its entry.
+
+A red scheduled run opens one issue, "nightly red: CI on trunk", labelled
+`nightly-red` (`ci/nightly-red.sh`, the script the organization's other
+repositories run), or comments on the one already open. It is closed by hand
+once a nightly is green again. A README edited since its entry was re-read is
+fixed by re-reading the entry and moving its `readme` commit.
+
 ## First-time nginx setup
 
 See `nginx/lupp.us.bootstrap.conf` for the command sequence. In short:
