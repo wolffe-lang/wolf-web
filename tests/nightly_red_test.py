@@ -67,10 +67,12 @@ class NightlyRed(unittest.TestCase):
     def test_a_missing_variable_refuses(self):
         r = subprocess.run(['bash', str(ROOT / 'ci/nightly-red.sh')], env={'PATH': '/usr/bin:/bin'}, capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
+        self.assertIn('REPO (owner/name) is unset', r.stderr, 'the refusal names the variable')
 
     def test_what_it_writes_holds_the_public_text_rules(self):
         _, calls = run()
         written = '\n'.join(a for c in calls for a in c)
+        self.assertIn('nightly red: CI on trunk', written, 'something was written, or there is nothing to hold')
         with tempfile.TemporaryDirectory() as d:
             f = Path(d, 'written.md')
             f.write_text(written)
