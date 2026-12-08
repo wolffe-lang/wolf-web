@@ -1545,6 +1545,825 @@
       "reread": "2026-12-08"
     },
     {
+      "repo": "yew",
+      "name": "yew",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A modal terminal editor, ported to wolf and held to the C editor it came from.",
+      "about": [
+        "yew is a modal editor for the terminal, with a scripting language of its own, Fletch. This is its port to wolf, so that PAX's console has an editor written in PAX's own language.",
+        "The C editor, built from a pinned commit, is the oracle: the port is held to that editor's own suites with their original expected results, its recorded terminal sessions and its script, Fletch, syntax and torture suites, and every place it changes an interaction says so."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "The editor, with its syntax definitions and themes built in."
+      },
+      "platforms": "Linux x86-64, macOS arm64; PAX",
+      "licence": "GPL-3.0-only",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/yew/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "the C yew it was ported from, on that editor's own suites",
+      "source": {
+        "caption": "Linux x86-64 or macOS arm64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/yew",
+          "cd yew",
+          "tools/fetch-toolchain",
+          "tools/build"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/yew#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Fletch",
+          "url": "https://github.com/wolffe-lang/yew/blob/trunk/docs/fletch-spec.md",
+          "what": "The scripting language's specification."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/yew/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "warren",
+        "pelt",
+        "pax"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "warren",
+      "name": "warren",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A terminal multiplexer written in wolf, for PAX first, and measured on Linux and macOS from the start.",
+      "about": [
+        "It takes its ideas from tmux, zellij and herdr, and none of their code. A server keeps sessions, panes and tabs; a terminal client attaches to it, with a hint bar, mouse focus and resizing, scrollback with search, and copying to the terminal's clipboard.",
+        "Its screens are held, cell for cell, to a pinned reference terminal emulator run headless."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images yet."
+      },
+      "platforms": "Linux x86-64, macOS arm64; written for PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/warren/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "xterm, pinned and run headless, cell for cell",
+      "source": {
+        "caption": "macOS arm64: the pinned toolchain, the build and the tests",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/warren",
+          "cd warren",
+          "bash tools/gate macos"
+        ],
+        "note": "On Linux, `bash tools/in-container` builds the oracle image and runs the Linux gate inside it."
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/warren#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Configuration",
+          "url": "https://github.com/wolffe-lang/warren/blob/trunk/docs/CONFIG.md",
+          "what": "Its configuration file."
+        },
+        {
+          "title": "Command line",
+          "url": "https://github.com/wolffe-lang/warren/blob/trunk/docs/CLI.md",
+          "what": "Its commands and options."
+        }
+      ],
+      "see_also": [
+        "yew",
+        "pelt"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "hoard",
+      "name": "hoard",
+      "section": "1",
+      "group": "Tools",
+      "lede": "`tar` written in wolf, compared byte for byte with GNU tar.",
+      "about": [
+        "It creates, lists and extracts archives of files, directories, links and FIFOs in the GNU, ustar and pax formats, to a file or a pipe, with gzip through an outside program. Every case of its command corpus runs against GNU tar built from its signed release tarball, and the output must match byte for byte; where it differs on purpose, the divergence is written down."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged. The AUR's `hoard` is a different program."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Linux x86-64, macOS arm64",
+      "licence": "GPL-3.0",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/hoard/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "GNU tar, built from its signed release tarball, byte for byte",
+      "source": {
+        "caption": "Linux x86-64 or macOS arm64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/hoard",
+          "cd hoard",
+          "tools/fetch-toolchain",
+          "tools/build --all"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/hoard#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Divergences",
+          "url": "https://github.com/wolffe-lang/hoard/blob/trunk/docs/DIVERGENCES.md",
+          "what": "Where it differs from GNU tar on purpose, and why."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/hoard/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "boreutils",
+        "den"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "howl",
+      "name": "howl",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A clean-room HTTP client for the command line, written in wolf, after curl.",
+      "about": [
+        "It is experimental, and not yet a replacement for curl: it fetches over cleartext HTTP with `GET` and `HEAD`, streaming a body to standard output or a file in bounded chunks, binary included. Its only language-level dependency is the standard library.",
+        "Its behavioural reference is a signed curl build pinned by digest, never a system curl."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged. The AUR's `howl` is a different program."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Linux x86-64, macOS arm64",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/howl/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "curl, a signed build pinned by digest",
+      "source": {
+        "caption": "Linux x86-64 or macOS arm64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/howl",
+          "cd howl",
+          "tools/fetch-toolchain",
+          "tools/build"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/howl#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Divergences",
+          "url": "https://github.com/wolffe-lang/howl/blob/trunk/docs/DIVERGENCES.md",
+          "what": "Where it differs from curl, and why."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/howl/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "lobo",
+        "den"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "sniff",
+      "name": "sniff",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A debugger written in wolf, for Linux, PAX and macOS, with GDB's command language.",
+      "about": [
+        "It starts a program or attaches to one, sets breakpoints, steps, and reads threads, the stack and variables from the program's debug information. `sniff --dap` serves the Debug Adapter Protocol to editors. It reads core files, and its server, `sniff-server`, lets it debug a program on another machine."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "`/bin/sniff`."
+      },
+      "platforms": "Linux x86-64, macOS arm64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/sniff/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "gdb, pinned: its commands' output and its Debug Adapter answers",
+      "source": {
+        "caption": "With wolf installed",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/sniff",
+          "cd sniff",
+          "wolf build src/main.lu -o target/sniff"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/sniff#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Sources",
+          "url": "https://github.com/wolffe-lang/sniff/blob/trunk/docs/SOURCES.md",
+          "what": "What it was written from, and what it was not."
+        }
+      ],
+      "see_also": [
+        "wolf-lang",
+        "pax"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "aspen",
+      "name": "aspen",
+      "section": "1",
+      "group": "Tools",
+      "lede": "`tree` written in wolf: a recursive directory lister whose output is byte-identical to tree's.",
+      "about": [
+        "It ports an earlier C implementation of tree, and is held to that program's golden suite and to tree itself, run as a black box, on output, errors and exit status. PAX carries it as the system's `tree`."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged. The AUR's `aspen` is a different program."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "The system's `tree`."
+      },
+      "platforms": "Linux x86-64, macOS arm64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/aspen/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "tree, as a black box, and the golden suite of the C program it ports",
+      "source": {
+        "caption": "Linux x86-64 or macOS arm64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/aspen",
+          "cd aspen",
+          "tools/fetch-toolchain",
+          "tools/build --release"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/aspen#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/aspen/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "lope",
+        "boreutils"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "trash",
+      "name": "trash",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A reversible `rm` written in wolf: it moves files into the user's trash instead of unlinking them.",
+      "about": [
+        "`trash` takes what `rm` takes; `trash-list`, `trash-restore`, `trash-rm` and `trash-empty` look after the trash until it is emptied. They are held to trash-cli on Linux and to their own recordings on PAX, and hardened against a power cut part-way, two commands at once, a trash bigger than its volume, and permissions that refuse a move."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged. The AUR's `trash` is a different program."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "In the image",
+        "note": "`/bin/trash`, into the user's `~/Trash`."
+      },
+      "platforms": "Linux x86-64; PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/trash/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "trash-cli on Linux; its own recordings on PAX",
+      "source": {
+        "caption": "Linux, with Podman or Docker",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/trash",
+          "cd trash",
+          "bash tools/in-container bash tools/gate candidate"
+        ],
+        "note": "That builds the oracle image, then the commands, in a container."
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/trash#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/trash/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "boreutils",
+        "pelt"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "sync-repos",
+      "name": "sync-repos",
+      "section": "1",
+      "group": "Tools",
+      "lede": "Clone every repository of the GitHub organizations you list, and fast-forward the ones you already have.",
+      "about": [
+        "It needs no `gh`: an organization's repositories come from GitHub's API over HTTPS, and the cloning and pulling are done by `git`, or on PAX by [den](/projects/den/). It is written in wolf for PAX first, and also builds on Linux and macOS."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Linux, macOS; written for PAX",
+      "licence": "GPL-3.0",
+      "source": {
+        "caption": "With wolf installed",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/sync-repos",
+          "cd sync-repos",
+          "wolf build sync-repos.lu",
+          "./sync-repos --dry-run"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/sync-repos#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        }
+      ],
+      "see_also": [
+        "den"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "jobq",
+      "name": "jobq",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A durable job queue in a directory, written by a language model trained to write wolf, under human review.",
+      "about": [
+        "Add commands, then run them with several runners across processes: each job runs exactly once, and a runner renews its lease while the job runs. Every claim in its README is pasted from the binary, and its acceptance rows are the reason to trust it.",
+        "A reviewer judged each phase of the work and wrote the prompt for the next."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "macOS, where it was tested",
+      "licence": "Apache-2.0",
+      "held_to": "its specification's acceptance rows",
+      "model_written": true,
+      "source": {
+        "caption": "With wolf installed",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/jobq",
+          "cd jobq",
+          "wolf build main.lu -o jobq"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/jobq#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Specification",
+          "url": "https://github.com/wolffe-lang/jobq/blob/trunk/SPEC.md",
+          "what": "What it promises, row by row."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/jobq/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "mk",
+        "spell",
+        "tomlq"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "mk",
+      "name": "mk",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A `make` for the plain Makefile subset of GNU make, written by a language model trained to write wolf, under human review.",
+      "about": [
+        "It handles targets, prerequisites, recipes, variables in every flavour, automatic variables, rebuilds by modification time, `-n`, `-k`, `-j`, `include`, conditionals, `define` and GNU make's functions. What it refuses it names, and where it differs it says so. Its tests run each case beside GNU make and compare output, exit status and the files written.",
+        "A reviewer judged each phase of the work and wrote the prompt for the next."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "macOS arm64, where it was tested",
+      "licence": "Apache-2.0",
+      "held_to": "GNU make, run beside it",
+      "model_written": true,
+      "source": {
+        "caption": "With wolf installed",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/mk",
+          "cd mk",
+          "wolf build main.lu -o mk"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/mk#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Specification",
+          "url": "https://github.com/wolffe-lang/mk/blob/trunk/SPEC.md",
+          "what": "What it promises, row by row."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/mk/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "jobq",
+        "spell",
+        "tomlq"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "spell",
+      "name": "spell",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A dictionary spell checker, written by a language model trained to write wolf, under human review.",
+      "about": [
+        "It flags unknown words and suggests corrections by edit distance through an index, and the index must agree with a brute-force edit-distance oracle.",
+        "A reviewer judged each phase of the work and wrote the prompt for the next."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged. The AUR's `spell` is a different program."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "macOS, where it was tested",
+      "licence": "Apache-2.0",
+      "held_to": "a brute-force edit-distance oracle",
+      "model_written": true,
+      "source": {
+        "caption": "With wolf installed",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/spell",
+          "cd spell",
+          "wolf build main.lu -o spell"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/spell#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Specification",
+          "url": "https://github.com/wolffe-lang/spell/blob/trunk/SPEC.md",
+          "what": "What it promises, row by row."
+        },
+        {
+          "title": "Review",
+          "url": "https://github.com/wolffe-lang/spell/blob/trunk/REVIEW.md",
+          "what": "The reviewer's notes, file by file."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/spell/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "jobq",
+        "mk",
+        "tomlq"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "tomlq",
+      "name": "tomlq",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A TOML parser and query tool, written by a language model trained to write wolf, under human review.",
+      "about": [
+        "It parses TOML and answers queries on it, and is graded against the `toml-test` corpus by its own runner.",
+        "A reviewer judged each phase of the work and wrote the prompt for the next."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged. The AUR's `tomlq` is a different program."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "macOS arm64, where it was tested",
+      "licence": "Apache-2.0",
+      "held_to": "the `toml-test` corpus",
+      "model_written": true,
+      "source": {
+        "caption": "With wolf installed",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/tomlq",
+          "cd tomlq",
+          "wolf build main.lu -o tomlq"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/tomlq#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Changelog",
+          "url": "https://github.com/wolffe-lang/tomlq/blob/trunk/CHANGELOG.md",
+          "what": "Every change, as the project records it."
+        }
+      ],
+      "see_also": [
+        "jobq",
+        "mk",
+        "spell"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
       "repo": "wolf-web",
       "name": "wolf-web",
       "section": "7",
