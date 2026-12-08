@@ -11,6 +11,7 @@ compiled to WebAssembly and run in the visitor's browser.
 ## Layout
 
     site/          the static source: pages, styles, the playground shell
+    data/          projects.json, the registry the project pages render from
     crates/        lupin-wasm, the playground's bridge to the interpreter
     scripts/       build and deploy
     nginx/         the two configs, bootstrap and final
@@ -141,6 +142,14 @@ Move a submodule to an explicit revision and review the staged pin:
 
 Commit the reviewed pins and prose updates in a pull request. The compiler
 and library pins must agree before building. CI deploys after merge.
+
+The project pages (`/projects/`, a page per project, and
+`/projects/index.json`) are rendered from `data/projects.json`, which is
+written for the site and re-read against each project's releases, its tap
+formula, its AUR package and its README before a change to it. Hold it to its
+schema with `python3 scripts/check-registry.py --offline`; the build renders
+it, and `python3 scripts/render-projects.py data/projects.json dist --check`
+holds the build to a fresh render.
 
 ## First-time nginx setup
 
