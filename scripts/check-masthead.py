@@ -9,9 +9,10 @@ serves and does not write; see site_chrome.NOT_OURS), holds three things:
 - the page carries exactly one `<header class="masthead">`, and it is
   site/_masthead.html byte for byte once its single `aria-current="page"` is
   removed; that one mark sits on the entry the page's path maps to (the
-  wordmark on /, std under /std/, changelog under /changelog/, its own
-  directory's entry elsewhere), and the page carries no other aria-current.
-  /404.html is served at any path and is the one page that marks nothing;
+  wordmark on /, the entry for its top-level section when the masthead has
+  one), and the page carries no other aria-current. A page whose section has
+  no entry (/std/, /spec/, /reading/, /changelog/, /about/, reached through
+  Docs) marks nothing, and so does /404.html, which is served at any path;
 - the page carries the shared footer line, site/_footer.html, exactly once;
 - the page's one stylesheet reference is /style.css with the content hash of
   the served DIST/style.css, and that file holds site/shared.css's block byte
