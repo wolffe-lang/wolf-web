@@ -115,6 +115,7 @@ thead th { white-space: nowrap; }
 .facts dd { margin: 0; }
 .channels th[scope="row"] { font-weight: 600; white-space: nowrap; }
 .channels code { white-space: nowrap; }
+.legend { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0; list-style: none; }
 
 /* The footer: the page's own note, then the line every page shares. */
 footer.site {
