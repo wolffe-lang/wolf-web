@@ -617,6 +617,108 @@ jobs:
           if ($fail -gt 0) { Write-Output "::error::$fail claim(s) about the unix-domain row are not true of the published archive"; exit 1 }
           "the unix family refuses this host by name, and the page may say so"
 
+      # wolf v0.2.45 added file calls this host declines BY NAME: the release
+      # note says Windows answers `unsupported` for all of them, and
+      # /install/wolf/ names the six calls a program reaches first, a
+      # directory stream or a cursor opened, the three exact calls and one
+      # component's record, in its table and in the sentence that says what
+      # else this host has. So each of those six is asked here, with a shape
+      # that passes validation and leaves only the host's answer, and the
+      # step fails unless every one answers the `unsupported` row. (The
+      # stream's and the cursor's next and close need an opened stream or
+      # cursor, which this host never hands out.)
+      - name: v0.2.45's file calls refuse this host by name
+        run: |
+          New-Item -ItemType Directory -Force -Path fs-probe | Out-Null
+          [IO.File]::WriteAllText("$PWD\fs-probe\prog.lu", (@(
+            'fn main() -> !int {',
+            '    var stream = "served"',
+            '    fs_dir_stream_open(".") else |e| {',
+            '        stream = match e {',
+            '            unsupported => "unsupported",',
+            '            _ => "another row",',
+            '        }',
+            '        0',
+            '    }',
+            '    var regular = "served"',
+            '    fs_open_regular("probe-regular.txt", true, false, false, false, false, false, false, 384) else |e| {',
+            '        regular = match e {',
+            '            unsupported => "unsupported",',
+            '            _ => "another row",',
+            '        }',
+            '        0',
+            '    }',
+            '    var rename = "served"',
+            '    fs_rename_noreplace("probe-missing.txt", "probe-target.txt") else |e| {',
+            '        rename = match e {',
+            '            unsupported => "unsupported",',
+            '            _ => "another row",',
+            '        }',
+            '    }',
+            '    var times = "served"',
+            '    fs_set_times_fd(999999, 0, -1, 0, -2) else |e| {',
+            '        times = match e {',
+            '            unsupported => "unsupported",',
+            '            _ => "another row",',
+            '        }',
+            '    }',
+            '    var cursor = "served"',
+            '    fs_dir_cursor_open(0, 16, 4096, 255, 64) else |e| {',
+            '        cursor = match e {',
+            '            unsupported => "unsupported",',
+            '            _ => "another row",',
+            '        }',
+            '        0',
+            '    }',
+            '    var component = "served"',
+            '    fs_lstat_component(0, "probe".bytes()) else |e| {',
+            '        component = match e {',
+            '            unsupported => "unsupported",',
+            '            _ => "another row",',
+            '        }',
+            '        []',
+            '    }',
+            '    print("fs_dir_stream_open {stream}")',
+            '    print("fs_open_regular {regular}")',
+            '    print("fs_rename_noreplace {rename}")',
+            '    print("fs_set_times_fd {times}")',
+            '    print("fs_dir_cursor_open {cursor}")',
+            '    print("fs_lstat_component {component}")',
+            '    0',
+            '}'
+          ) -join "`n") + "`n")
+
+          $so = New-TemporaryFile; $se = New-TemporaryFile
+          $p = Start-Process -FilePath $env:WOLF_EXE -ArgumentList @("run", "prog.lu") -NoNewWindow -Wait -PassThru `
+                 -WorkingDirectory (Join-Path $PWD "fs-probe") -RedirectStandardOutput $so -RedirectStandardError $se
+          $out = Get-Content $so -Raw; $err = Get-Content $se -Raw
+          Remove-Item $so, $se -Force
+          if ($null -eq $out) { $out = "" }
+          if ($null -eq $err) { $err = "" }
+          $out = $out -replace "`r`n", "`n"
+          "=== the six calls — wolf run prog.lu — exit $($p.ExitCode)"
+          if ($out.Trim()) { ($out.Trim() -split "`n" | ForEach-Object { "    stdout | $_" }) }
+          if ($err.Trim()) { ($err -split "`r?`n" | ForEach-Object { "    $_" }) }
+
+          $want = @("fs_dir_stream_open", "fs_open_regular", "fs_rename_noreplace", "fs_set_times_fd",
+                    "fs_dir_cursor_open", "fs_lstat_component") | ForEach-Object { "$_ unsupported" }
+          $fail = 0
+          if ($p.ExitCode -ne 0) { "  FAIL the probe builds and runs on this host (the refusal is a row, not a build error)"; "       saw: exit $($p.ExitCode)"; $fail++ }
+          else { "  ok   the probe builds and runs on this host (the refusal is a row, not a build error)" }
+          $got = @($out.Trim() -split "`n")
+          foreach ($line in $want) {
+            if ($got -contains $line) { "  ok   $line" } else { "  FAIL $line"; $fail++ }
+          }
+          if ($got.Count -ne $want.Count) { "  FAIL six lines, one per call"; "       saw: $($got.Count)"; $fail++ }
+
+          $md = @("", "### v0.2.45's file calls on this host", "", "| call | row |", "|---|---|")
+          foreach ($line in $got) { $c, $r = $line -split " ", 2; $md += "| ``$c`` | $r |" }
+          $md += @("", "Each answers the ``unsupported`` row by name, the posture /install/wolf/ writes down.", "")
+          ($md -join "`n") | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
+          if ($fail -gt 0) { Write-Output "::error::$fail claim(s) about v0.2.45's file calls are not true of the published archive"; exit 1 }
+          "the six file calls refuse this host by name, and the page may say so"
+
       # THE TWO s137 ROWS. wolf v0.2.5 is a release about writing servers,
       # and this is the host where a prefork server is written a different
       # way: `reuse_port` and a descriptor handed across a spawn both answer
