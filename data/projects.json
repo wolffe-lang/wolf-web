@@ -773,9 +773,9 @@
       "name": "std",
       "section": "3",
       "group": "Language and toolchain",
-      "lede": "The wolf standard library: the modules a program reaches with `use std.*`.",
+      "lede": "The standard library every wolf program can reach, under `use std.*`.",
       "about": [
-        "Collections, text and data formats, numbers, and an operating-system tier for files, sockets, processes, time and the terminal. Every function names the capability it reaches. Modules under `std.x` are a nursery, and their surfaces may still change without notice.",
+        "Collections, text and data formats, numbers, and an operating-system tier for files, sockets, processes, time and the terminal. Each function declares the capability it uses. Modules under `std.x` are still settling, and may change without notice.",
         "Each wolf release carries a copy of the library beside the compiler, pinned by the compiler. Its tests run three ways, under lupin and under the compiler's checked and native tiers, and a ledger records what each achieved: a test that does better or worse than its ledger says fails. Its reference is [served here](/std/)."
       ],
       "status": {
@@ -845,8 +845,8 @@
       "group": "Language and toolchain",
       "lede": "The editor layer for wolf: clients, configurations and a conformance harness for the language server the compiler serves.",
       "about": [
-        "The server is the compiler itself: `wolf lsp` answers the Language Server Protocol from the same code that compiles, so an editor and a build see the same diagnostics. This project makes editors talk to it, with maintained clients for Neovim and VS Code, configuration for Helix, Zed and Emacs, and notes for JetBrains IDEs.",
-        "Its harness replays recorded sessions against a real `wolf lsp`. A matrix in its docs says which editors are supported, how far each is checked, and when each was last checked. No client is published to a marketplace yet."
+        "The server is the compiler itself: `wolf lsp` speaks the Language Server Protocol out of the code that compiles, so an editor shows the diagnostics a build would. This project connects editors to it: clients it maintains for Neovim and VS Code, settings for Helix, Zed and Emacs, and notes for JetBrains IDEs.",
+        "Its harness replays recorded sessions against a real `wolf lsp`. A matrix in its docs records, per editor, the level of support, how far it is checked and the date of the last check. No client is on a marketplace yet."
       ],
       "status": {
         "state": "Unreleased",
@@ -916,9 +916,9 @@
       "name": "tree-sitter-wolf",
       "section": "7",
       "group": "Language and toolchain",
-      "lede": "The tree-sitter grammar for wolf, for syntax highlighting in editors and on GitHub.",
+      "lede": "A tree-sitter grammar for wolf, so that editors and GitHub can highlight it.",
       "about": [
-        "It was written from the specification alone; the compiler's parser was deliberately not consulted. It exists for highlighting: the parsers that decide what a program means are the compiler's and the interpreter's, and where tolerance helps highlighting, the grammar accepts a little more than the language does.",
+        "Its only source was the specification; nobody looked at the compiler's parser while writing it. It is for colouring code, not for deciding what code means, which stays with the compiler and the interpreter, and where accepting a little more than the language helps the colouring, it does.",
         "Its queries give highlights, locals and injections under the standard capture names, with C injected into `unsafe c` bodies. Its continuous integration parses the compiler's whole corpus and requires no error node. The generated parser is committed, so editors build it from the repository as it is."
       ],
       "status": {
@@ -954,7 +954,7 @@
         "lines": [
           "git clone https://github.com/wolffe-lang/tree-sitter-wolf"
         ],
-        "note": "Helix's `hx -g build` and Zed's extension builder compile the committed parser; nothing needs `tree-sitter generate` first."
+        "note": "Helix (`hx -g build`) and Zed's extension builder both compile the parser as committed, with no `tree-sitter generate` step."
       },
       "docs": [
         {
@@ -981,7 +981,7 @@
       "group": "Language and toolchain",
       "lede": "The wolf language text: the book this site serves, also as one markdown file and a PDF.",
       "about": [
-        "The web edition [on this site](/reading/) is canonical and is set to look like a printed page; the markdown and the PDF are rendered from the same source. Most chapters are written; the rest, and a few sections, wait for features the toolchain cannot run yet, and say so on their own pages.",
+        "The edition [on this site](/reading/) is the canonical one, typeset to read like a printed book; the single-file markdown and the PDF come from the same source. Most chapters are written; the rest, and a few sections, wait for features the toolchain cannot run yet, and say so on their own pages.",
         "Every code sample in it runs: a tool extracts each one and executes it against the pinned compiler and interpreter, replays its console blocks and compares their output byte for byte."
       ],
       "status": {
@@ -1050,10 +1050,10 @@
       "name": "fenrir",
       "section": "1",
       "group": "Language and toolchain",
-      "lede": "A second compiler for wolf, written in wolf, aiming to compile itself.",
+      "lede": "Another wolf compiler, this one written in wolf, on its way to compiling itself.",
       "about": [
-        "It is built from wolf's specification and checked against the reference compiler on its corpus: a program fenrir compiles must print, exit and trap exactly as it does there. Its backend writes assembly for [clef](/projects/clef/) and links with [ligature](/projects/ligature/), so a program it builds needs no Rust, LLVM or binutils on the way.",
-        "Today it compiles a core of the language to a static Linux executable, and refuses a program outside that core by name. The goal is a fixed point: fenrir built by the reference compiler builds fenrir, that build builds it again, and the last two are byte-identical."
+        "It works from wolf's specification, and the reference compiler is its judge: over a shared corpus, every program it compiles has to produce the same output, exit status and traps. Its backend hands assembly to [clef](/projects/clef/) and objects to [ligature](/projects/ligature/), both in wolf, so building a program with it involves no Rust, LLVM or binutils.",
+        "Today it compiles a core of the language to a static Linux executable, and refuses a program outside that core by name. The aim is a fixed point: the reference compiler builds fenrir, that fenrir builds itself, the result builds itself once more, and the last two binaries are the same byte for byte."
       ],
       "status": {
         "state": "Unreleased",
@@ -1124,7 +1124,7 @@
       "name": "clef",
       "section": "1",
       "group": "Language and toolchain",
-      "lede": "An assembler written in wolf, for GNU-style AT&T assembly, writing ELF objects.",
+      "lede": "An assembler in wolf: GNU-style AT&T assembly in, ELF objects out.",
       "about": [
         "Its output is held to GNU as: on every source in its census, drawn from PAX, muzzle and the compiler, the section contents, relocations and symbols match. Its first job was PAX's boot stubs, and it assembles what [fenrir](/projects/fenrir/) emits.",
         "No assembler's source is read or built for it; GNU as is a black box, pinned by digest. PAX's dev image carries it, opt-in."
@@ -1198,7 +1198,7 @@
       "group": "Language and toolchain",
       "lede": "A linker written in wolf, for static ELF programs on Linux and PAX.",
       "about": [
-        "It ties a program's objects, wolf's runtime and a C library into an executable: it reads GNU archives, resolves symbols, collects sections, applies relocations and writes the file. It links a static hello that runs on Linux and PAX, and PAX kernels that boot under BIOS and UEFI.",
+        "It turns a program's objects, wolf's runtime and a C library into one static executable: archives read, symbols resolved, sections gathered, relocations applied, file written. What it links already includes a hello program that runs on both Linux and PAX, and PAX kernels booting under BIOS and UEFI.",
         "PAX's dev image carries it beside lld, which stays the default there; setting `WOLF_LD` makes a wolf build link through it. Its releases page carries the musl link bundles its build fetches, not releases of the linker."
       ],
       "status": {
@@ -1267,8 +1267,8 @@
       "group": "Language and toolchain",
       "lede": "The wolf C library: a C library for Linux, written in wolf.",
       "about": [
-        "It follows the C and POSIX standards, and talks to the kernel only through Linux's system-call interface, so a program linked against it statically is, unchanged, a test of PAX's userspace.",
-        "It grows in layers: system calls, errors, memory and strings and the allocator first, then standard input and output, then the standard library, time and the POSIX file layer. No C library's source is read. Each test case is compiled against the host's glibc and against muzzle alone, and the two must agree byte for byte."
+        "It follows the C and POSIX standards, and its only route to the kernel is Linux's system-call interface, so a program statically linked with it is, as it stands, a test of PAX's userspace.",
+        "It is built up in layers: system calls, errors, memory, strings and the allocator first, then standard input and output, then the standard library, time and POSIX files. It is written without reading any C library's source. Every test case is built twice, against the host's glibc and against muzzle alone, and the two builds must behave the same, byte for byte."
       ],
       "status": {
         "state": "Unreleased",
@@ -1337,10 +1337,10 @@
       "name": "pax",
       "section": "7",
       "group": "The operating system",
-      "lede": "A Linux-compatible operating system written in wolf: a kernel that runs Linux's userspace unmodified, and a userspace built in wolf.",
+      "lede": "An operating system in wolf that runs Linux programs as they are: a kernel speaking Linux's userspace interface, and a userspace written in wolf.",
       "about": [
-        "It is a clean-room implementation of Linux's userspace interface, and contains, translates and derives from no Linux kernel source. Every behaviour claim in its README is a scripted test under QEMU, and where the behaviour is Linux's, the test holds PAX byte for byte to a real Linux booted the same way.",
-        "[The PAX page](/pax/) says what it ships, how it boots and how its packages are signed. It is not a security boundary: its permission checks hold for honest programs, and the kernel has never been fuzzed or audited."
+        "It reimplements that interface in a clean room, from documents, with no Linux kernel source inside it, whether translated or derived. Each claim in its README is a scripted test under QEMU, and where Linux defines the behaviour, the test compares PAX byte for byte with Linux itself, booted the same way.",
+        "[The PAX page](/pax/) covers what it ships, how it boots and how its packages are signed. It is no security boundary: its permission checks assume honest programs, and no one has fuzzed or audited the kernel."
       ],
       "status": {
         "state": "Unreleased",
@@ -1412,10 +1412,10 @@
       "name": "alpha",
       "section": "8",
       "group": "The operating system",
-      "lede": "The service manager for PAX: it starts, supervises, restarts and stops the system's services.",
+      "lede": "PAX's service manager: it starts the system's services, watches them, restarts them and stops them.",
       "about": [
-        "A unit file says what to run and how. `alpha check` checks every installed unit, or one package's in its place among them, and names a mistake with its line; `alpha manager` starts the units enabled at boot, restarts them by their policy, answers on a control socket and stops them on TERM.",
-        "It is at the start of its development: the image carries it, but ships no unit and starts nothing yet. It runs services on Linux and PAX only, and is tested on Linux in containers, row by row."
+        "Each unit file tells it what to run and how. `alpha check` checks every installed unit, or one package's in place among them, and points at a mistake by its line. `alpha manager` brings up the units enabled at boot, restarts them as their policy says, takes requests on a control socket, and shuts them down on TERM.",
+        "It is early in its development: the image carries it, with no unit and nothing started yet. Services run under it on Linux and PAX only, and its tests run on Linux in containers, a row at a time."
       ],
       "status": {
         "state": "Unreleased",
@@ -1484,9 +1484,9 @@
       "name": "denward",
       "section": "8",
       "group": "The operating system",
-      "lede": "A backup and restore tool in wolf, for carrying personal data and a system's identity across a fresh PAX install.",
+      "lede": "Backup and restore in wolf, meant to move personal data and a system's identity onto a fresh PAX install.",
       "about": [
-        "It does not back up or restore anything yet. Its only commands read: `census` walks a tree without following links and writes what it finds, and `compare` checks a tree against a census and names every difference. Every other operation refuses before it opens anything."
+        "It cannot back up or restore yet. Its two commands only read: `census` records every name in a tree, not following links, and `compare` holds a tree against a census and names each difference. Every other operation refuses before it opens anything."
       ],
       "status": {
         "state": "Unreleased",
@@ -1552,7 +1552,7 @@
       "lede": "A modal terminal editor, ported to wolf and held to the C editor it came from.",
       "about": [
         "yew is a modal editor for the terminal, with a scripting language of its own, Fletch. This is its port to wolf, so that PAX's console has an editor written in PAX's own language.",
-        "The C editor, built from a pinned commit, is the oracle: the port is held to that editor's own suites with their original expected results, its recorded terminal sessions and its script, Fletch, syntax and torture suites, and every place it changes an interaction says so."
+        "The C editor, built from a pinned commit, is the oracle. The port runs that editor's tests unchanged, expected results and all: its recorded terminal sessions, and its tests of scripts, Fletch, syntax highlighting and stress cases. Where the port behaves differently on purpose, it says so."
       ],
       "status": {
         "state": "Unreleased",
@@ -1621,10 +1621,10 @@
       "name": "warren",
       "section": "1",
       "group": "Tools",
-      "lede": "A terminal multiplexer written in wolf, for PAX first, and measured on Linux and macOS from the start.",
+      "lede": "A terminal multiplexer in wolf, built for PAX and measured on Linux and macOS from its first change.",
       "about": [
-        "It takes its ideas from tmux, zellij and herdr, and none of their code. A server keeps sessions, panes and tabs; a terminal client attaches to it, with a hint bar, mouse focus and resizing, scrollback with search, and copying to the terminal's clipboard.",
-        "Its screens are held, cell for cell, to a pinned reference terminal emulator run headless."
+        "Its ideas come from tmux, zellij and herdr; none of their code does. A server holds sessions, panes and tabs, and a terminal client attaches to it, with a hint bar, focus and resizing by mouse, scrollback with search, and copying to the terminal's clipboard.",
+        "Every screen it draws is compared, cell by cell, with a pinned reference terminal emulator running headless."
       ],
       "status": {
         "state": "Unreleased",
@@ -1692,9 +1692,9 @@
       "name": "hoard",
       "section": "1",
       "group": "Tools",
-      "lede": "`tar` written in wolf, compared byte for byte with GNU tar.",
+      "lede": "A `tar` in wolf, held byte for byte to GNU tar.",
       "about": [
-        "It creates, lists and extracts archives of files, directories, links and FIFOs in the GNU, ustar and pax formats, to a file or a pipe, with gzip through an outside program. Every case of its command corpus runs against GNU tar built from its signed release tarball, and the output must match byte for byte; where it differs on purpose, the divergence is written down."
+        "It creates, lists and extracts archives in the GNU, ustar and pax formats, holding files, directories, symbolic and hard links and FIFOs, to a file or through a pipe, with gzip through an outside program. Each case of its command corpus runs under GNU tar too, built from the signed release, and the two outputs must be identical; each deliberate difference is written down."
       ],
       "status": {
         "state": "Unreleased",
@@ -1724,7 +1724,7 @@
       "platforms": "Linux x86-64, macOS arm64",
       "licence": "GPL-3.0",
       "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/hoard/blob/trunk/LICENSE-TRAINING-DATA)",
-      "held_to": "GNU tar, built from its signed release tarball, byte for byte",
+      "held_to": "GNU tar, built from the signed release, byte for byte",
       "source": {
         "caption": "Linux x86-64 or macOS arm64",
         "lines": [
@@ -1764,7 +1764,7 @@
       "group": "Tools",
       "lede": "A clean-room HTTP client for the command line, written in wolf, after curl.",
       "about": [
-        "It is experimental, and not yet a replacement for curl: it fetches over cleartext HTTP with `GET` and `HEAD`, streaming a body to standard output or a file in bounded chunks, binary included. Its only language-level dependency is the standard library.",
+        "It is experimental, and no replacement for curl yet: it fetches over plain HTTP with `GET` and `HEAD`, and streams a body, binary or not, to standard output or a file, a bounded piece at a time. Beyond the language, it depends only on the standard library.",
         "Its behavioural reference is a signed curl build pinned by digest, never a system curl."
       ],
       "status": {
@@ -1833,7 +1833,7 @@
       "name": "sniff",
       "section": "1",
       "group": "Tools",
-      "lede": "A debugger written in wolf, for Linux, PAX and macOS, with GDB's command language.",
+      "lede": "A debugger in wolf for Linux, PAX and macOS, driven with GDB's commands.",
       "about": [
         "It starts a program or attaches to one, sets breakpoints, steps, and reads threads, the stack and variables from the program's debug information. `sniff --dap` serves the Debug Adapter Protocol to editors. It reads core files, and its server, `sniff-server`, lets it debug a program on another machine."
       ],
@@ -1897,7 +1897,7 @@
       "name": "aspen",
       "section": "1",
       "group": "Tools",
-      "lede": "`tree` written in wolf: a recursive directory lister whose output is byte-identical to tree's.",
+      "lede": "`tree` in wolf: it lists a directory recursively, and its output matches tree's byte for byte.",
       "about": [
         "It ports an earlier C implementation of tree, and is held to that program's golden suite and to tree itself, run as a black box, on output, errors and exit status. PAX carries it as the system's `tree`."
       ],
@@ -1962,9 +1962,9 @@
       "name": "trash",
       "section": "1",
       "group": "Tools",
-      "lede": "A reversible `rm` written in wolf: it moves files into the user's trash instead of unlinking them.",
+      "lede": "A reversible `rm` in wolf: files go to the user's trash rather than being unlinked.",
       "about": [
-        "`trash` takes what `rm` takes; `trash-list`, `trash-restore`, `trash-rm` and `trash-empty` look after the trash until it is emptied. They are held to trash-cli on Linux and to their own recordings on PAX, and hardened against a power cut part-way, two commands at once, a trash bigger than its volume, and permissions that refuse a move."
+        "`trash` accepts what `rm` accepts, and the trash is managed with `trash-list`, `trash-restore`, `trash-empty` and `trash-rm`. The commands are compared with trash-cli on Linux and with their own recordings on PAX, and tested against the failures that lose files: a power cut in the middle, two commands racing, a trash too big for its volume, and permissions that block the move."
       ],
       "status": {
         "state": "Unreleased",
@@ -2027,9 +2027,9 @@
       "name": "sync-repos",
       "section": "1",
       "group": "Tools",
-      "lede": "Clone every repository of the GitHub organizations you list, and fast-forward the ones you already have.",
+      "lede": "Clones each repository of the GitHub organizations you name, and fast-forwards the clones you already have.",
       "about": [
-        "It needs no `gh`: an organization's repositories come from GitHub's API over HTTPS, and the cloning and pulling are done by `git`, or on PAX by [den](/projects/den/). It is written in wolf for PAX first, and also builds on Linux and macOS."
+        "It does without `gh`: it asks GitHub's API over HTTPS for an organization's repositories, then clones and pulls with `git`, or on PAX with [den](/projects/den/). It is written for PAX first, and builds on Linux and macOS as well."
       ],
       "status": {
         "state": "Unreleased",
@@ -2084,7 +2084,7 @@
       "name": "jobq",
       "section": "1",
       "group": "Tools",
-      "lede": "A durable job queue in a directory, written by a language model trained to write wolf, under human review.",
+      "lede": "A job queue that lives in a directory and survives a crash, written by a language model trained to write wolf, under human review.",
       "about": [
         "Add commands, then run them with several runners across processes: each job runs exactly once, and a runner renews its lease while the job runs. Every claim in its README is pasted from the binary, and its acceptance rows are the reason to trust it.",
         "A reviewer judged each phase of the work and wrote the prompt for the next."
@@ -2157,7 +2157,7 @@
       "group": "Tools",
       "lede": "A `make` for the plain Makefile subset of GNU make, written by a language model trained to write wolf, under human review.",
       "about": [
-        "It handles targets, prerequisites, recipes, variables in every flavour, automatic variables, rebuilds by modification time, `-n`, `-k`, `-j`, `include`, conditionals, `define` and GNU make's functions. What it refuses it names, and where it differs it says so. Its tests run each case beside GNU make and compare output, exit status and the files written.",
+        "It covers targets and prerequisites, recipes, every flavour of variable, the automatic variables, rebuilding by modification time, `-n`, `-k`, `-j`, `include`, conditionals, `define` and GNU make's functions. Whatever it refuses, it names, and where it differs, it says so. Its tests run each case next to GNU make and compare the output, the exit status and the files each one writes.",
         "A reviewer judged each phase of the work and wrote the prompt for the next."
       ],
       "status": {
@@ -2228,7 +2228,7 @@
       "group": "Tools",
       "lede": "A dictionary spell checker, written by a language model trained to write wolf, under human review.",
       "about": [
-        "It flags unknown words and suggests corrections by edit distance through an index, and the index must agree with a brute-force edit-distance oracle.",
+        "It marks the words it does not know and offers corrections close in edit distance, found through an index that must agree with a brute-force edit-distance oracle.",
         "A reviewer judged each phase of the work and wrote the prompt for the next."
       ],
       "status": {
@@ -2304,7 +2304,7 @@
       "group": "Tools",
       "lede": "A TOML parser and query tool, written by a language model trained to write wolf, under human review.",
       "about": [
-        "It parses TOML and answers queries on it, and is graded against the `toml-test` corpus by its own runner.",
+        "It reads TOML, answers queries over it, and is scored against the `toml-test` corpus by a runner of its own.",
         "A reviewer judged each phase of the work and wrote the prompt for the next."
       ],
       "status": {
@@ -2368,9 +2368,9 @@
       "name": "lair",
       "section": "6",
       "group": "Games",
-      "lede": "The wolf games collection, and the terminal engine its games share.",
+      "lede": "The collection of wolf games, and the terminal engine they all run on.",
       "about": [
-        "Every game here runs on one engine: the cell grid and its renderer, two tiers of glyphs, the terminal's raw mode and alternate screen, restored on every way out, the key decoder, the clock, replays and sound. The engine puts cells on a grid and turns them into bytes; a game decides what a cell means.",
+        "All its games share one engine: a grid of cells with a renderer that draws only what changed, two tiers of glyphs, raw mode and the alternate screen with the terminal restored however a game ends, key decoding, the clock, replays and sound. The engine handles cells and bytes; what a cell stands for is the game's business.",
         "Each game pins the engine's commit and stages it beside its own source. PAX's installer puts the games, with their source and the engine's, in the user's `~/Games`."
       ],
       "status": {
@@ -2440,9 +2440,9 @@
       "name": "pack",
       "section": "6",
       "group": "Games",
-      "lede": "Lead a pack of wolves up an endless forest path: a terminal game in wolf, the first of the collection.",
+      "lede": "A terminal game in wolf, the collection's first: guide a pack of wolves up a forest path that never ends.",
       "about": [
-        "Shadow wolves with red eyes come out of the trees; leap at them as a pack, parry, or sprint past and be chased. Deer feed the pack. There is no health bar: as the pack weakens, wolves faint and are left behind, and as it recovers they sprint back to rejoin you."
+        "Red-eyed shadow wolves step out of the trees. The pack can leap on them together, parry, or run past and be chased, and deer keep it fed. There is no health bar: a weakening pack loses wolves, who faint and fall behind, and a recovering one gets them back as they run to catch up."
       ],
       "status": {
         "state": "Unreleased",
@@ -2512,9 +2512,9 @@
       "name": "cub",
       "section": "6",
       "group": "Games",
-      "lede": "A souls-like in the terminal: a cub, separated from its pack, finds its way home through the Dark Wood.",
+      "lede": "A souls-like for the terminal: a cub, lost from its pack, makes its way home through the Dark Wood.",
       "about": [
-        "Separated from its pack on a frozen river crossing, a cub wakes in the Dark Wood, the part of Thornmere the pack never hunts, knowing one thing: home is upstream, and up. It is the second game of the collection, with its own music."
+        "A cub loses its pack crossing a frozen river and wakes in the Dark Wood, a part of Thornmere where the pack never hunts. All it knows is that home lies upstream, and higher. It is the second game of the collection, with its own music."
       ],
       "status": {
         "state": "Unreleased",
@@ -2585,7 +2585,7 @@
       "group": "Games",
       "lede": "A pack in single file: eat, grow the trail, and keep the eagles off its last wolf.",
       "about": [
-        "One wolf on open ground, and meat. Eat, and another wolf runs in to fall in behind you: the pack is a single trail that grows with every meal. Eagles come for the last wolf in the line, and whether they take it is a fair roll you can see. It is the third game of the collection."
+        "A single wolf on open ground, and meat to find. Each meal brings another wolf running in to join the end of the line, so the pack is one trail that lengthens as it eats. Eagles hunt the wolf at the back, and whether one takes it comes down to a roll of the dice, shown on the screen. It is the third game of the collection."
       ],
       "status": {
         "state": "Unreleased",
@@ -2652,7 +2652,7 @@
       "group": "Games",
       "lede": "Strict counterpoint as a terminal game: write a voice against a given line, note by note, and hear it.",
       "about": [
-        "A cantus firmus is given on a staff. You write the voice against it, hearing each pitch as you place it, and a critic names the rules you break, by bar. Every book is playable, from note against note through florid counterpoint to the fugue itself, each with tutorial pages and seeded exercises."
+        "A melody, the cantus firmus, sits on a staff, and you set a second voice against it a note at a time, hearing each one as it goes down. A critic points out each broken rule and the bar it is in. Every book can be played, from note against note through florid counterpoint to the fugue itself, each with its own tutorial pages and seeded exercises."
       ],
       "status": {
         "state": "Unreleased",
@@ -2720,9 +2720,9 @@
       "name": "wolf-web",
       "section": "7",
       "group": "This project",
-      "lede": "This site: the book, a live interpreter, the docs and the standard-library reference, built from pinned sources.",
+      "lede": "This site: the book, a playground that runs wolf in your browser, the docs and the standard-library reference, all built from pinned sources.",
       "about": [
-        "Everything it serves is generated from pinned checkouts of the compiler, the interpreter, the standard library and the book, so a page cannot claim a version of wolf that does not exist. The [playground](/play/) runs lupin, compiled to WebAssembly, in your browser. The [about page](/about/) says how the site is built and checked."
+        "Each page is generated from pinned checkouts of the compiler, the interpreter, the standard library and the book, so no page can name a wolf version that was never released. The [playground](/play/) runs lupin, compiled to WebAssembly, in your browser, and the [about page](/about/) says how the site is built and checked."
       ],
       "status": {
         "state": "Unreleased",
@@ -2786,7 +2786,7 @@
       "group": "This project",
       "lede": "The Homebrew tap for wolf: formulae for the compiler, the interpreter and the web server.",
       "about": [
-        "Homebrew refuses a third-party tap it has not been told to trust, and reports the refusal as a syntax error, which it is not: trust the tap first and it taps cleanly. The compiler's and the interpreter's formulae build from a tagged source."
+        "Homebrew will not load a third-party tap until it is told to trust it, and the error it prints instead looks like a syntax error but is not one: run `brew trust` first, and the tap loads. The compiler's and the interpreter's formulae build from a tagged source."
       ],
       "status": {
         "state": "Unreleased",
