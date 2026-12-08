@@ -61,7 +61,8 @@
       "see_also": [
         "beta"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     },
     {
       "repo": "beta",
@@ -113,7 +114,8 @@
       "see_also": [
         "alpha-lang"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     }
   ],
   "listed": [

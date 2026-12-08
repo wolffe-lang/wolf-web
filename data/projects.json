@@ -81,7 +81,8 @@
       "see_also": [
         "wolf-interp"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "b1378dd5fadb40a790f9108c40393d40d7d3684b"
     },
     {
       "repo": "wolf-interp",
@@ -162,7 +163,8 @@
       "see_also": [
         "wolf-lang"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "984bba2ef17082a81630273cf9e443cb6f7fa2fa"
     },
     {
       "repo": "lobo",
@@ -250,7 +252,8 @@
       "see_also": [
         "wolf-lang"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "e4ea749730687bec906051a8e87a02cc8e2835da"
     },
     {
       "repo": "paxage",
@@ -331,7 +334,8 @@
         "pelt",
         "boreutils"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "d5ff0df30a06ae84e48fca1de1d03409f5526852"
     },
     {
       "repo": "burrow",
@@ -404,7 +408,8 @@
       "see_also": [
         "den"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "56cfdd8ee3ef667c6dd5a242cf798e5895694167"
     },
     {
       "repo": "scent",
@@ -478,7 +483,8 @@
         "boreutils",
         "pelt"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "277c21275f332ea090e22d82d088f29cb0b8a059"
     },
     {
       "repo": "den",
@@ -549,7 +555,8 @@
       "see_also": [
         "burrow"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "0710d11076918c39c09c93d9f79f1b7cea208398"
     },
     {
       "repo": "pelt",
@@ -630,7 +637,8 @@
         "boreutils",
         "scent"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "1a6c04f8115f73bfb51b30663adc14124c4b81df"
     },
     {
       "repo": "boreutils",
@@ -701,7 +709,8 @@
         "pelt",
         "scent"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "27c69681cce4dd3eef4727375fd11dac86826450"
     },
     {
       "repo": "lope",
@@ -766,7 +775,8 @@
       "see_also": [
         "pelt"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "4310e4bbb3d9f6b90ac5beeb6e6414e741f06db1"
     },
     {
       "repo": "wolf-std",
@@ -836,7 +846,8 @@
         "wolf-lang",
         "wolf-interp"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "38136b0d47943d327e197b5063193c2f9f613ca5"
     },
     {
       "repo": "wolf-lsp",
@@ -909,7 +920,8 @@
         "wolf-lang",
         "tree-sitter-wolf"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "0cc369810e954d9f32f6f643e6c8af169bbfd13e"
     },
     {
       "repo": "tree-sitter-wolf",
@@ -972,7 +984,8 @@
         "wolf-lsp",
         "wolf-lang"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "4d297d4a85d1e165be78c3c66b6f15799e2d4681"
     },
     {
       "repo": "wolf-book",
@@ -1043,7 +1056,8 @@
         "wolf-lang",
         "wolf-web"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "cb46b15c2608ab8a7f121aa00c975be46d7332e4"
     },
     {
       "repo": "fenrir",
@@ -1117,7 +1131,8 @@
         "ligature",
         "wolf-lang"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "10c69c9a77c9028580f06a61020a05f2eebbb562"
     },
     {
       "repo": "clef",
@@ -1189,7 +1204,8 @@
         "fenrir",
         "pax"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "7fefb147892ba7d95046950ccdb95801150310a0"
     },
     {
       "repo": "ligature",
@@ -1258,7 +1274,8 @@
         "fenrir",
         "pax"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "dd005288a5a11c3603b530f9d09b19cd08fa5de0"
     },
     {
       "repo": "muzzle",
@@ -1330,7 +1347,8 @@
         "pax",
         "ligature"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "4513ece59dbdaa6336ff9eea56e5c13007648b6b"
     },
     {
       "repo": "pax",
@@ -1405,7 +1423,8 @@
         "alpha",
         "denward"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "80eab99e06574d4fa32d29d39523ad453a573fea"
     },
     {
       "repo": "alpha",
@@ -1477,7 +1496,8 @@
         "pax",
         "lobo"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "920892592aa8ead6357ffa4d45ecde0e6a4114b4"
     },
     {
       "repo": "denward",
@@ -1542,7 +1562,8 @@
         "pax",
         "den"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "e330bd72146cca86b0b53199e5a1c4242213a069"
     },
     {
       "repo": "yew",
@@ -1614,7 +1635,8 @@
         "pelt",
         "pax"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "3f51335d7d60c8e5b6cfc3d70af28940a71e1142"
     },
     {
       "repo": "warren",
@@ -1685,7 +1707,8 @@
         "yew",
         "pelt"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "0377a476b2d5b310eed8aef7c24d3e454686c2f2"
     },
     {
       "repo": "hoard",
@@ -1755,7 +1778,8 @@
         "boreutils",
         "den"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "043449f2064b14fe83321b2bc88c2d8781f832a6"
     },
     {
       "repo": "howl",
@@ -1826,7 +1850,8 @@
         "lobo",
         "den"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "b94248fda7582af7345de80c874eb1c0a797dc65"
     },
     {
       "repo": "sniff",
@@ -1890,7 +1915,8 @@
         "wolf-lang",
         "pax"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "e479dd65d72be53bac6d5cc625ad0307c80cb32e"
     },
     {
       "repo": "aspen",
@@ -1955,7 +1981,8 @@
         "lope",
         "boreutils"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "39fbc935c7b722aa385e137495761be316789f60"
     },
     {
       "repo": "trash",
@@ -2020,7 +2047,8 @@
         "boreutils",
         "pelt"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "729cd97fdf9801f79ff6cd8b8bb6827c3a61e4d2"
     },
     {
       "repo": "sync-repos",
@@ -2077,7 +2105,8 @@
       "see_also": [
         "den"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "09a09b379677f385bf2da262bd0def2bcd1bf199"
     },
     {
       "repo": "jobq",
@@ -2148,7 +2177,8 @@
         "spell",
         "tomlq"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "04d276ef6a53fd9a7950551bb68c771f380e41fb"
     },
     {
       "repo": "mk",
@@ -2219,7 +2249,8 @@
         "spell",
         "tomlq"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "ac76497888f411e12c7f79508210d12d1980e393"
     },
     {
       "repo": "spell",
@@ -2295,7 +2326,8 @@
         "mk",
         "tomlq"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "f4df7788dba66ba72c4d55eb34c309fa8ddb4252"
     },
     {
       "repo": "tomlq",
@@ -2361,7 +2393,8 @@
         "mk",
         "spell"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "1e76d39337827a2459f641b3d32ae7a858a6f03f"
     },
     {
       "repo": "lair",
@@ -2433,7 +2466,8 @@
         "trail",
         "fugue"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "80b1565e59f7841d47457a92b9a637f0644a0b92"
     },
     {
       "repo": "pack",
@@ -2505,7 +2539,8 @@
         "cub",
         "trail"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "3689154ba65ce0bac955bcc1957e3eca57324755"
     },
     {
       "repo": "cub",
@@ -2576,7 +2611,8 @@
         "lair",
         "pack"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "f2a2856591d8e256d1cb8d7025fa282df4740e9d"
     },
     {
       "repo": "trail",
@@ -2643,7 +2679,8 @@
         "pack",
         "cub"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "973d12e3b5174479641034179e4787d3dbf2162a"
     },
     {
       "repo": "fugue",
@@ -2713,7 +2750,8 @@
       "see_also": [
         "lair"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "5a897e740ce32370b8f544daa4501ba01711a4c5"
     },
     {
       "repo": "wolf-web",
@@ -2777,7 +2815,8 @@
         "wolf-book",
         "wolf-interp"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "3d14ef7f42ebc7d77125f03daa0057cf15b23f09"
     },
     {
       "repo": "homebrew-wolf",
@@ -2834,7 +2873,8 @@
         "wolf-interp",
         "lobo"
       ],
-      "reread": "2026-12-08"
+      "reread": "2026-12-08",
+      "readme": "e4a977bba9c6f8c5104d8cec7aad41207089fea2"
     }
   ],
   "listed": [
