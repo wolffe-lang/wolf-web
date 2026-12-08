@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The lag sentence on /install/ and /play/ is held where it is written.
+"""The lag sentence on /install/wolf/ and /play/ is held where it is written.
 
     usage: check-lag-phrases.py <site-dir> <pinned-wolf-lang-dir>
                                 <pinned-wolf-interp-dir> [--json]
@@ -104,7 +104,7 @@ PHRASES = {
 DEVREV = "a development revision"
 SPECREV = "__PIN_specrev_short__"
 DISTANCE = "__COUNT_speccommits_word__"
-PAGES = ("install/index.html", "play/index.html")
+PAGES = ("install/wolf/index.html", "play/index.html")
 
 
 def git(where: Path, *args: str) -> subprocess.CompletedProcess:
