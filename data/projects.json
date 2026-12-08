@@ -2364,6 +2364,358 @@
       "reread": "2026-12-08"
     },
     {
+      "repo": "lair",
+      "name": "lair",
+      "section": "6",
+      "group": "Games",
+      "lede": "The wolf games collection, and the terminal engine its games share.",
+      "about": [
+        "Every game here runs on one engine: the cell grid and its renderer, two tiers of glyphs, the terminal's raw mode and alternate screen, restored on every way out, the key decoder, the clock, replays and sound. The engine puts cells on a grid and turns them into bytes; a game decides what a cell means.",
+        "Each game pins the engine's commit and stages it beside its own source. PAX's installer puts the games, with their source and the engine's, in the user's `~/Games`."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "No program of its own; the installer stages its source with the games'."
+      },
+      "platforms": "macOS arm64, Linux x86-64; PAX's console",
+      "licence": "GPL-3.0",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/lair/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "macOS arm64 or Linux x86-64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/lair",
+          "cd lair",
+          "tools/fetch-toolchain",
+          "tools/build --release"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/lair#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Engine",
+          "url": "https://github.com/wolffe-lang/lair/blob/trunk/docs/ENGINE.md",
+          "what": "Where the engine stops and a game begins."
+        },
+        {
+          "title": "Keys",
+          "url": "https://github.com/wolffe-lang/lair/blob/trunk/docs/KEYS.md",
+          "what": "How keys are read, held keys included."
+        }
+      ],
+      "see_also": [
+        "pack",
+        "cub",
+        "trail",
+        "fugue"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "pack",
+      "name": "pack",
+      "section": "6",
+      "group": "Games",
+      "lede": "Lead a pack of wolves up an endless forest path: a terminal game in wolf, the first of the collection.",
+      "about": [
+        "Shadow wolves with red eyes come out of the trees; leap at them as a pack, parry, or sprint past and be chased. Deer feed the pack. There is no health bar: as the pack weakens, wolves faint and are left behind, and as it recovers they sprint back to rejoin you."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "Installer",
+        "note": "The installer puts it in `~/Games`, with its source."
+      },
+      "platforms": "macOS arm64, Linux x86-64; PAX, through its installer",
+      "licence": "GPL-3.0",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/pack/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "macOS arm64 or Linux x86-64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/pack",
+          "cd pack",
+          "tools/fetch-lair",
+          ".lair/tools/fetch-toolchain",
+          ".lair/tools/build --release",
+          "target/pack"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/pack#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Keys",
+          "url": "https://github.com/wolffe-lang/pack/blob/trunk/docs/KEYS.md",
+          "what": "The keys, and what each does."
+        },
+        {
+          "title": "Design constants",
+          "url": "https://github.com/wolffe-lang/pack/blob/trunk/docs/DESIGN.md",
+          "what": "Every tuning constant, with its meaning."
+        }
+      ],
+      "see_also": [
+        "lair",
+        "cub",
+        "trail"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "cub",
+      "name": "cub",
+      "section": "6",
+      "group": "Games",
+      "lede": "A souls-like in the terminal: a cub, separated from its pack, finds its way home through the Dark Wood.",
+      "about": [
+        "Separated from its pack on a frozen river crossing, a cub wakes in the Dark Wood, the part of Thornmere the pack never hunts, knowing one thing: home is upstream, and up. It is the second game of the collection, with its own music."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "Installer",
+        "note": "The installer puts it in `~/Games`, with its source."
+      },
+      "platforms": "macOS arm64, Linux x86-64; PAX, through its installer",
+      "licence": "GPL-3.0",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/cub/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "macOS arm64 or Linux x86-64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/cub",
+          "cd cub",
+          "tools/fetch-lair",
+          ".lair/tools/fetch-toolchain",
+          ".lair/tools/build --release",
+          "target/cub"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/cub#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Keys",
+          "url": "https://github.com/wolffe-lang/cub/blob/trunk/docs/KEYS.md",
+          "what": "The keys, and what each does."
+        },
+        {
+          "title": "Design constants",
+          "url": "https://github.com/wolffe-lang/cub/blob/trunk/docs/DESIGN.md",
+          "what": "Every tuning constant, with its meaning."
+        }
+      ],
+      "see_also": [
+        "lair",
+        "pack"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "trail",
+      "name": "trail",
+      "section": "6",
+      "group": "Games",
+      "lede": "A pack in single file: eat, grow the trail, and keep the eagles off its last wolf.",
+      "about": [
+        "One wolf on open ground, and meat. Eat, and another wolf runs in to fall in behind you: the pack is a single trail that grows with every meal. Eagles come for the last wolf in the line, and whether they take it is a fair roll you can see. It is the third game of the collection."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "Installer",
+        "note": "The installer puts it in `~/Games`, with its source."
+      },
+      "platforms": "macOS arm64, Linux x86-64; PAX, through its installer",
+      "licence": "GPL-3.0-only",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/trail/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "macOS arm64 or Linux x86-64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/trail",
+          "cd trail",
+          "tools/fetch-lair",
+          ".lair/tools/fetch-toolchain",
+          ".lair/tools/build --release",
+          "target/trail"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/trail#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Keys",
+          "url": "https://github.com/wolffe-lang/trail/blob/trunk/docs/KEYS.md",
+          "what": "The keys, and what each does."
+        }
+      ],
+      "see_also": [
+        "lair",
+        "pack",
+        "cub"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
+      "repo": "fugue",
+      "name": "fugue",
+      "section": "6",
+      "group": "Games",
+      "lede": "Strict counterpoint as a terminal game: write a voice against a given line, note by note, and hear it.",
+      "about": [
+        "A cantus firmus is given on a staff. You write the voice against it, hearing each pitch as you place it, and a critic names the rules you break, by bar. Every book is playable, from note against note through florid counterpoint to the fugue itself, each with tutorial pages and seeded exercises."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No release is published yet."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images yet."
+      },
+      "platforms": "macOS arm64, Linux x86-64",
+      "licence": "GPL-3.0-only",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/fugue/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "macOS arm64 or Linux x86-64",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/fugue",
+          "cd fugue",
+          "tools/fetch-lair",
+          ".lair/tools/fetch-toolchain",
+          ".lair/tools/build --release",
+          "target/fugue"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/fugue#readme",
+          "what": "The project's own account of what works, what does not yet, and how it is tested."
+        },
+        {
+          "title": "Theory",
+          "url": "https://github.com/wolffe-lang/fugue/blob/trunk/docs/THEORY.md",
+          "what": "The music theory the critic holds a voice to."
+        },
+        {
+          "title": "Keys",
+          "url": "https://github.com/wolffe-lang/fugue/blob/trunk/docs/KEYS.md",
+          "what": "The keys, and what each does."
+        }
+      ],
+      "see_also": [
+        "lair"
+      ],
+      "reread": "2026-12-08"
+    },
+    {
       "repo": "wolf-web",
       "name": "wolf-web",
       "section": "7",
