@@ -4,8 +4,9 @@
     python3 scripts/render-projects.py data/projects.json DIST
     python3 scripts/render-projects.py data/projects.json DIST --check
 
-Writes DIST/projects/index.html (every entry, by group), one page per entry
-at DIST/projects/<repo>/index.html, and DIST/projects/index.json (the
+Writes DIST/projects/index.html (every entry, by group, and the listed
+repositories, which have no page yet, under their groups), one page per
+entry at DIST/projects/<repo>/index.html, and DIST/projects/index.json (the
 registry as served), and puts the channels table into the install hub,
 DIST/install/index.html, at its one `<!-- channels -->` mark. The pages wear the site's masthead, marking Projects,
 and its footer line, through scripts/site_chrome.py like every other page.
@@ -45,6 +46,7 @@ E = html.escape
 GROUPS = ['Language and toolchain', 'The operating system', 'Tools', 'Games', 'This project']
 MARK = {'Released': 'ok', 'Preview': 'warn', 'Unreleased': 'none', 'Available': 'ok', 'Prepared': 'warn',
         'None': 'none', 'In the image': 'ok', 'Dev image': 'ok', 'Installer': 'ok', 'Package': 'ok'}
+NOT_STATED = 'Not stated'
 LINK = re.compile(r'\[([^\]]+)\]\((https://[^)\s]+|/[^)\s]*)\)')
 
 
@@ -109,6 +111,13 @@ def page(head_title, description, body, foot_note):
        body, foot_note, chrome.footer())
 
 
+def licence(e):
+    if e['licence'] == NOT_STATED:
+        return 'Not stated in the repository'
+    return '<a href="https://github.com/wolffe-lang/%s/blob/trunk/LICENSE">%s</a>%s' % (
+        e['repo'], E(e['licence']), ', ' + inline(e['licence_also']) if 'licence_also' in e else '')
+
+
 def project(e, entries):
     repo, name, sec = e['repo'], e['name'], e['section']
     status = e['status']
@@ -119,8 +128,7 @@ def project(e, entries):
         ('On PAX', '%s<br>%s' % (state(e['pax']['state']), inline(e['pax']['note']))),
         ('Builds on', inline(e['platforms'])),
         # The licence is one field of the registry, so a ruling on it is a one-line change there.
-        ('Licence', '<a href="https://github.com/wolffe-lang/%s/blob/trunk/LICENSE">%s</a>%s'
-         % (repo, E(e['licence']), ', ' + inline(e['licence_also']) if 'licence_also' in e else '')),
+        ('Licence', licence(e)),
     ]
     if 'held_to' in e:
         facts.append(('Held to', inline(e['held_to'])))
@@ -208,18 +216,21 @@ nothing installs from it until then, and this page shows a channel's commands on
     return page('%s · projects' % name, plain(e['lede']), body, note)
 
 
-def index(entries):
+def index(entries, listed):
     parts = ['<header class="page">\n<h1>Projects</h1>\n<p class="sub">Every project below is written in wolf or '
              'for it, by section, the way a manual numbers its pages.</p>\n</header>']
     for group in GROUPS:
         members = [e for e in entries if e['group'] == group]
-        if not members:
+        unpaged = [x for x in listed if x['group'] == group]
+        if not members and not unpaged:
             continue
         slug = re.sub(r'[^a-z]+', '-', group.lower()).strip('-')
+        rows = ['<dt><a href="/projects/%s/">%s</a> %s</dt><dd>%s</dd>' % (
+            E(e['repo']), E(title(e)), state(e['status']['state']), inline(e['lede'])) for e in members]
+        rows += ['<dt><a href="https://github.com/wolffe-lang/%s">%s</a></dt><dd>%s</dd>' % (
+            E(x['repo']), E(x['name']), inline(x['note'])) for x in unpaged]
         parts.append('<section aria-labelledby="%s">\n<h2 id="%s">%s</h2>\n<dl class="index">%s</dl>\n</section>' % (
-            slug, slug, E(group), ''.join(
-                '<dt><a href="/projects/%s/">%s</a> %s</dt><dd>%s</dd>' % (E(e['repo']), E(title(e)), state(e['status']['state']),
-                                                                       inline(e['lede'])) for e in members)))
+            slug, slug, E(group), ''.join(rows)))
     parts.append('<p class="note">The same entries as data: <a href="/projects/index.json">index.json</a>.</p>')
     newest = max(e['reread'] for e in entries)
     return page('projects', 'The wolffe-lang projects: what each is, its state, and where it installs from.',
@@ -228,17 +239,30 @@ def index(entries):
 
 
 CHANNELS = ['Homebrew', 'AUR', 'Release archive']
+PAX_STATES = ['In the image', 'Dev image', 'Installer', 'Package']
 INSTALL_MARK = '<!-- channels -->'
 
 
 def install_table(entries):
-    """The install hub's table: every entry, its channels' states and what it is in PAX."""
-    rows = []
+    """The install hub's table: a row per entry with a channel, its channels' states and what it is in PAX;
+    then the entries with no channel, one row per PAX state they share; an entry with neither is left out."""
+    def link(e):
+        return '<a href="/projects/%s/">%s</a>' % (E(e['repo']), E(e['name']))
+
+    def row(head, states, pax):
+        cells = ''.join('<td>%s</td>' % state(states.get(w, 'None')) for w in CHANNELS)
+        return '<tr><th scope="row">%s</th>%s<td>%s</td></tr>' % (head, cells, state(pax))
+
+    rows, quiet = [], {}
     for e in entries:
         states = {c['where']: c['state'] for c in e['channels']}
-        cells = ''.join('<td>%s</td>' % state(states.get(w, 'None')) for w in CHANNELS)
-        rows.append('<tr><th scope="row"><a href="/projects/%s/">%s</a></th>%s<td>%s</td></tr>'
-                    % (E(e['repo']), E(e['name']), cells, state(e['pax']['state'])))
+        if any(states.get(w, 'None') != 'None' for w in CHANNELS):
+            rows.append(row(link(e), states, e['pax']['state']))
+        elif e['pax']['state'] in PAX_STATES:
+            quiet.setdefault(e['pax']['state'], []).append(e)
+    for pax in PAX_STATES:
+        if pax in quiet:
+            rows.append(row(', '.join(link(e) for e in quiet[pax]), {}, pax))
     return ('<ul class="legend">\n'
             '<li>%s installs today</li>\n<li>%s a recipe is written and not published yet</li>\n'
             '<li>%s not offered</li>\n</ul>\n'
@@ -261,9 +285,10 @@ def fill_install(entries, dist):
 
 
 def render(registry):
-    entries = registry['entries']
-    out = {'index.html': index(entries),
-           'index.json': json.dumps({'entries': entries}, indent=1, ensure_ascii=False, sort_keys=True) + '\n'}
+    entries, listed = registry['entries'], registry.get('listed', [])
+    out = {'index.html': index(entries, listed),
+           'index.json': json.dumps({'entries': entries, 'listed': listed}, indent=1, ensure_ascii=False,
+                                    sort_keys=True) + '\n'}
     for e in entries:
         out['%s/index.html' % e['repo']] = project(e, entries)
     return out
