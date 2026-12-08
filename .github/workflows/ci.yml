@@ -145,8 +145,23 @@ jobs:
       - name: the palette holds its contrast
         run: python3 scripts/check-contrast.py
 
+      # The project pages render from one reviewed file, data/projects.json.
+      # Before anything is built, it is held to its schema (the closed state
+      # vocabulary, every See also resolving, versions only in a status, no
+      # count in its prose) and its text to the public-text rules.
+      - name: the registry holds its schema
+        env:
+          PUBLIC_TEXT_DENY: ${{ secrets.PUBLIC_TEXT_DENY }}
+        run: python3 scripts/check-registry.py --offline
+
       - name: build
         run: ./scripts/build.sh
+
+      # Two renders of the registry are the same bytes and are what the build
+      # serves under /projects/, the renderer reads no clock, and the served
+      # index.json validates against the registry's schema.
+      - name: the project pages are the registry, rendered
+        run: python3 scripts/render-projects.py data/projects.json dist --check
 
       - name: the site has what it advertises
         run: |
