@@ -31,7 +31,7 @@ name: windows learner path
 # signal probe below is what proves it — the unix-domain family answers the
 # `unsupported` row (wolf-web#10), and at v0.2.5 two more join them: `reuse_port`
 # and a non-empty inherit set, both s137's, both measured below against
-# their own corpus witnesses. Five is what /install/ counts, so five is what
+# their own corpus witnesses. Five is what /install/wolf/ counts, so five is what
 # this job proves. The same step measures what s137 DOES serve here, because
 # a page that only listed the refusals would be describing a worse host than
 # the one a learner has.
@@ -71,7 +71,7 @@ jobs:
 
       # THE PIN LAG. The two implementations are compared against one
       # specification, but they do not tag together, and the site has to say
-      # which one is behind. /install/ and /play/ both write that sentence in
+      # which one is behind. /install/wolf/ and /play/ both write that sentence in
       # prose, so it is held here rather than trusted — both facts come out of
       # the two pinned CHANGELOGs, no tag objects needed.
       #
@@ -124,7 +124,7 @@ jobs:
       # lupin names, over the pinned CHANGELOG's own ordering.
       #
       # NOTE for whoever writes the next lag sentence: the phrases in the
-      # table below are RESERVED VOCABULARY on /install/ and /play/. The
+      # table below are RESERVED VOCABULARY on /install/wolf/ and /play/. The
       # absent-phrase half of this check is page-wide, so an unrelated
       # sentence that happens to say "one release" (the packaging lag, say)
       # reds the job. Word around them; they are short on purpose.
@@ -148,7 +148,7 @@ jobs:
       # the phrases for the other gaps to appear on NEITHER, so a paragraph
       # that was not rewritten reds by name.
       # THE PIN LAG. The rule this step enforces is unchanged and as old as
-      # wolf-web#10: /install/ and /play/ state how far the interpreter's
+      # wolf-web#10: /install/wolf/ and /play/ state how far the interpreter's
       # specification pin sits behind the compiler this site advertises, in a
       # closed set of four phrases, and a page must carry the one for the
       # counted gap and none of the other three. What changed at wolf-web#42 is where
@@ -389,7 +389,7 @@ jobs:
       # (`204\n`, nothing, `reload\n`). Nothing else in the step changed.
       #
       # The signal probe carries a second job: it is the measurement behind
-      # /install/'s sentence that a program's OWN reload path works on this
+      # /install/wolf/'s sentence that a program's OWN reload path works on this
       # host. `os_signal_raise` is an in-process loopback here (a real
       # console event is console-wide), so what stays unserved is EXTERNAL
       # reload/upgrade delivery — the ledger's named gap, which no runner
@@ -460,7 +460,7 @@ jobs:
       # an `int`, so the first thing anyone does with it — compare it to a
       # number — is now a type error. That refusal is not a limitation of
       # this host and the page does not file it as one; it is the first
-      # thing a Windows learner walking off /install/'s first program will
+      # thing a Windows learner walking off /install/wolf/'s first program will
       # hit, so the page teaches it, and a sentence the page teaches is a
       # sentence this job holds.
       #
@@ -468,7 +468,7 @@ jobs:
       # a teach-note that names a spelling has to be checked against the
       # spelling actually working. The exit code is 1 — an ordinary program
       # that does not compile, not the exit 2 this host's own refusals use,
-      # which is a distinction /install/ now draws on the page.
+      # which is a distinction /install/wolf/ now draws on the page.
       - name: the byte a learner meets — E0401, and the one-line fix
         run: |
           New-Item -ItemType Directory -Force -Path byte-bad, byte-good | Out-Null
@@ -541,7 +541,7 @@ jobs:
       # s136 gives wolf `net_listen_unix`/`net_connect_unix` on linux and
       # macOS, and this host answers `unsupported` BY NAME — which is the
       # whole point of the row, and the thing #227 was filed about: a posture
-      # a program cannot measure is no posture at all. /install/ names it, so
+      # a program cannot measure is no posture at all. /install/wolf/ names it, so
       # it is measured here two ways. The corpus witness prints the same
       # stdout on every host by construction and exits 3 if a bind ever fails
       # with a bare `io` row; a two-branch probe beside it says which side of
@@ -620,7 +620,7 @@ jobs:
       # THE TWO s137 ROWS. wolf v0.2.5 is a release about writing servers,
       # and this is the host where a prefork server is written a different
       # way: `reuse_port` and a descriptor handed across a spawn both answer
-      # the `unsupported` row BY NAME. /install/ says so in two paragraphs,
+      # the `unsupported` row BY NAME. /install/wolf/ says so in two paragraphs,
       # so both are measured here the way the unix row is — the corpus's own
       # witness for its exact stdout and for the exit 3 it would take if the
       # refusal ever arrived as the WRONG row, and a probe beside it saying
@@ -686,7 +686,7 @@ jobs:
             '    0',
             '}'
           )
-          # The option-LESS shape must SERVE here — /install/ says so in the
+          # The option-LESS shape must SERVE here — /install/wolf/ says so in the
           # same breath as the refusal, and a page that gets that backwards
           # would send a Windows learner looking for a workaround they do
           # not need.
@@ -876,7 +876,7 @@ jobs:
           # at v0.2.3 and the page's limits section retires it, so the claim
           # inverts. The parity step above runs the same program; this asserts
           # that the ORDINARY verb a learner types on it produces an ordinary
-          # executable, which is the sentence /install/ now makes.
+          # executable, which is the sentence /install/wolf/ now makes.
           Remove-Item "$PWD\tasks\fanout.exe" -ErrorAction SilentlyContinue
           $tk = Cap "tasks" @("build", "fanout.lu")
           Claim "the task layer builds on this host" ($tk.code -eq 0) "exit $($tk.code): $($tk.err)"
