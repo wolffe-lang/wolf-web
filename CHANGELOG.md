@@ -20,6 +20,23 @@ at one set of pins, and no later pin can make that false. The audits are not
 asking you to re-read them. They are making you derive a number, and check a
 version, before you serve it.
 
+## The front door — 2026-12-08
+
+The front page is new: wolffe-lang as a whole, the language, the system and
+the programs, a first program, the lines that get wolf, and this release, its
+versions stamped from the pins. What it used to say moved to /language/,
+without the paragraph per release that the compiler's changelog already
+keeps, and the install page moved whole to /install/wolf/. /install/ is now
+the hub: the channels table for every project, rendered from the same
+registry as the project pages, then each platform. /pax/ says what PAX is,
+what it ships and how it boots, and prints the package repository's root key
+from a pinned copy of the trust anchor paxage keeps; the build refuses a copy
+that is not the one it pinned. /docs/ gathers everything to read, /about/
+says how the site is built and checked, and the not-found page lists the
+whole tree. The masthead now reads Language, PAX, Projects, Packages,
+Install, Docs and Play; the book, the specification, the standard library and
+the changelogs are a step away, on /docs/.
+
 ## Projects, a page each — 2026-12-08
 
 The projects now have pages of their own under /projects/, starting with the
