@@ -108,6 +108,11 @@
 # binding header 0.2.44 does not accept yet and 03's signal-wait clause, and /play/'s vintage
 # sentence. /install/'s tap-and-AUR sentence was read live: both channels carry 0.2.44 and 0.1.63.
 language/index.html __WOLF_VERSION__ 5 bound=3 audited-at-wolf=0.2.44
+# The front page names the advertised pair in two places and states one pairing: "It pairs with the reference
+# interpreter, lupin __LUPIN_VERSION__" is true of one pair of releases, so it is re-read at every bump. Its
+# "wolf __WOLF_VERSION__" label and "This is version __WOLF_VERSION__ of wolf" are true of any release.
+index.html __WOLF_VERSION__ 2 bound=0
+index.html __LUPIN_VERSION__ 1 bound=1 audited-at-lupin=0.1.63
 install/wolf/index.html __WOLF_VERSION__ 12 bound=3 audited-at-wolf=0.2.44
 install/wolf/index.html __LUPIN_VERSION__ 8 bound=4 audited-at-lupin=0.1.63
 spec/index.html __WOLF_VERSION__ 3 bound=3 audited-at-wolf=0.2.44
