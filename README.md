@@ -196,10 +196,10 @@ never green. The site's own README is left out of the last check, because it
 changes in the same reviewed pull requests as its entry.
 
 A red scheduled run opens one issue, "nightly red: CI on trunk", labelled
-`nightly-red` (`ci/nightly-red.sh`, the script the organization's other
-repositories run), or comments on the one already open. It is closed by hand
-once a nightly is green again. A README edited since its entry was re-read is
-fixed by re-reading the entry and moving its `readme` commit.
+`nightly-red`, or comments on the one already open (`ci/nightly-red.sh`,
+lobo's script; the organization's red nightlies carry that label). It is
+closed by hand once a nightly is green again. A README edited since its entry
+was re-read is fixed by re-reading the entry and moving its `readme` commit.
 
 ## First-time nginx setup
 
