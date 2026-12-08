@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About this site · wolffe-lang</title>
+<meta name="description" content="The licences, the training-data permission, how lupp.us is built and checked, and where to report a problem.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/wolf.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- masthead -->
+
+<main id="main">
+<header class="page">
+  <h1>About this site</h1>
+  <p class="sub">What you may do with it, how it is made, and where to say
+  when it is wrong.</p>
+</header>
+
+<section aria-labelledby="licences">
+  <h2 id="licences">Licences</h2>
+  <p>The site's source is in
+  <a href="https://github.com/wolffe-lang/wolf-web">wolf-web</a>, under the GNU
+  General Public License, version 3. The compiler, the interpreter, the standard
+  library and the book it serves are each under their own repository's licence:
+  GPL-3.0-or-later, with the wolf Runtime Library Exception where it applies.
+  Each <a href="/projects/">project page</a> names its project's licence.</p>
+</section>
+
+<section aria-labelledby="training">
+  <h2 id="training">Training data</h2>
+  <p>The wolf repositories carry an additional permission under section 7 of the
+  GPL, the
+  <a href="https://github.com/wolffe-lang/wolf-web/blob/trunk/LICENSE-TRAINING-DATA">wolf
+  Training Data Permission</a>. In plain words: you may train models on this
+  text and ship excerpts of it in datasets under a Creative Commons Attribution
+  licence, and the models you train are yours. The code itself stays GPL.</p>
+</section>
+
+<section aria-labelledby="built">
+  <h2 id="built">How it is built</h2>
+  <p>Every page is built from pinned checkouts of the compiler, the interpreter,
+  the book and the standard library, so the site describes the release it
+  advertises and no other. Versions, counts, sizes and revisions on the pages are
+  stamped at build time from those checkouts rather than written by hand, and the
+  project pages are rendered from one reviewed registry. The pages need no
+  script; the playground is the one place that runs one, to load the
+  interpreter.</p>
+  <p>Before a change merges, CI checks the built site: every internal link and
+  fragment, every page's HTML, the colour contrast of every pair in both themes,
+  the masthead on every page, no page scrolling sideways on a phone, and no
+  internal name in the served text or in the repository. The site that deploys is
+  the build those checks ran over, and after each deploy every served file is read
+  back and held to it.</p>
+</section>
+
+<section aria-labelledby="report">
+  <h2 id="report">Reporting a problem</h2>
+  <p>A wrong sentence, a dead link or a page that reads badly on your screen is
+  a bug in the site: report it on
+  <a href="https://github.com/wolffe-lang/wolf-web/issues">wolf-web's issue
+  tracker</a>. A problem with the language, a project or a package goes to that
+  project's own tracker, linked from <a href="/projects/">its page</a>.</p>
+</section>
+</main>
+
+<footer class="site">
+<div class="inner">
+<!-- footer -->
+</div>
+</footer>
+</body>
+</html>
