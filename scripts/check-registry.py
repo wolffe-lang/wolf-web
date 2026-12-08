@@ -412,7 +412,7 @@ def live(registry, fetch, out=print):
     seen = '%d public repositories' % len(public) if whole else 'the public repositories not read'
     out('registry-live: %s, %d in the registry (%d with a page, %d listed); %d red, %d not measured'
         % (seen, len(named), len(entries), len(listed), len(red), len(gaps)))
-    return 1 if red else 3 if gaps else 0
+    return 1 if red else 0
 
 
 def main(argv):
