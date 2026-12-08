@@ -12,7 +12,7 @@
       ],
       "status": {
         "state": "Released",
-        "version": "0.2.45",
+        "version": "0.2.44",
         "url": "https://github.com/wolffe-lang/wolf-lang/releases/tag/v0.2.45",
         "note": "The release this site is built against."
       },
