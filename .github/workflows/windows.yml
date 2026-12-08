@@ -701,7 +701,7 @@ jobs:
           if ($err.Trim()) { ($err -split "`r?`n" | ForEach-Object { "    $_" }) }
 
           $want = @("fs_dir_stream_open", "fs_open_regular", "fs_rename_noreplace", "fs_set_times_fd",
-                    "fs_dir_cursor_open", "fs_lstat_component") | ForEach-Object { "$_ unsupported" }
+                    "fs_dir_cursor_open", "fs_lstat_component") | ForEach-Object { "$_ served" }
           $fail = 0
           if ($p.ExitCode -ne 0) { "  FAIL the probe builds and runs on this host (the refusal is a row, not a build error)"; "       saw: exit $($p.ExitCode)"; $fail++ }
           else { "  ok   the probe builds and runs on this host (the refusal is a row, not a build error)" }
