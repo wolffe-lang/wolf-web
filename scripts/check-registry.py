@@ -26,12 +26,38 @@ holds:
   PUBLIC_TEXT_DENY as the site's row reads it.
 
 With --index, the served /projects/index.json is validated against the same
-schema too. Checking every public repository has an entry, and that a
-release, a tap formula or an AUR package exists as an entry says, needs the
-network and is the nightly's.
+schema too.
 
-Prints `FAIL registry-schema <where>: <why>` per finding and a summary line.
-Exit status 1 on any finding, 0 otherwise.
+    python3 scripts/check-registry.py --live
+
+is the nightly's half, the one that needs the network. It reads GitHub's API
+(with the run's token when GITHUB_TOKEN is set, for the rate limit; read
+only), the AUR's RPC and pkg.lupp.us's signed metadata, and holds:
+
+- every public repository of the organization has an entry, with a page or
+  listed, and the registry names no repository that is not public (counted,
+  never named);
+- a Released or Preview entry's tag is published, not as a draft, with the
+  prerelease flag its state says; an Available release archive's release
+  carries assets; an Unreleased entry has no published release but link
+  bundles;
+- the tap's Formula/ is exactly the entries Available on Homebrew;
+- each AUR package an Available AUR channel names answers the AUR's RPC and
+  points at its project, and each name an AUR row calls a different program
+  is there and is another project's;
+- each entry whose PAX state is Package is in the signed targets list
+  (timestamp, then snapshot, then targets: a listing, not a trust decision);
+- each entry's `readme` commit is still the newest to touch its README.md, so
+  a README edited since the entry was re-read reds until it is re-read.
+
+A read that does not come back after three tries is NOT MEASURED, and a run
+with anything not measured is never green.
+
+Prints `FAIL registry-schema <where>: <why>` (offline) or
+`FAIL registry-live <where>: <why>` and `NOT MEASURED registry-live <url>:
+<why>` (live) per finding, and a summary line. Exit status, offline: 1 on any
+finding, 0 otherwise; live: 1 on any finding, else 3 if anything was not
+measured, else 0.
 """
 import importlib.util
 import json
@@ -220,9 +246,183 @@ def check(index=None, out=print):
     return 1 if findings else 0
 
 
+ORG = 'wolffe-lang'
+GITHUB = os.environ.get('REGISTRY_LIVE_GITHUB', 'https://api.github.com')
+AUR = os.environ.get('REGISTRY_LIVE_AUR', 'https://aur.archlinux.org')
+PKG = os.environ.get('REGISTRY_LIVE_PKG', 'https://pkg.lupp.us')
+AUR_LINE = re.compile(r'aur\.archlinux\.org/(?:packages/)?([a-z0-9][a-z0-9@._+-]*?)(?:\.git)?/?$')
+DIFFERENT = re.compile(r"The AUR's `([^`]+)` is a different program")
+# The repository this registry lives in: its README changes in the same reviewed pull requests as the entry beside it,
+# and a commit cannot name itself, so the nightly does not chase that one README (the copy check still reads it).
+SELF = 'wolf-web'
+
+
+class NotMeasured(Exception):
+    """A read that never came back: the URL and why."""
+
+
+def http_fetch(url, tries=3):
+    """The JSON at URL; None for a 404, which is an answer; NotMeasured when no answer came back."""
+    import time
+    import urllib.error
+    import urllib.request
+    headers = {'User-Agent': 'wolf-web-registry-check', 'Accept': 'application/json'}
+    if url.startswith(GITHUB) and os.environ.get('GITHUB_TOKEN'):
+        headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
+    why = 'no answer'
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+                return json.loads(response.read().decode('utf-8'))
+        except urllib.error.HTTPError as err:
+            if err.code == 404:
+                return None
+            why = 'HTTP %d' % err.code
+        except (OSError, ValueError) as err:
+            why = str(getattr(err, 'reason', err)) or type(err).__name__
+        if attempt + 1 < tries:
+            time.sleep(2 * (attempt + 1))
+    raise NotMeasured(url, why)
+
+
+def live(registry, fetch, out=print):
+    """The nightly's half over FETCH (url -> JSON, None for a 404, NotMeasured for no answer)."""
+    entries, listed = registry.get('entries', []), registry.get('listed', [])
+    red, gaps, notes = [], [], []
+
+    def ask(url):
+        try:
+            return fetch(url), True
+        except NotMeasured as err:
+            gaps.append(err.args)
+            return None, False
+
+    # coverage: every public repository has an entry, and every entry is a public repository
+    public, page, whole = set(), 1, True
+    while True:
+        got, ok = ask('%s/orgs/%s/repos?type=public&per_page=100&page=%d' % (GITHUB, ORG, page))
+        if not ok:
+            whole = False
+            break
+        if not got:
+            break
+        public |= {r['name'] for r in got if not r.get('private')}
+        page += 1
+    named = {e['repo'] for e in entries} | {x['repo'] for x in listed}
+    if whole:
+        for repo in sorted(public - named):
+            red.append(('coverage', 'the public repository %s has no entry' % repo))
+        stray = len(named - public)
+        if stray:
+            red.append(('coverage', '%d repositor%s in the registry %s not public (not named)'
+                        % (stray, 'y' if stray == 1 else 'ies', 'is' if stray == 1 else 'are')))
+    for e in entries:
+        repo, status = e['repo'], e['status']
+        releases, ok = ask('%s/repos/%s/%s/releases?per_page=100' % (GITHUB, ORG, repo))
+        if ok:
+            published = [r for r in (releases or []) if not r.get('draft')]
+            if status['state'] in ('Released', 'Preview'):
+                tag = 'v' + status['version']
+                hit = [r for r in published if r.get('tag_name') == tag]
+                if not hit:
+                    red.append(('%s status' % repo, '%s, but %s is not published' % (status['state'], tag)))
+                elif hit[0].get('prerelease') != (status['state'] == 'Preview'):
+                    red.append(('%s status' % repo, '%s, but %s is published %s' % (
+                        status['state'], tag, 'as a prerelease' if hit[0].get('prerelease') else 'as a release')))
+                else:
+                    archive = next((c for c in e['channels'] if c['where'] == 'Release archive'), None)
+                    if archive and archive['state'] == 'Available' and not hit[0].get('assets'):
+                        red.append(('%s Release archive' % repo, 'Available, but %s carries no asset' % tag))
+            else:
+                for r in published:
+                    if not r.get('tag_name', '').startswith('link-bundle-'):
+                        red.append(('%s status' % repo, 'Unreleased, but %s is published' % r.get('tag_name')))
+        if repo == SELF:
+            notes.append('%s: its README is this repository\'s own, so its newest commit is not chased' % repo)
+            continue
+        head, ok = ask('%s/repos/%s/%s/commits?path=README.md&per_page=1' % (GITHUB, ORG, repo))
+        if ok:
+            newest = head[0]['sha'] if head else None
+            if newest != e.get('readme'):
+                red.append(('%s readme' % repo, 'its README.md changed since the re-read (%s, now %s); re-read it'
+                            % (str(e.get('readme'))[:12], str(newest)[:12])))
+    # the tap
+    brew = {e['name']: e['repo'] for e in entries
+            for c in e['channels'] if c['where'] == 'Homebrew' and c['state'] == 'Available'}
+    formulae, ok = ask('%s/repos/%s/homebrew-wolf/contents/Formula' % (GITHUB, ORG))
+    if ok:
+        have = {f['name'][:-3] for f in (formulae or []) if f.get('name', '').endswith('.rb')}
+        for name in sorted(set(brew) - have):
+            red.append(('%s Homebrew' % brew[name], 'Available, but the tap has no %s.rb' % name))
+        for name in sorted(have - set(brew)):
+            red.append(('tap', 'the tap has %s.rb, and no entry is Available on Homebrew under that name' % name))
+    # the AUR
+    ours, others = {}, {}
+    for e in entries:
+        for c in e['channels']:
+            if c['where'] != 'AUR':
+                continue
+            if c['state'] == 'Available':
+                for text in c.get('lines', []) + [c.get('url', '')]:
+                    m = AUR_LINE.search(text.strip())
+                    if m:
+                        ours[m.group(1)] = e['repo']
+            for name in DIFFERENT.findall(c.get('how', '')):
+                others[name] = e['repo']
+    if ours or others:
+        import urllib.parse
+        names = sorted(set(ours) | set(others))
+        url = '%s/rpc/v5/info?%s' % (AUR, '&'.join('arg%%5B%%5D=%s' % urllib.parse.quote(n) for n in names))
+        got, ok = ask(url)
+        if ok:
+            found = {r['Name']: r.get('URL') or '' for r in (got or {}).get('results', [])}
+            for name, repo in sorted(ours.items()):
+                if name not in found:
+                    red.append(('%s AUR' % repo, 'no AUR package %s' % name))
+                elif found[name].rstrip('/') != 'https://github.com/%s/%s' % (ORG, repo):
+                    red.append(('%s AUR' % repo, '%s points at %s, not this project' % (name, found[name])))
+            for name, repo in sorted(others.items()):
+                if name not in found:
+                    red.append(('%s AUR' % repo, 'the AUR\'s %s, called a different program, is not there' % name))
+                elif ('github.com/%s/' % ORG) in found[name] + '/':
+                    red.append(('%s AUR' % repo, 'the AUR\'s %s, called a different program, is this project\'s' % name))
+    # the package repository, only when an entry says Package
+    packages = [e for e in entries if e['pax']['state'] == 'Package']
+    if packages:
+        stamp, ok = ask('%s/pax/metadata/timestamp.json' % PKG)
+        snap = targets = None
+        if ok and stamp:
+            snap, ok = ask('%s/pax/metadata/%d.snapshot.json' % (PKG, stamp['signed']['meta']['snapshot.json']['version']))
+        if ok and snap:
+            targets, ok = ask('%s/pax/metadata/%d.targets.json' % (PKG, snap['signed']['meta']['targets.json']['version']))
+        if ok and targets:
+            files = list(targets['signed']['targets'])
+            for e in packages:
+                if not any(f.startswith(e['name'] + '-') for f in files):
+                    red.append(('%s PAX' % e['repo'], 'Package, but the signed targets list names no %s package' % e['name']))
+        elif ok:
+            red.append(('PAX', 'the signed metadata did not lead to a targets list'))
+    for where, why in red:
+        out('FAIL registry-live %s: %s' % (where, why))
+    for url, why in gaps:
+        out('NOT MEASURED registry-live %s: %s' % (url, why))
+    for note in notes:
+        out('NOTE registry-live %s' % note)
+    out('registry-live: %d public repositories, %d in the registry (%d with a page, %d listed); %d red, %d not measured'
+        % (len(public), len(named), len(entries), len(listed), len(red), len(gaps)))
+    return 1 if red else 3 if gaps else 0
+
+
 def main(argv):
+    if '--live' in argv:
+        try:
+            data = json.loads(REGISTRY.read_text())
+        except (OSError, ValueError) as err:
+            print('FAIL registry-live %s: cannot be read as JSON: %s' % (REGISTRY.relative_to(ROOT), err))
+            return 1
+        return live(data, http_fetch)
     if '--offline' not in argv:
-        sys.exit('usage: check-registry.py --offline [--index DIST/projects/index.json]')
+        sys.exit('usage: check-registry.py --offline [--index DIST/projects/index.json] | --live')
     index = argv[argv.index('--index') + 1] if '--index' in argv else None
     return check(index)
 
