@@ -92,80 +92,80 @@
 # re-render with the new number at every bump and assert, without anyone
 # looking, that a packager had already pushed. As literals they go red at the
 # bump and someone re-reads the live channel, which is the only way to know.
-language/index.html 1.97.1 1 audited-at-wolf=0.2.44
-language/index.html v0.2.7 1 audited-at-wolf=0.2.44
-docs/index.html v0.1.0 1 audited-at-wolf=0.2.44
-spec/index.html v0.1.0 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.4 2 audited-at-wolf=0.2.44
-spec/index.html v0.2.5 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.6 2 audited-at-wolf=0.2.44
-spec/index.html v0.2.7 2 audited-at-wolf=0.2.44
-spec/index.html v0.2.8 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.11 4 audited-at-wolf=0.2.44
-spec/index.html v0.2.13 3 audited-at-wolf=0.2.44
-spec/index.html v0.2.14 2 audited-at-wolf=0.2.44
-spec/index.html v0.2.15 6 audited-at-wolf=0.2.44
-spec/index.html v0.2.16 7 audited-at-wolf=0.2.44
-spec/index.html v0.2.17 4 audited-at-wolf=0.2.44
-spec/index.html v0.2.18 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.19 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.20 2 audited-at-wolf=0.2.44
-spec/index.html v0.2.21 2 audited-at-wolf=0.2.44
-spec/index.html v0.2.22 7 audited-at-wolf=0.2.44
+language/index.html 1.97.1 1 audited-at-wolf=0.2.45
+language/index.html v0.2.7 1 audited-at-wolf=0.2.45
+docs/index.html v0.1.0 1 audited-at-wolf=0.2.45
+spec/index.html v0.1.0 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.4 2 audited-at-wolf=0.2.45
+spec/index.html v0.2.5 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.6 2 audited-at-wolf=0.2.45
+spec/index.html v0.2.7 2 audited-at-wolf=0.2.45
+spec/index.html v0.2.8 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.11 4 audited-at-wolf=0.2.45
+spec/index.html v0.2.13 3 audited-at-wolf=0.2.45
+spec/index.html v0.2.14 2 audited-at-wolf=0.2.45
+spec/index.html v0.2.15 6 audited-at-wolf=0.2.45
+spec/index.html v0.2.16 7 audited-at-wolf=0.2.45
+spec/index.html v0.2.17 4 audited-at-wolf=0.2.45
+spec/index.html v0.2.18 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.19 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.20 2 audited-at-wolf=0.2.45
+spec/index.html v0.2.21 2 audited-at-wolf=0.2.45
+spec/index.html v0.2.22 7 audited-at-wolf=0.2.45
 spec/index.html 0.1.40 1 audited-at-lupin=0.1.63
-spec/index.html v0.2.23 6 audited-at-wolf=0.2.44
-spec/index.html v0.2.24 3 audited-at-wolf=0.2.44
-spec/index.html v0.2.25 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.26 5 audited-at-wolf=0.2.44
-spec/index.html v0.2.27 4 audited-at-wolf=0.2.44
-spec/index.html v0.2.28 3 audited-at-wolf=0.2.44
-spec/index.html v0.2.29 2 audited-at-wolf=0.2.44
-spec/index.html v0.2.30 2 audited-at-wolf=0.2.44
-spec/index.html v0.2.31 3 audited-at-wolf=0.2.44
-spec/index.html v0.2.32 2 audited-at-wolf=0.2.44
-spec/index.html v0.2.33 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.34 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.35 5 audited-at-wolf=0.2.44
-spec/index.html v0.2.36 4 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.1 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.2 3 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.3 2 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.4 2 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.5 3 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.6 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.11 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.15 2 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.16 3 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.18 3 audited-at-wolf=0.2.44
-install/wolf/index.html 0.2.18 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.19 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.21 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.22 1 audited-at-wolf=0.2.44
+spec/index.html v0.2.23 6 audited-at-wolf=0.2.45
+spec/index.html v0.2.24 3 audited-at-wolf=0.2.45
+spec/index.html v0.2.25 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.26 5 audited-at-wolf=0.2.45
+spec/index.html v0.2.27 4 audited-at-wolf=0.2.45
+spec/index.html v0.2.28 3 audited-at-wolf=0.2.45
+spec/index.html v0.2.29 2 audited-at-wolf=0.2.45
+spec/index.html v0.2.30 2 audited-at-wolf=0.2.45
+spec/index.html v0.2.31 3 audited-at-wolf=0.2.45
+spec/index.html v0.2.32 2 audited-at-wolf=0.2.45
+spec/index.html v0.2.33 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.34 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.35 5 audited-at-wolf=0.2.45
+spec/index.html v0.2.36 4 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.1 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.2 3 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.3 2 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.4 2 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.5 3 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.6 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.11 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.15 2 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.16 3 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.18 3 audited-at-wolf=0.2.45
+install/wolf/index.html 0.2.18 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.19 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.21 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.22 1 audited-at-wolf=0.2.45
 install/wolf/index.html 0.1.41 2 audited-at-lupin=0.1.63
 install/wolf/index.html 0.1.42 1 audited-at-lupin=0.1.63
 install/wolf/index.html 0.1.44 1 audited-at-lupin=0.1.63
 install/wolf/index.html 0.1.45 1 audited-at-lupin=0.1.63
-install/wolf/index.html v0.2.23 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.24 1 audited-at-wolf=0.2.44
+install/wolf/index.html v0.2.23 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.24 1 audited-at-wolf=0.2.45
 install/wolf/index.html 0.1.46 1 audited-at-lupin=0.1.63
 install/wolf/index.html 0.1.48 3 audited-at-lupin=0.1.63
-install/wolf/index.html v0.2.25 2 audited-at-wolf=0.2.44
+install/wolf/index.html v0.2.25 2 audited-at-wolf=0.2.45
 install/wolf/index.html 0.1.49 2 audited-at-lupin=0.1.63
 install/wolf/index.html 0.1.54 4 audited-at-lupin=0.1.63
-install/wolf/index.html v0.2.26 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.27 2 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.28 2 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.29 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.30 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.31 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.32 2 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.33 1 audited-at-wolf=0.2.44
+install/wolf/index.html v0.2.26 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.27 2 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.28 2 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.29 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.30 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.31 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.32 2 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.33 1 audited-at-wolf=0.2.45
 install/wolf/index.html 0.1.55 1 audited-at-lupin=0.1.63
 install/wolf/index.html 0.1.56 4 audited-at-lupin=0.1.63
 install/wolf/index.html 0.1.57 1 audited-at-lupin=0.1.63
-install/wolf/index.html v0.2.34 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.35 5 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.36 4 audited-at-wolf=0.2.44
+install/wolf/index.html v0.2.34 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.35 5 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.36 4 audited-at-wolf=0.2.45
 play/index.html 0.1.22 1 audited-at-lupin=0.1.63
 play/index.html 0.1.23 1 audited-at-lupin=0.1.63
 play/index.html 0.1.24 1 audited-at-lupin=0.1.63
@@ -179,37 +179,37 @@ play/index.html 0.1.41 3 audited-at-lupin=0.1.63
 play/index.html 0.1.42 1 audited-at-lupin=0.1.63
 play/index.html 0.1.44 2 audited-at-lupin=0.1.63
 play/index.html 0.1.45 3 audited-at-lupin=0.1.63
-play/index.html v0.2.11 1 audited-at-wolf=0.2.44
-play/index.html v0.2.14 1 audited-at-wolf=0.2.44
-play/index.html v0.2.15 3 audited-at-wolf=0.2.44
-play/index.html v0.2.16 2 audited-at-wolf=0.2.44
-play/index.html v0.2.17 2 audited-at-wolf=0.2.44
-play/index.html v0.2.18 3 audited-at-wolf=0.2.44
-play/index.html v0.2.19 1 audited-at-wolf=0.2.44
-play/index.html v0.2.21 2 audited-at-wolf=0.2.44
-play/index.html v0.2.22 2 audited-at-wolf=0.2.44
-play/index.html v0.2.4 1 audited-at-wolf=0.2.44
-play/index.html v0.2.8 1 audited-at-wolf=0.2.44
+play/index.html v0.2.11 1 audited-at-wolf=0.2.45
+play/index.html v0.2.14 1 audited-at-wolf=0.2.45
+play/index.html v0.2.15 3 audited-at-wolf=0.2.45
+play/index.html v0.2.16 2 audited-at-wolf=0.2.45
+play/index.html v0.2.17 2 audited-at-wolf=0.2.45
+play/index.html v0.2.18 3 audited-at-wolf=0.2.45
+play/index.html v0.2.19 1 audited-at-wolf=0.2.45
+play/index.html v0.2.21 2 audited-at-wolf=0.2.45
+play/index.html v0.2.22 2 audited-at-wolf=0.2.45
+play/index.html v0.2.4 1 audited-at-wolf=0.2.45
+play/index.html v0.2.8 1 audited-at-wolf=0.2.45
 play/index.html 0.1.46 2 audited-at-lupin=0.1.63
-play/index.html v0.2.23 2 audited-at-wolf=0.2.44
+play/index.html v0.2.23 2 audited-at-wolf=0.2.45
 play/index.html 0.1.48 3 audited-at-lupin=0.1.63
-play/index.html v0.2.25 3 audited-at-wolf=0.2.44
+play/index.html v0.2.25 3 audited-at-wolf=0.2.45
 play/index.html 0.1.49 1 audited-at-lupin=0.1.63
 play/index.html 0.1.53 1 audited-at-lupin=0.1.63
 play/index.html 0.1.54 5 audited-at-lupin=0.1.63
-play/index.html v0.2.26 2 audited-at-wolf=0.2.44
-play/index.html v0.2.28 2 audited-at-wolf=0.2.44
-play/index.html v0.2.29 2 audited-at-wolf=0.2.44
-play/index.html v0.2.30 2 audited-at-wolf=0.2.44
-play/index.html v0.2.31 1 audited-at-wolf=0.2.44
-play/index.html v0.2.32 3 audited-at-wolf=0.2.44
-play/index.html v0.2.33 2 audited-at-wolf=0.2.44
+play/index.html v0.2.26 2 audited-at-wolf=0.2.45
+play/index.html v0.2.28 2 audited-at-wolf=0.2.45
+play/index.html v0.2.29 2 audited-at-wolf=0.2.45
+play/index.html v0.2.30 2 audited-at-wolf=0.2.45
+play/index.html v0.2.31 1 audited-at-wolf=0.2.45
+play/index.html v0.2.32 3 audited-at-wolf=0.2.45
+play/index.html v0.2.33 2 audited-at-wolf=0.2.45
 play/index.html 0.1.55 1 audited-at-lupin=0.1.63
 play/index.html 0.1.56 4 audited-at-lupin=0.1.63
 play/index.html 0.1.57 1 audited-at-lupin=0.1.63
-play/index.html v0.2.24 1 audited-at-wolf=0.2.44
-play/index.html v0.2.34 1 audited-at-wolf=0.2.44
-play/index.html v0.2.35 4 audited-at-wolf=0.2.44
+play/index.html v0.2.24 1 audited-at-wolf=0.2.45
+play/index.html v0.2.34 1 audited-at-wolf=0.2.45
+play/index.html v0.2.35 4 audited-at-wolf=0.2.45
 
 # The 0.2.41 / 0.1.63 bump moved both clocks again, five compiler releases and five interpreter
 # releases in one step, so every entry above reddened and every sentence was re-read. They held:
@@ -219,20 +219,20 @@ play/index.html v0.2.35 4 audited-at-wolf=0.2.44
 # the front page and in /spec/, and the interpreter releases that mirrored them.
 install/wolf/index.html 0.1.58 3 audited-at-lupin=0.1.63
 install/wolf/index.html 0.1.60 1 audited-at-lupin=0.1.63
-install/wolf/index.html v0.2.37 3 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.38 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.39 1 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.40 1 audited-at-wolf=0.2.44
+install/wolf/index.html v0.2.37 3 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.38 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.39 1 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.40 1 audited-at-wolf=0.2.45
 play/index.html 0.1.58 3 audited-at-lupin=0.1.63
 play/index.html 0.1.59 2 audited-at-lupin=0.1.63
 play/index.html 0.1.60 1 audited-at-lupin=0.1.63
-play/index.html v0.2.36 5 audited-at-wolf=0.2.44
-play/index.html v0.2.37 2 audited-at-wolf=0.2.44
-play/index.html v0.2.40 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.37 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.38 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.39 3 audited-at-wolf=0.2.44
-spec/index.html v0.2.40 1 audited-at-wolf=0.2.44
+play/index.html v0.2.36 5 audited-at-wolf=0.2.45
+play/index.html v0.2.37 2 audited-at-wolf=0.2.45
+play/index.html v0.2.40 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.37 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.38 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.39 3 audited-at-wolf=0.2.45
+spec/index.html v0.2.40 1 audited-at-wolf=0.2.45
 
 # The 0.2.42 bump moved the compiler's clock one release and left the interpreter's where it was,
 # so every wolf-clock entry above reddened and every sentence was re-read; they held. The claims
@@ -240,9 +240,9 @@ spec/index.html v0.2.40 1 audited-at-wolf=0.2.44
 # the census and the second walk over every running program, and the release's 29 arrivals in the
 # tab and at a terminal. The entries below are the history the bump wrote: v0.2.41, once the
 # advertised release, now named on the front page, in /install/, in /play/ and in /spec/.
-install/wolf/index.html v0.2.41 2 audited-at-wolf=0.2.44
-play/index.html v0.2.41 4 audited-at-wolf=0.2.44
-spec/index.html v0.2.41 3 audited-at-wolf=0.2.44
+install/wolf/index.html v0.2.41 2 audited-at-wolf=0.2.45
+play/index.html v0.2.41 4 audited-at-wolf=0.2.45
+spec/index.html v0.2.41 3 audited-at-wolf=0.2.45
 
 # The 0.2.44 bump moved the compiler's clock two releases, 0.2.43 and 0.2.44 (this site never
 # advertised 0.2.43), and left the interpreter's where it was, so every wolf-clock entry above
@@ -257,13 +257,21 @@ spec/index.html v0.2.41 3 audited-at-wolf=0.2.44
 # census and the second walk over every running program, the two programs 0.2.43 lengthened, and
 # 0.2.43's network calls made alone, in the tab and at a terminal. The entries below are the
 # history the bump wrote: v0.2.42, once the advertised release, and v0.2.43.
-language/index.html v0.2.43 2 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.42 4 audited-at-wolf=0.2.44
-install/wolf/index.html v0.2.43 2 audited-at-wolf=0.2.44
-play/index.html v0.2.42 3 audited-at-wolf=0.2.44
-play/index.html v0.2.43 1 audited-at-wolf=0.2.44
-spec/index.html v0.2.42 3 audited-at-wolf=0.2.44
-spec/index.html v0.2.43 2 audited-at-wolf=0.2.44
+language/index.html v0.2.43 2 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.42 4 audited-at-wolf=0.2.45
+install/wolf/index.html v0.2.43 2 audited-at-wolf=0.2.45
+play/index.html v0.2.42 3 audited-at-wolf=0.2.45
+play/index.html v0.2.43 1 audited-at-wolf=0.2.45
+spec/index.html v0.2.42 3 audited-at-wolf=0.2.45
+spec/index.html v0.2.43 2 audited-at-wolf=0.2.45
+# 0.2.45: every wolf-clock entry above re-read at the new pin and re-stamped; /language/, /install/wolf/,
+# /play/ and /spec/ checked against the release. The corpus sentences were measured again with the module
+# this build publishes: the census and the second walk over every running program, and the four programs
+# 0.2.45 added, in the tab and at a terminal. The entries below are the history the bump wrote: v0.2.44,
+# once the advertised release, and v0.2.45 where /spec/ records the clauses it added.
+install/wolf/index.html v0.2.44 1 audited-at-wolf=0.2.45
+play/index.html v0.2.44 2 audited-at-wolf=0.2.45
+spec/index.html v0.2.45 1 audited-at-wolf=0.2.45
 
 # ------------------------------------------------------------------------
 # CHANGELOG.md — this repository's own, rendered to /changelog/site/ and
@@ -392,11 +400,12 @@ CHANGELOG.md 0.2.35 6 frozen
 CHANGELOG.md 0.2.36 9 frozen
 CHANGELOG.md v0.2.36 1 frozen
 CHANGELOG.md 0.1.60 1 frozen
-CHANGELOG.md 0.1.63 6 frozen
+CHANGELOG.md 0.1.63 8 frozen
 CHANGELOG.md 0.2.37 2 frozen
 CHANGELOG.md 0.2.40 1 frozen
 CHANGELOG.md 0.2.41 4 frozen
 CHANGELOG.md 0.2.42 10 frozen
 CHANGELOG.md 0.1.59 1 frozen
 CHANGELOG.md 0.2.43 5 frozen
-CHANGELOG.md 0.2.44 8 frozen
+CHANGELOG.md 0.2.44 10 frozen
+CHANGELOG.md 0.2.45 10 frozen
