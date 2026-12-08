@@ -12,8 +12,8 @@
       ],
       "status": {
         "state": "Released",
-        "version": "0.2.44",
-        "url": "https://github.com/wolffe-lang/wolf-lang/releases/tag/v0.2.44",
+        "version": "0.2.45",
+        "url": "https://github.com/wolffe-lang/wolf-lang/releases/tag/v0.2.45",
         "note": "The release this site is built against."
       },
       "channels": [
@@ -41,7 +41,7 @@
           "where": "Release archive",
           "state": "Available",
           "how": "An archive for each platform under Builds on.",
-          "url": "https://github.com/wolffe-lang/wolf-lang/releases/tag/v0.2.44"
+          "url": "https://github.com/wolffe-lang/wolf-lang/releases/tag/v0.2.45"
         }
       ],
       "pax": {
