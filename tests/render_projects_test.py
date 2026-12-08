@@ -84,10 +84,42 @@ class Render(unittest.TestCase):
             self.assertEqual(render.check(str(Path(d, 'none.json')), d, out=lines.append), 1)
         self.assertTrue(lines[0].startswith('FAIL registry-render %s: cannot be read as JSON' % Path(d, 'none.json')))
 
-    def test_main_writes_under_dist_projects(self):
+    def hub(self, d):
+        Path(d, 'install').mkdir(parents=True, exist_ok=True)
+        Path(d, 'install', 'index.html').write_text('<main>\n<!-- channels -->\n</main>\n')
+
+    def test_main_writes_the_pages_and_the_hub_table(self):
         with tempfile.TemporaryDirectory() as d, redirect_stdout(io.StringIO()):
+            self.hub(d)
             self.assertEqual(render.main([str(REGISTRY), d]), 0)
             self.assertTrue(Path(d, 'projects', 'index.json').is_file())
+            hub = Path(d, 'install', 'index.html').read_text()
+            self.assertNotIn('<!-- channels -->', hub)
+            for e in DATA['entries']:
+                self.assertIn('<a href="/projects/%s/">%s</a>' % (e['repo'], e['name']), hub)
+            self.assertEqual(check(d)[0], 0)
+
+    def test_the_check_holds_the_hub_table(self):
+        with tempfile.TemporaryDirectory() as d, redirect_stdout(io.StringIO()):
+            self.hub(d)
+            render.write(render.render(DATA), Path(d, 'projects'))
+            code, out = check(d)
+            self.assertEqual(code, 1)
+            self.assertIn('FAIL registry-render install/index.html: still carries the channel mark; '
+                          'the table was not put in', out)
+            render.fill_install(DATA['entries'], d)
+            hub = Path(d, 'install', 'index.html')
+            hub.write_text(hub.read_text().replace('Prepared', 'Ready'))
+            code, out = check(d)
+            self.assertIn("FAIL registry-render install/index.html: does not carry the registry's channels "
+                          "table exactly once", out)
+
+    def test_a_hub_without_its_mark_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, 'install').mkdir()
+            Path(d, 'install', 'index.html').write_text('<main></main>\n')
+            with self.assertRaises(ValueError):
+                render.fill_install(DATA['entries'], d)
 
 
 if __name__ == '__main__':
