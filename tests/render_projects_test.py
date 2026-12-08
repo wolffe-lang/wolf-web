@@ -78,6 +78,12 @@ class Render(unittest.TestCase):
             self.assertTrue(any(line.startswith('FAIL registry-render projects/index.json served.entries[0]')
                                 for line in out), out)
 
+    def test_no_registry_is_a_named_finding(self):
+        lines = []
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(render.check(str(Path(d, 'none.json')), d, out=lines.append), 1)
+        self.assertTrue(lines[0].startswith('FAIL registry-render %s: cannot be read as JSON' % Path(d, 'none.json')))
+
     def test_main_writes_under_dist_projects(self):
         with tempfile.TemporaryDirectory() as d, redirect_stdout(io.StringIO()):
             self.assertEqual(render.main([str(REGISTRY), d]), 0)
