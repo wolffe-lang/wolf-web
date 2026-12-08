@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install · wolf</title>
+<meta name="description" content="Where each wolffe-lang project installs from, and how: Homebrew, the AUR, release archives, PAX and source.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/wolf.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- masthead -->
+
+<main id="main">
+<header class="page">
+  <h1>Install</h1>
+  <p class="sub">Not every project has every way in yet. The table says which;
+  the sections after it say how, platform by platform.</p>
+</header>
+<section>
+  <p>Jump to <a href="#macos">macOS</a>, <a href="#arch">Arch Linux</a>,
+  <a href="#linux">other Linux</a>, <a href="#windows">Windows</a>,
+  <a href="#pax">PAX</a> or <a href="#source">building from source</a>.
+  Everything about the compiler on one page, Windows included, is
+  <a href="/install/wolf/">installing wolf</a>.</p>
+</section>
+
+<section id="package-managers" aria-labelledby="where">
+  <h2 id="where">Where each project installs from</h2>
+<!-- channels -->
+  <p class="note">Every project also builds from source, and
+  <a href="/projects/">its page</a> has the commands. The table is rendered from
+  the same registry as the project pages.</p>
+</section>
+
+<section aria-labelledby="macos">
+  <h2 id="macos">macOS</h2>
+  <p>The Homebrew tap carries the compiler, the interpreter and the web server.
+  Trust the tap first: without that line Homebrew refuses the tap and reports
+  the refusal as a syntax error, which it is not.</p>
+  <figure class="cmd">
+    <figcaption>macOS, Homebrew</figcaption>
+<pre><code>brew trust wolffe-lang/wolf
+brew tap wolffe-lang/wolf
+brew install wolf</code></pre>
+  </figure>
+  <p>The same tap installs <code>lupin</code> and <code>lobo</code>. The
+  <code>wolf</code> and <code>lupin</code> formulae build from the tagged
+  source, so <code>wolf --version</code> names the release and the commit it was
+  built from. A project with a macOS archive and no formula takes the
+  <a href="#archives">archive route</a>.</p>
+</section>
+
+<section aria-labelledby="arch">
+  <h2 id="arch">Arch Linux</h2>
+  <p>The AUR carries the compiler as <code>wolf-lang-bin</code>, the
+  interpreter as <code>lupin-bin</code> and the web server as
+  <code>lobo-bin</code>, each unpacking the published archive;
+  <code>wolf-lang</code> and <code>lupin</code> build at the tag instead. Each
+  package's AUR page gives its clone URL; build it the way the AUR expects.</p>
+  <figure class="cmd">
+    <figcaption>Arch Linux, the AUR</figcaption>
+<pre><code>git clone https://aur.archlinux.org/wolf-lang-bin.git</code></pre>
+  </figure>
+</section>
+
+<section aria-labelledby="linux">
+  <h2 id="linux">Other Linux</h2>
+  <p>Take the archive for your machine from the project's releases page, linked
+  from <a href="/projects/">its page here</a>. The compiler's archive is a folder
+  that keeps the binary, the runtime it links programs against and the standard
+  library together; move the folder, not the binary.
+  <a href="/install/wolf/">Installing wolf</a> says what each of its archives
+  does on each platform.</p>
+  <h3 id="archives">Checking an archive</h3>
+  <figure class="cmd">
+    <figcaption>An archive with a <code>.sha256</code> file beside it</figcaption>
+<pre><code>sha256sum -c NAME.tar.gz.sha256        # Linux
+shasum -a 256 -c NAME.tar.gz.sha256    # macOS</code></pre>
+  </figure>
+  <p class="note">A checksum detects altered bytes. It is not a signature, and
+  it does not make an untrusted download channel trusted.</p>
+</section>
+
+<section aria-labelledby="windows">
+  <h2 id="windows">Windows</h2>
+  <p>The compiler publishes a Windows x86-64 archive.
+  <a href="/install/wolf/">Installing wolf</a> says what runs there, what still
+  refuses and what the compiler needs beside it, each measured on a Windows
+  machine against the published archive.</p>
+</section>
+
+<section aria-labelledby="pax">
+  <h2 id="pax">PAX</h2>
+  <p>PAX ships its programs in the image: the shell, the core utilities, grep,
+  ssh, the web server and the interpreter among them. <a href="/pax/">The PAX
+  page</a> says what ships and how it boots. The
+  <a href="https://pkg.lupp.us/packages/">package repository</a> is experimental;
+  its client installs into a disposable root, and its root key is checked before
+  it is trusted.</p>
+</section>
+
+<section aria-labelledby="source">
+  <h2 id="source">From source</h2>
+  <p>The compiler builds with Rust at the toolchain its repository pins; the
+  recipe is on <a href="/language/">the language page</a>. Every other project
+  builds with the compiler, and <a href="/projects/">its page</a> has the
+  commands.</p>
+</section>
+</main>
+
+<footer class="site">
+<div class="inner">
+<!-- footer -->
+</div>
+</footer>
+</body>
+</html>
