@@ -20,6 +20,20 @@ at one set of pins, and no later pin can make that false. The audits are not
 asking you to re-read them. They are making you derive a number, and check a
 version, before you serve it.
 
+## Projects, a page each — 2026-12-08
+
+The projects now have pages of their own under /projects/, starting with the
+ones a reader can install or build today: what each one is, whether it is
+released and where, how to install it on each channel, what it runs on, its
+licence, what it is held to, and how to build it from source. /projects/ lists
+them by group, and Projects sits in the masthead beside the wordmark. The pages
+and /projects/index.json render from one reviewed file, `data/projects.json`,
+written for this site and re-read against each project's releases, its tap
+formula, its AUR package and its README. Before the build a check holds that
+file to its schema: a closed set of state words, every See also naming another
+entry, versions only in a status and no counts in its prose. After the build,
+two renders must be the same bytes and the same as what the site serves.
+
 ## The repository holds no internal names — 2026-12-05
 
 The served pages were already held to the public-text rules; the repository
