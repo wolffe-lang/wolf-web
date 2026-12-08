@@ -19,7 +19,7 @@
       "channels": [
         {
           "where": "Homebrew",
-          "state": "Available",
+          "state": "From source",
           "how": "The `wolf` formula, built from the tagged source. The tap must be trusted first.",
           "lines": [
             "brew trust wolffe-lang/wolf",
