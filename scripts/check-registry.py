@@ -9,14 +9,17 @@ holds:
 
 - the schema (data/projects.schema.json): every field present and typed, the
   state words from the site's closed vocabulary, nothing unknown;
-- the rules a schema cannot say: repositories and names unique; every See
-  also names another entry; a Released or Preview status carries its version
-  and release page and an Unreleased one carries neither; install lines only
-  for a channel that installs today; one row per channel;
+- the rules a schema cannot say: repositories and names unique, across the
+  entries and the listed repositories; every See also names another entry
+  with a page; a Released or Preview status carries its version and release
+  page and an Unreleased one carries neither; install lines only for a
+  channel that installs today; one row per channel; an entry marked
+  model_written, and only such an entry, says in its lede that it was
+  written by a language model trained to write wolf, under human review;
 - the prose rule the site holds everywhere: a lede, an about paragraph or a
-  note carries no version and no count (numerals and number words from five
-  up); versions live in the status alone, and counts on the project's own
-  pages, linked;
+  note (a listed repository's included) carries no version and no count
+  (numerals and number words from five up); versions live in the status
+  alone, and counts on the project's own pages, linked;
 - the compiler's and the interpreter's entries carry the versions the site's
   pins carry, when the pinned checkouts are present;
 - the public-text rules over every line of the file, the literal half from
@@ -45,7 +48,8 @@ _spec = importlib.util.spec_from_file_location('public_text', ROOT / 'scripts/ch
 public_text = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(public_text)
 
-TYPES = {'object': dict, 'array': list, 'string': str}
+TYPES = {'object': dict, 'array': list, 'string': str, 'boolean': bool}
+MODEL_WRITTEN = 'written by a language model trained to write wolf, under human review'
 VERSION = re.compile(r'(?<![\w.])v?\d+\.\d+(?:\.\d+)?(?![\w.])')
 NUMBER_WORDS = re.compile(r'\b(five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|'
                           r'seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|'
@@ -60,7 +64,8 @@ def validate(value, schema, where):
     if kind and not isinstance(value, TYPES[kind]):
         return [(where, 'is not %s %s' % ('an' if kind[0] in 'aeio' else 'a', kind))]
     if 'enum' in schema and value not in schema['enum']:
-        out.append((where, '%r is not one of %s' % (value, ', '.join(schema['enum']))))
+        out.append((where, '%r is not one of %s' % (
+            value, ', '.join(x if isinstance(x, str) else json.dumps(x) for x in schema['enum']))))
     if isinstance(value, str):
         if 'pattern' in schema and not re.search(schema['pattern'], value):
             out.append((where, 'does not match %s' % schema['pattern']))
@@ -108,21 +113,41 @@ def pinned_versions():
     return out
 
 
-def rules(entries):
+def prose_findings(at, field, text):
+    words = prose(text)
     out = []
-    repos = [e.get('repo') for e in entries]
-    names = [e.get('name') for e in entries]
+    if VERSION.search(words):
+        out.append((at, '%s writes a version; versions live in the status' % field))
+    if NUMERAL.search(words) or NUMBER_WORDS.search(words):
+        out.append((at, '%s writes a count; counts belong to the project\'s own pages, linked' % field))
+    return out
+
+
+def rules(entries, listed=()):
+    out = []
+    repos = [e.get('repo') for e in entries] + [x.get('repo') for x in listed]
+    names = [e.get('name') for e in entries] + [x.get('name') for x in listed]
     for label, seen in (('repository', repos), ('name', names)):
         for item in sorted({x for x in seen if seen.count(x) > 1}):
             out.append(('entries', 'the %s %s has more than one entry' % (label, item)))
-    known = set(repos)
+    known = {e.get('repo') for e in entries}
+    unpaged = {x.get('repo') for x in listed}
+    for i, x in enumerate(listed):
+        out += prose_findings('listed[%d] (%s)' % (i, x.get('repo')), 'note', x.get('note', ''))
     for i, e in enumerate(entries):
         at = 'entries[%d] (%s)' % (i, e.get('repo'))
         for target in e.get('see_also', []):
             if target == e.get('repo'):
                 out.append((at, 'See also names the entry itself'))
+            elif target in unpaged:
+                out.append((at, 'See also names %s, which is listed without a page' % target))
             elif target not in known:
                 out.append((at, 'See also names %s, which has no entry' % target))
+        says = MODEL_WRITTEN in e.get('lede', '')
+        if e.get('model_written') is True and not says:
+            out.append((at, 'a model-written entry\'s lede says it was ' + MODEL_WRITTEN))
+        elif says and e.get('model_written') is not True:
+            out.append((at, 'the lede says a language model wrote it; the entry is not marked model_written'))
         status = e.get('status', {})
         state = status.get('state')
         if state in ('Released', 'Preview') and not ('version' in status and 'url' in status):
@@ -142,11 +167,7 @@ def rules(entries):
         texts += [('status.note', status.get('note', '')), ('pax.note', e.get('pax', {}).get('note', ''))]
         texts += [('channels[%d].how' % j, c.get('how', '')) for j, c in enumerate(e.get('channels', []))]
         for field, text in texts:
-            words = prose(text)
-            if VERSION.search(words):
-                out.append((at, '%s writes a version; versions live in the status' % field))
-            if NUMERAL.search(words) or NUMBER_WORDS.search(words):
-                out.append((at, '%s writes a count; counts belong to the project\'s own pages, linked' % field))
+            out += prose_findings(at, field, text)
     pins = pinned_versions()
     for e in entries:
         repo = e.get('repo')
@@ -180,7 +201,8 @@ def check(index=None, out=print):
     data = json.loads(REGISTRY.read_text())
     findings = validate(data, schema, 'registry')
     entries = data.get('entries', []) if isinstance(data, dict) else []
-    more, pinned = rules(entries)
+    listed = data.get('listed', []) if isinstance(data, dict) else []
+    more, pinned = rules(entries if isinstance(entries, list) else [], listed if isinstance(listed, list) else [])
     findings += more + public_text_findings(REGISTRY)
     if index is not None:
         try:
@@ -191,8 +213,8 @@ def check(index=None, out=print):
             findings += [('index.json ' + w, why) for w, why in validate(served, schema, 'served')]
     for where, why in findings:
         out('FAIL registry-schema %s: %s' % (where, why))
-    out('registry-schema: %d entries, %d finding(s)%s%s' % (
-        len(entries), len(findings),
+    out('registry-schema: %d entries and %d listed, %d finding(s)%s%s' % (
+        len(entries), len(listed), len(findings),
         '; versions held to the pins for %s' % ', '.join(pinned) if pinned else '; no pinned checkout here',
         '; served index validated' if index is not None else ''))
     return 1 if findings else 0
