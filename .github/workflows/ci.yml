@@ -243,17 +243,21 @@ jobs:
           PUBLIC_TEXT_DENY: ${{ secrets.PUBLIC_TEXT_DENY }}
         run: python3 scripts/check-tracked-text.py
 
-      # Every page the site writes is valid HTML: the Nu checker, held to the
-      # digest in scripts/vnu.txt, over dist/ but the book (mdBook's markup,
-      # in the book's own theme). Errors fail; warnings are not read.
+      # Every page the site writes is valid HTML: the Nu checker, the versioned
+      # package scripts/vnu.txt pins, held to its two digests by
+      # scripts/fetch-vnu.py and cached under the pin, over dist/ but the book
+      # (mdBook's markup, in the book's own theme). Errors fail; warnings are
+      # not read. A registry that does not answer is named as a fetch failure.
+      - name: the validator jar, cached under its pin
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/vnu-cache
+          key: vnu-${{ hashFiles('scripts/vnu.txt') }}
       - name: the pages are valid HTML
         run: |
-          url=$(awk '$1 == "url" {print $2}' scripts/vnu.txt)
-          want=$(awk '$1 == "sha256" {print $2}' scripts/vnu.txt)
-          curl -sSL -o "$RUNNER_TEMP/vnu.jar" "$url"
-          echo "$want  $RUNNER_TEMP/vnu.jar" | sha256sum -c -
+          jar=$(python3 -I scripts/fetch-vnu.py --cache "$RUNNER_TEMP/vnu-cache")
           java -version
-          VNU_JAR="$RUNNER_TEMP/vnu.jar" python3 scripts/check-html.py --require dist
+          VNU_JAR="$jar" python3 scripts/check-html.py --require dist
 
       # Every page the site writes wears the one masthead: site/_masthead.html
       # byte for byte but for its single aria-current, which sits on the entry
