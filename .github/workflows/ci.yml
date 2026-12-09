@@ -163,6 +163,15 @@ jobs:
       - name: build
         run: ./scripts/build.sh
 
+      # A page per release. Every release heading of each changelog the build
+      # renders is one page and one index entry, read here apart from the
+      # renderer's own split, and no file under /changelog/ is over 150 KB.
+      - name: every release is a page, and no changelog page is over 150 KB
+        run: |
+          python3 scripts/check-changelog-pages.py dist \
+            wolf=upstream/wolf-lang/CHANGELOG.md lupin=upstream/wolf-interp/CHANGELOG.md \
+            book=upstream/wolf-book/CHANGELOG.md site=CHANGELOG.md
+
       # Two renders of the registry are the same bytes and are what the build
       # serves under /projects/, the renderer reads no clock, and the served
       # index.json validates against the registry's schema.
