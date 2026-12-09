@@ -177,7 +177,7 @@ def split(md: str):
                     first_h1_dropped = True
                 else:
                     hid = slug(text, seen)
-                    if level == 2:
+                    if level == 2 and not (len(releases) == 1 and not any(l.startswith("## ") for l in releases[0][2][1:])):
                         releases.append([text, hid, []])
         (releases[-1][2] if releases else pre).append(line)
     return "\n".join(pre), [(t, i, "\n".join(body)) for t, i, body in releases]
