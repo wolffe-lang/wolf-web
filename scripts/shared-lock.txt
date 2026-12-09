@@ -1,0 +1,6 @@
+# The package site (pkg.lupp.us) vendors these two files byte for byte: site/shared.css as its
+# docs/site-shared.css and site/_masthead.html as its docs/site-masthead.html, and its own rows hold
+# its pages to them. When either file here moves, move its line in this change (the build's shared-lock
+# row is red until it does) and re-vendor it in the package site.
+sha256 2ea23c8f289a60404dbab0884a89c45fdf8f20fecdd32850b4d15a8b0762419d site/shared.css
+sha256 7a2977d3c5533a880995926fdf1819ae2f017039f94caa314d7f3b85b0bbb798 site/_masthead.html
