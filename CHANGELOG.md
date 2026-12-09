@@ -20,6 +20,24 @@ at one set of pins, and no later pin can make that false. The audits are not
 asking you to re-read them. They are making you derive a number, and check a
 version, before you serve it.
 
+## The changelogs, a page per release — 2026-12-09
+
+Each changelog under /changelog/ was a single page, and the compiler's had
+grown far past what a reader should load to read about one release. Now every
+release is a page of its own. The compiler's and the interpreter's are named
+by their version, the book's and this site's by their date and their words.
+Each changelog's first page is its index: every release in the order the file
+gives them, linking its page. Each release page links the index and the
+releases beside it, and shows its heading as the file wrote it; the index and
+those links leave out a leading work tag and any aside in parentheses. Where
+an index entry's words are its heading's as written, the entry keeps the id
+that heading had on the single page, so an old link to the release lands on
+the entry that links it.
+
+The build holds this from outside the renderer: every release heading of each
+changelog is one page and one index entry, none dropped and none twice, and no
+file under /changelog/ is over the size the build allows.
+
 ## The site at 0.2.45 (a directory through one buffer, exact file calls) — 2026-12-08
 
 One gitlink moves: the compiler to wolf 0.2.45. The standard library stays at
