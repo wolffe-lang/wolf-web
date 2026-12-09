@@ -1,7 +1,11 @@
-# The Nu Html Checker that CI runs over the built pages (scripts/check-html.py).
-# The project publishes its current build under the tag `latest`, which moves,
-# so the jar is held to its digest: a new upload fails the step until someone
-# reads what changed and moves both lines here.
+# The Nu Html Checker that CI runs over the built pages (scripts/check-html.py),
+# fetched by scripts/fetch-vnu.py. The project's GitHub release `latest` moves
+# with each build, so the pin names its versioned npm package instead, which the
+# registry never changes once published: the package by its sha256, and the jar
+# inside it (package/build/dist/vnu.jar, "26.11.28 (c15d66a)" in its manifest)
+# by its own. Moving to a newer version is a change of its own: read what
+# changed, then move all four lines.
 version 26.11.28
-url https://github.com/validator/validator/releases/download/latest/vnu.jar
-sha256 b9f00d0500e39e7550c527aa650f4486635d1e4f511b41a04c06b03b82e49dc4
+url https://registry.npmjs.org/vnu-jar/-/vnu-jar-26.11.28.tgz
+package_sha256 1f686452591219dbe41e81c9ae66143f347036b6cf3890e0bd6a2c8201d9c3bb
+sha256 0e185f9a3796997c88192a0cce2bb37a691a9a2b9730fd72f966652e53994b4f
