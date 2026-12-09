@@ -19,6 +19,14 @@ compiled to WebAssembly and run in the visitor's browser.
     upstream/      pinned submodules (book, interpreter, compiler, standard library)
     dist/          build output, not tracked
 
+The package site (pkg.lupp.us) is its own build, in paxage, and shares two files
+with this one byte for byte: the block of CSS in `site/shared.css` (tokens, type,
+the masthead, focus, code, tables) and the masthead partial `site/_masthead.html`.
+This repository owns both; the package site vendors them. `scripts/shared-lock.txt`
+records their sha256s, and the build's shared-lock row is red when either file
+changes without its line moving in the same change. Moving the line is the
+reminder: the package site re-vendors the new bytes in a change of its own.
+
 ## Build and deploy
 
     git submodule update --init --recursive
