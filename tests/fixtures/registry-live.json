@@ -27,7 +27,7 @@
     }
    ],
    "draft": false,
-   "prerelease": false,
+   "prerelease": true,
    "tag_name": "v1.2.3"
   }
  ],
