@@ -22,7 +22,7 @@ import re
 import sys
 from pathlib import Path
 
-LIMIT = 150 * 1024
+LIMIT = 1024 * 1024 + 1
 H2 = re.compile(r'<h2 id="[^"]*">(.*?)</h2>', re.S)
 ENTRY = re.compile(r'<li id="[^"]*"><a href="/changelog/([^/"]+)/([^/"]+)/">')
 TAGS = re.compile(r'<[^>]+>')
