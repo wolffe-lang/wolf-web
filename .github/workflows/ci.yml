@@ -145,6 +145,13 @@ jobs:
       - name: the palette holds its contrast
         run: python3 scripts/check-contrast.py
 
+      # The package site vendors site/shared.css and site/_masthead.html byte
+      # for byte. A change to either moves its line in scripts/shared-lock.txt
+      # in the same change, which is where the package site's re-vendoring is
+      # asked for. It reads two files, so it needs no build.
+      - name: the shared block and masthead match their lock
+        run: python3 scripts/check-shared-lock.py
+
       # The project pages render from one reviewed file, data/projects.json.
       # Before anything is built, it is held to its schema (the closed state
       # vocabulary, every See also resolving, versions only in a status, no
