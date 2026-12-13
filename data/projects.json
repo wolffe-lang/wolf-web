@@ -177,15 +177,15 @@
       ],
       "status": {
         "state": "Released",
-        "version": "0.1.5",
-        "url": "https://github.com/wolffe-lang/lobo/releases/tag/v0.1.5",
+        "version": "0.1.6",
+        "url": "https://github.com/wolffe-lang/lobo/releases/tag/v0.1.6",
         "note": "Archives with checksums for the platforms under Builds on."
       },
       "channels": [
         {
           "where": "Homebrew",
           "state": "Available",
-          "how": "The `lobo` formula. The tap must be trusted first.",
+          "how": "Trust the tap before installing. Use the release archive to get the release shown above if the formula has not caught up.",
           "lines": [
             "brew trust wolffe-lang/wolf",
             "brew tap wolffe-lang/wolf",
@@ -196,7 +196,7 @@
         {
           "where": "AUR",
           "state": "Available",
-          "how": "`lobo-bin` installs the release's archive.",
+          "how": "`lobo-bin` installs a packaged archive. Use the release archive to get the release shown above if the package has not caught up.",
           "lines": [
             "git clone https://aur.archlinux.org/lobo-bin.git"
           ],
@@ -206,7 +206,7 @@
           "where": "Release archive",
           "state": "Available",
           "how": "An archive and its checksum for each platform under Builds on.",
-          "url": "https://github.com/wolffe-lang/lobo/releases/tag/v0.1.5"
+          "url": "https://github.com/wolffe-lang/lobo/releases/tag/v0.1.6"
         }
       ],
       "pax": {
@@ -267,28 +267,28 @@
       ],
       "status": {
         "state": "Preview",
-        "version": "0.2.1",
-        "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.2.1",
+        "version": "0.3.0",
+        "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.3.0",
         "note": "A prerelease; the project calls itself experimental."
       },
       "channels": [
         {
           "where": "Homebrew",
           "state": "Prepared",
-          "how": "A recipe is written in the tap's repository and waits for a published release.",
-          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+          "how": "A packaging recipe is prepared, but the formula is not published.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/packaging/products/paxage.json"
         },
         {
           "where": "AUR",
           "state": "Prepared",
-          "how": "A recipe is written in the tap's repository and waits for a published release.",
-          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+          "how": "A packaging recipe is prepared, but the package is not published.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/packaging/products/paxage.json"
         },
         {
           "where": "Release archive",
           "state": "Available",
           "how": "The prerelease's archives, each with its checksum.",
-          "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.2.1"
+          "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.3.0"
         }
       ],
       "pax": {
@@ -362,7 +362,7 @@
         {
           "where": "AUR",
           "state": "None",
-          "how": "Not packaged. The AUR's `burrow-bin` is another project."
+          "how": "Not packaged. The AUR's `burrow-bin` is a different program."
         },
         {
           "where": "Release archive",
@@ -497,26 +497,29 @@
         "It is written clean-room: Git is its oracle, run and compared, never read."
       ],
       "status": {
-        "state": "Unreleased",
-        "note": "No release is published yet; the project's release workflow prepares one as a draft before anything goes out."
+        "state": "Released",
+        "version": "0.1.0",
+        "url": "https://github.com/wolffe-lang/den/releases/tag/v0.1.0",
+        "note": "Binary archives with checksums for Linux and macOS."
       },
       "channels": [
         {
           "where": "Homebrew",
           "state": "Prepared",
-          "how": "A recipe is written in the tap's repository and waits for a published release.",
-          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+          "how": "A packaging recipe is prepared, but the formula is not published.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/packaging/products/den.json"
         },
         {
           "where": "AUR",
           "state": "Prepared",
-          "how": "A recipe is written in the tap's repository and waits for a published release. The AUR's `den` is another project.",
-          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+          "how": "A packaging recipe is prepared, but the package is not published. The AUR's `den` is a different program.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/packaging/products/den.json"
         },
         {
           "where": "Release archive",
-          "state": "None",
-          "how": "No release is published yet."
+          "state": "Available",
+          "how": "Download the archive for your platform and verify its checksum before unpacking.",
+          "url": "https://github.com/wolffe-lang/den/releases/tag/v0.1.0"
         }
       ],
       "pax": {
@@ -569,26 +572,29 @@
         "How much of the standard it meets is measured clause by clause, every miss named, in [the census](https://github.com/wolffe-lang/pelt/blob/trunk/docs/CENSUS.md)."
       ],
       "status": {
-        "state": "Unreleased",
-        "note": "No release is published yet; the project's release workflow prepares one as a draft before anything goes out."
+        "state": "Released",
+        "version": "0.1.0",
+        "url": "https://github.com/wolffe-lang/pelt/releases/tag/v0.1.0",
+        "note": "Binary archives with checksums for Linux and macOS."
       },
       "channels": [
         {
           "where": "Homebrew",
           "state": "Prepared",
-          "how": "A recipe is written in the tap's repository and waits for a published release.",
-          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+          "how": "A packaging recipe is prepared, but the formula is not published.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/packaging/products/pelt.json"
         },
         {
           "where": "AUR",
           "state": "Prepared",
-          "how": "A recipe is written in the tap's repository and waits for a published release.",
-          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+          "how": "A packaging recipe is prepared, but the package is not published.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/packaging/products/pelt.json"
         },
         {
           "where": "Release archive",
-          "state": "None",
-          "how": "No release is published yet."
+          "state": "Available",
+          "how": "Download the archive for your platform and verify its checksum before unpacking.",
+          "url": "https://github.com/wolffe-lang/pelt/releases/tag/v0.1.0"
         }
       ],
       "pax": {
@@ -660,14 +666,14 @@
         {
           "where": "Homebrew",
           "state": "Prepared",
-          "how": "A recipe is written in the tap's repository; it is not published yet.",
-          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+          "how": "A packaging recipe is prepared, but the formula is not published.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/packaging/products/boreutils.json"
         },
         {
           "where": "AUR",
           "state": "Prepared",
-          "how": "A recipe is written in the tap's repository; it is not published yet.",
-          "url": "https://github.com/wolffe-lang/homebrew-wolf/tree/trunk/packaging/products"
+          "how": "A packaging recipe is prepared, but the package is not published.",
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/packaging/products/boreutils.json"
         },
         {
           "where": "Release archive",
