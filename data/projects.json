@@ -937,7 +937,7 @@
       "lede": "A tree-sitter grammar for wolf, so that editors and GitHub can highlight it.",
       "about": [
         "Its only source was the specification; nobody looked at the compiler's parser while writing it. It is for colouring code, not for deciding what code means, which stays with the compiler and the interpreter, and where accepting a little more than the language helps the colouring, it does.",
-        "Its queries give highlights, locals and injections under the standard capture names, with C injected into `unsafe c` bodies. Its continuous integration parses the compiler's whole corpus and requires no error node. The generated parser is committed, so editors build it from the repository as it is."
+        "The grammar recognises scoped `let` and `var` bindings in the headers of braced `if` and `while` forms. Its queries cover highlights, local names and injections for `unsafe c` and regex literals. Editors build from the committed generated parser."
       ],
       "status": {
         "state": "Unreleased",
@@ -966,7 +966,7 @@
       },
       "platforms": "Any editor that loads tree-sitter grammars",
       "licence": "GPL-3.0-or-later",
-      "held_to": "the specification's grammar, and the compiler's corpus, parsed with no error node",
+      "held_to": "the specification and the compiler corpus, excluding expected parse failures",
       "source": {
         "caption": "The grammar, with its parser already generated",
         "lines": [
@@ -991,7 +991,7 @@
         "wolf-lang"
       ],
       "reread": "2026-12-13",
-      "readme": "4d297d4a85d1e165be78c3c66b6f15799e2d4681"
+      "readme": "77392e408452d998443d4ac5d96d2f78b756dcb8"
     },
     {
       "repo": "wolf-book",
