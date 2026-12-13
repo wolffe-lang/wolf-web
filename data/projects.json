@@ -2051,6 +2051,280 @@
       "readme": "729cd97fdf9801f79ff6cd8b8bb6827c3a61e4d2"
     },
     {
+      "repo": "huddle",
+      "name": "huddle",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A streaming gzip compressor and decompressor written in wolf, with `gunzip` and `zcat` behaviour when invoked under those names.",
+      "about": [
+        "It reads and writes gzip members without keeping the whole input in memory. GNU gzip reads the members it writes, but the compressed payload need not be identical. The project documents where it differs from GNU gzip."
+      ],
+      "status": {
+        "state": "Released",
+        "version": "0.1.0",
+        "url": "https://github.com/wolffe-lang/huddle/releases/tag/v0.1.0",
+        "note": "Binary archives with checksums for Linux and macOS."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "Available",
+          "how": "Each archive includes `huddle` and a separate checksum is provided. It does not install `gzip`, `gunzip` or `zcat` command names.",
+          "url": "https://github.com/wolffe-lang/huddle/releases/tag/v0.1.0"
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images."
+      },
+      "platforms": "Linux x86-64, macOS arm64",
+      "licence": "GPL-3.0",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/huddle/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "GNU gzip, using its signed release as the comparison build",
+      "source": {
+        "caption": "With the pinned wolf toolchain",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/huddle",
+          "cd huddle",
+          "tools/fetch-toolchain",
+          "tools/build --all",
+          "target/release/huddle --help"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/huddle#readme",
+          "what": "What the project supports and how it checks its results."
+        },
+        {
+          "title": "Release archives",
+          "url": "https://github.com/wolffe-lang/huddle#running-a-release-archive",
+          "what": "Verifying the download and running the binary without replacing system tools."
+        }
+      ],
+      "see_also": [
+        "hoard",
+        "boreutils"
+      ],
+      "reread": "2026-12-13",
+      "readme": "0056498eccd7ee4ac8f62a7bf4a513106a003d20"
+    },
+    {
+      "repo": "litter",
+      "name": "litter",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A collection of small Unix utilities in wolf: `which` finds commands, `getopt` parses command-line options and `flock` locks files.",
+      "about": [
+        "The tests compare output, exit status and resulting files against the corresponding GNU or util-linux programs. Open-file-description locking is not implemented, and the utilities have their own help and version text."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "Build from source."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Intended for PAX, but not in the images."
+      },
+      "platforms": "Linux x86-64; intended for PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/litter/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "GNU which and util-linux getopt and flock",
+      "source": {
+        "caption": "With the pinned wolf toolchain",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/litter",
+          "cd litter",
+          "tools/fetch-toolchain",
+          "tools/build",
+          "target/release/which sh"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/litter#readme",
+          "what": "What the project supports and how it checks its results."
+        },
+        {
+          "title": "Building and testing",
+          "url": "https://github.com/wolffe-lang/litter#building-and-testing",
+          "what": "The pinned toolchain, local builds and comparisons with the reference programs."
+        }
+      ],
+      "see_also": [
+        "boreutils",
+        "pelt"
+      ],
+      "reread": "2026-12-13",
+      "readme": "e00fb65e2ff34a9b6ba767f6f4061ab844bbd148"
+    },
+    {
+      "repo": "molt",
+      "name": "molt",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A stream editor written in wolf that follows GNU sed on the commands and options the project has measured.",
+      "about": [
+        "It supports address ranges, substitutions, hold space and in-place editing. It shares its regular-expression core with [scent](/projects/scent/), but adapts it to sed. Unsupported commands and escapes are refused rather than silently ignored."
+      ],
+      "status": {
+        "state": "Released",
+        "version": "0.1.0",
+        "url": "https://github.com/wolffe-lang/molt/releases/tag/v0.1.0",
+        "note": "Binary archives with checksums for Linux and macOS."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "Available",
+          "how": "Download the archive for your platform and check it against its accompanying checksum.",
+          "url": "https://github.com/wolffe-lang/molt/releases/tag/v0.1.0"
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Intended for PAX as `sed`; the static build has not been qualified on the PAX kernel."
+      },
+      "platforms": "Linux x86-64, macOS arm64; a static Linux build is tested for PAX use",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/molt/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "GNU sed, with output, errors and exit status compared in the C locale",
+      "source": {
+        "caption": "With the pinned wolf toolchain",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/molt",
+          "cd molt",
+          "tools/fetch-toolchain",
+          "tools/build",
+          "target/release/molt --help"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/molt#readme",
+          "what": "What the project supports and how it checks its results."
+        },
+        {
+          "title": "Command coverage",
+          "url": "https://github.com/wolffe-lang/molt#status",
+          "what": "Supported options and commands, and the features that still refuse."
+        }
+      ],
+      "see_also": [
+        "scent",
+        "boreutils"
+      ],
+      "reread": "2026-12-13",
+      "readme": "9c8fe70cd39cde2bdf2a12b7203c79dc33348973"
+    },
+    {
+      "repo": "prowl",
+      "name": "prowl",
+      "section": "1",
+      "group": "Tools",
+      "lede": "A wolf implementation of `find` that compares its walks, expression results and diagnostics with GNU findutils.",
+      "about": [
+        "It walks from directory descriptors instead of building one path for the whole walk. The companion `xargs` currently prints help and version information only; it does not execute commands yet."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published yet."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "Build from source."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Intended for PAX, but not in the images."
+      },
+      "platforms": "Linux x86-64, macOS arm64; intended for PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/prowl/blob/trunk/LICENSE-TRAINING-DATA)",
+      "held_to": "GNU findutils, with published differences and separate replay checks",
+      "source": {
+        "caption": "With the pinned wolf toolchain",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/prowl",
+          "cd prowl",
+          "tools/fetch-toolchain",
+          "tools/build",
+          "target/release/find . -name \"*.lu\""
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/prowl#readme",
+          "what": "What the project supports and how it checks its results."
+        },
+        {
+          "title": "Walk and expression support",
+          "url": "https://github.com/wolffe-lang/prowl#find",
+          "what": "The traversal, supported expressions and remaining compatibility gaps."
+        }
+      ],
+      "see_also": [
+        "boreutils",
+        "litter"
+      ],
+      "reread": "2026-12-13",
+      "readme": "3685ca25e1ea24b8a905bc1777443e1f51edd6ee"
+    },
+    {
       "repo": "sync-repos",
       "name": "sync-repos",
       "section": "1",
