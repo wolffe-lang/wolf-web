@@ -675,7 +675,7 @@
       "about": [
         "Each utility means to stand in wherever users and scripts depend on its behaviour and, where wolf allows, to outrun GNU's. Its speed is measured utility by utility, and never promised.",
         "It is written clean-room: GNU coreutils is its oracle, run and compared, never read.",
-        "The release includes updates to the Darwin `numfmt` boundary cases. The project still documents differences instead of claiming that each utility is a drop-in replacement."
+        "The release adds `df` on Linux and macOS. The current source also closes some Darwin `numfmt` edge cases; the project still documents differences from GNU."
       ],
       "status": {
         "state": "Released",
