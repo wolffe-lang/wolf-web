@@ -8,7 +8,8 @@
       "lede": "The compiler for wolf, a systems language whose memory lives in regions the compiler infers, so a program carries no lifetime annotations.",
       "about": [
         "By default, memory comes from arenas, and a region passes from one task to another instead of being shared between them, and that is how concurrent access stays safe. Every profile checks arithmetic, release builds included.",
-        "Wolf is pre-alpha, and its surface still moves. The [book](/reading/), the [specification](/spec/) and the [standard library reference](/std/) on this site follow the release it advertises."
+        "Wolf is pre-alpha, and its surface still moves. The [book](/reading/), the [specification](/spec/) and the [standard library reference](/std/) on this site follow the release it advertises.",
+        "This site documents a pinned compiler. Newer compiler builds offer a versioned C interface for argument and text-file reads, and start the network reactor only when work first waits for it. Compare the [published releases](https://github.com/wolffe-lang/wolf-lang/releases) with the site build below."
       ],
       "status": {
         "state": "Released",
@@ -81,8 +82,8 @@
       "see_also": [
         "wolf-interp"
       ],
-      "reread": "2026-12-13",
-      "readme": "7fcf95a89ea04867f7f9add845e1ba5a15e363ab"
+      "reread": "2026-12-20",
+      "readme": "2ac5a000f15bb67ea5eb80f959ab3ddb01a7d00e"
     },
     {
       "repo": "wolf-interp",
@@ -92,7 +93,8 @@
       "lede": "The reference interpreter for wolf: it runs programs straight from source by its own reading of the specification, so the compiler always has a second implementation to be measured against.",
       "about": [
         "It shares nothing with the compiler but the pinned specification, the pinned corpus of programs and the way their output is compared, so a disagreement between the two points at one of them and not both.",
-        "It has a REPL, and compiled to WebAssembly it is what the [playground](/play/) on this site runs."
+        "It has a REPL, and compiled to WebAssembly it is what the [playground](/play/) on this site runs.",
+        "The playground runs the pinned build shown below. Newer published builds add scoped bindings in control-flow headers and overlapping list copies; see the [interpreter releases](https://github.com/wolffe-lang/wolf-interp/releases)."
       ],
       "status": {
         "state": "Released",
@@ -163,8 +165,8 @@
       "see_also": [
         "wolf-lang"
       ],
-      "reread": "2026-12-13",
-      "readme": "984bba2ef17082a81630273cf9e443cb6f7fa2fa"
+      "reread": "2026-12-20",
+      "readme": "b56cc24ee4ae9b6acccf9082913332de6723fa2c"
     },
     {
       "repo": "lobo",
@@ -173,13 +175,14 @@
       "group": "Tools",
       "lede": "An HTTP server in wolf that reads nginx configuration and works with familiar certificate tools.",
       "about": [
-        "It uses prefork workers and compares its behaviour with a pinned nginx. Its documentation spells out the supported directives and where the two servers differ."
+        "It uses prefork workers and compares its behaviour with a pinned nginx. Its documentation spells out the supported directives and where the two servers differ.",
+        "Control endpoints can listen on loopback or on Unix sockets. Failed reloads return an error. The server that handles a request supplies its body and header limits."
       ],
       "status": {
         "state": "Released",
         "version": "0.1.6",
         "url": "https://github.com/wolffe-lang/lobo/releases/tag/v0.1.6",
-        "note": "Archives with checksums for the platforms under Builds on."
+        "note": "The Linux archive still requires the newer glibc floor shown under Builds on. The planned lower floor applies to a future release."
       },
       "channels": [
         {
@@ -213,7 +216,7 @@
         "state": "In the image",
         "note": "The web server, with its own service account. The package repository also lists it."
       },
-      "platforms": "Linux x86-64, macOS arm64; PAX",
+      "platforms": "Linux x86-64 (published archive: glibc 2.39 or newer), macOS arm64 (Homebrew: macOS 26 or newer); PAX",
       "licence": "GPL-3.0-or-later",
       "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/lobo/blob/trunk/LICENSE-TRAINING-DATA)",
       "held_to": "a pinned nginx, compared request by request",
@@ -252,8 +255,8 @@
       "see_also": [
         "wolf-lang"
       ],
-      "reread": "2026-12-13",
-      "readme": "dfc9de9f46e98b5fa50ca67758f5553084d97623"
+      "reread": "2026-12-20",
+      "readme": "91998f11c2aa4dd7942abed3b1590cc29c9345fd"
     },
     {
       "repo": "paxage",
@@ -263,7 +266,8 @@
       "lede": "The package manager for PAX, and experimental by its own word: it checks, plans and installs signed packages, and publishes the repositories they come from.",
       "about": [
         "It never holds a production signing key. Its commands write the bytes to be signed, a separate signer signs them, and it checks the signature before attaching it.",
-        "On the journalled Linux filesystems it tests, install, upgrade and removal are recoverable after a crash. It can fetch from the public package repository over HTTPS, still an experimental transport. The PAX live root is still refused, and the Linux install walkthrough does not establish that installation works over the network from a PAX guest."
+        "On its tested journalled Linux filesystems, package transactions are recoverable after a crash. The experimental HTTPS client has installed to a disposable Linux root. The new client can write the PAX live root only from an authenticated maintenance boot using a local repository. That does not qualify network installation on PAX.",
+        "A daily check installs and removes a package in a throwaway root on Ubuntu and macOS. Ubuntu also runs the installed program; on macOS the check compares the Linux package files without trying to run them."
       ],
       "status": {
         "state": "Preview",
@@ -293,7 +297,7 @@
       ],
       "pax": {
         "state": "In the image",
-        "note": "`/bin/pxg`, which does not yet transact on the live root."
+        "note": "PAX images bundle `/bin/pxg` at an older pin that refuses the live root."
       },
       "platforms": "Linux x86-64, macOS arm64; PAX",
       "licence": "GPL-3.0-or-later",
@@ -322,7 +326,7 @@
         {
           "title": "A first package",
           "url": "https://github.com/wolffe-lang/paxage/blob/trunk/docs/FIRST-PACKAGE.md",
-          "what": "Trying an install from the public repository into a disposable root."
+          "what": "Installing from the public repository without changing the host system."
         },
         {
           "title": "Changelog",
@@ -334,8 +338,8 @@
         "pelt",
         "boreutils"
       ],
-      "reread": "2026-12-13",
-      "readme": "8623e56d3434a0d588e1426ad4a6868abe0eef1b"
+      "reread": "2026-12-20",
+      "readme": "9c3cca1e7c13cbba5508f5f67896251f872b0664"
     },
     {
       "repo": "burrow",
@@ -345,7 +349,7 @@
       "lede": "An ssh client and server in wolf, compatible with OpenSSH and written from the protocol's documents alone.",
       "about": [
         "Its first user is [den](/projects/den/), which speaks Git's protocol through it; the next is anyone typing `ssh` at a PAX prompt.",
-        "The client uses OpenSSH-format `Ed25519` keys and defaults to strict `known_hosts` checks. The current server tree handles command execution, interactive sessions and password logins on supported systems; the release page describes the prerelease."
+        "The client uses OpenSSH-format `Ed25519` keys and checks `known_hosts` by default. The current server source can also handle file transfers through its SFTP subsystem, unless a forced command is in effect. The published prerelease predates that addition."
       ],
       "status": {
         "state": "Preview",
@@ -403,13 +407,18 @@
           "title": "Changelog",
           "url": "https://github.com/wolffe-lang/burrow/blob/trunk/CHANGELOG.md",
           "what": "Every change, as the project records it."
+        },
+        {
+          "title": "SFTP",
+          "url": "https://github.com/wolffe-lang/burrow/blob/trunk/docs/SFTP.md",
+          "what": "File transfers in the current server and the restrictions that still apply."
         }
       ],
       "see_also": [
         "den"
       ],
-      "reread": "2026-12-13",
-      "readme": "f35c1c3b34b42af7c259d922f2b9ba76758409b4"
+      "reread": "2026-12-20",
+      "readme": "5c0071d1a7b8cf0a02a75078e7aa423c9a57b250"
     },
     {
       "repo": "scent",
@@ -418,7 +427,8 @@
       "group": "Tools",
       "lede": "`grep`, written in wolf and compared byte for byte with GNU grep.",
       "about": [
-        "It supports C and `UTF-8` matching, recursive searches and coloured output. The comparison uses a build of GNU grep without Perl regular expressions, and the project lists known differences and cases it cannot yet match."
+        "It supports C and `UTF-8` matching, recursive searches and coloured output. The comparison uses a build of GNU grep without Perl regular expressions, and the project lists known differences and cases it cannot yet match.",
+        "The source includes fast paths for some case-insensitive fixed-string searches, including in `UTF-8`. A fast scan only picks possible matches; the normal matcher checks them and output keeps the original bytes."
       ],
       "status": {
         "state": "Released",
@@ -483,8 +493,8 @@
         "boreutils",
         "pelt"
       ],
-      "reread": "2026-12-13",
-      "readme": "f94b2feae4d816e44ef670c9bca02c99a3b3b64e"
+      "reread": "2026-12-20",
+      "readme": "7566e9f1d23f4cbf2ce5ccc7cec1aa8e0beae81b"
     },
     {
       "repo": "den",
@@ -494,7 +504,7 @@
       "lede": "Version control written in wolf, working towards Git's repository formats and wire protocols.",
       "about": [
         "It handles loose and packed objects, the index and working tree, and a measured subset of local history commands. It has experimental wire support, including SSH and smart HTTP and HTTPS. It is not yet a replacement for Git. Git is its comparison program, run as a black box.",
-        "It is written clean-room: Git is its oracle, run and compared, never read."
+        "It is written clean-room: Git is its oracle, run and compared, never read. Current source reduces work on several common operations, but some large-repository cases still miss the speed target. `fsck --full` no longer caps the number of objects or links; data-size and reference limits still apply."
       ],
       "status": {
         "state": "Released",
@@ -558,8 +568,8 @@
       "see_also": [
         "burrow"
       ],
-      "reread": "2026-12-13",
-      "readme": "98cb13c3605ef53490b00c0ae0d6337efc967175"
+      "reread": "2026-12-20",
+      "readme": "e1f59bb665195b06fbf74d01567edc947f42e24a"
     },
     {
       "repo": "pelt",
@@ -569,7 +579,7 @@
       "lede": "A POSIX shell in wolf: `/bin/sh` on PAX and the prompt it boots to, and a plain program on Linux and macOS.",
       "about": [
         "It targets the POSIX Shell Command Language first, and adds anything of its own only after that. Every behaviour is recorded from `dash` and checked against `bash --posix`, and no shell's source is read.",
-        "How much of the standard it meets is measured clause by clause, every miss named, in [the census](https://github.com/wolffe-lang/pelt/blob/trunk/docs/CENSUS.md)."
+        "How much of the standard it meets is measured in [the census](https://github.com/wolffe-lang/pelt/blob/trunk/docs/CENSUS.md). The current source offers an experimental Bash mode selector; its planned Bash features are not implemented and it does not change the default POSIX language."
       ],
       "status": {
         "state": "Released",
@@ -581,7 +591,7 @@
         {
           "where": "Homebrew",
           "state": "Available",
-          "how": "The tap installs `pelt` on Apple Silicon and Linux x86-64 without replacing system commands.",
+          "how": "The tap installs `pelt` on Apple Silicon and `x86-64` Linux without replacing system commands.",
           "lines": [
             "brew trust wolffe-lang/wolf",
             "brew tap wolffe-lang/wolf",
@@ -641,6 +651,11 @@
           "title": "Changelog",
           "url": "https://github.com/wolffe-lang/pelt/blob/trunk/docs/CHANGELOG.md",
           "what": "Every change, as the project records it."
+        },
+        {
+          "title": "Bash differences",
+          "url": "https://github.com/wolffe-lang/pelt/blob/trunk/docs/BASH-DIFFERENCES.md",
+          "what": "What the experimental mode does today and what remains outside it."
         }
       ],
       "see_also": [
@@ -648,8 +663,8 @@
         "boreutils",
         "scent"
       ],
-      "reread": "2026-12-13",
-      "readme": "a05490b168566d7cba398a5cbdb3484788666061"
+      "reread": "2026-12-20",
+      "readme": "e180b16f6ad72b1bb85a7b226fa089fd0d45c26e"
     },
     {
       "repo": "boreutils",
@@ -659,7 +674,8 @@
       "lede": "The GNU core utilities, rewritten in wolf one program at a time and tested against GNU's own.",
       "about": [
         "Each utility means to stand in wherever users and scripts depend on its behaviour and, where wolf allows, to outrun GNU's. Its speed is measured utility by utility, and never promised.",
-        "It is written clean-room: GNU coreutils is its oracle, run and compared, never read."
+        "It is written clean-room: GNU coreutils is its oracle, run and compared, never read.",
+        "The release includes updates to the Darwin `numfmt` boundary cases. The project still documents differences instead of claiming that each utility is a drop-in replacement."
       ],
       "status": {
         "state": "Released",
@@ -720,8 +736,8 @@
         "pelt",
         "scent"
       ],
-      "reread": "2026-12-13",
-      "readme": "98fa6088338f0bb924cecac19eee9d25c81f4614"
+      "reread": "2026-12-20",
+      "readme": "e3b8b58fe84309649349e7ccf80b386f0b0dc81c"
     },
     {
       "repo": "lope",
@@ -797,7 +813,8 @@
       "lede": "The standard library every wolf program can reach, under `use std.*`.",
       "about": [
         "Collections, text and data formats, numbers, and an operating-system tier for files, sockets, processes, time and the terminal. Each function declares the capability it uses. Modules under `std.x` are still settling, and may change without notice.",
-        "Each wolf release carries a copy of the library beside the compiler, pinned by the compiler. Its tests run three ways, under lupin and under the compiler's checked and native tiers, and a ledger records what each achieved: a test that does better or worse than its ledger says fails. Its reference is [served here](/std/)."
+        "Each wolf release carries a copy of the library beside the compiler, pinned by the compiler. Its tests run three ways, under lupin and under the compiler's checked and native tiers, and a ledger records what each achieved: a test that does better or worse than its ledger says fails. Its reference is [served here](/std/).",
+        "Current source also offers a streaming directory iterator on Linux and macOS. Windows and FreeBSD return an unsupported-host error for that API."
       ],
       "status": {
         "state": "Unreleased",
@@ -857,8 +874,8 @@
         "wolf-lang",
         "wolf-interp"
       ],
-      "reread": "2026-12-13",
-      "readme": "7724fe9940c172b21c6b22220e835f0933d3031b"
+      "reread": "2026-12-20",
+      "readme": "fe136ac5d88df7155d6f4f55a3e7e1f019f0f2fc"
     },
     {
       "repo": "wolf-lsp",
@@ -1078,7 +1095,8 @@
       "lede": "Another wolf compiler, this one written in wolf, on its way to compiling itself.",
       "about": [
         "It works from wolf's specification, and the reference compiler is its judge: over a shared corpus, every program it compiles has to produce the same output, exit status and traps. Its backend hands assembly to [clef](/projects/clef/) and objects to [ligature](/projects/ligature/), both in wolf, so building a program with it involves no Rust, LLVM or binutils.",
-        "Today it compiles a core of the language to a static Linux executable, and refuses a program outside that core by name. The aim is a fixed point: built by the reference compiler, fenrir builds itself, that build builds itself once more, and the last two binaries are the same byte for byte."
+        "Today it compiles a core of the language to a static Linux executable, and refuses a program outside that core by name. The aim is a fixed point: built by the reference compiler, fenrir builds itself, that build builds itself once more, and the last two binaries are the same byte for byte.",
+        "The Linux comparison can run offline after its pinned toolchain and assembler files have been fetched."
       ],
       "status": {
         "state": "Unreleased",
@@ -1142,8 +1160,8 @@
         "ligature",
         "wolf-lang"
       ],
-      "reread": "2026-12-13",
-      "readme": "10c69c9a77c9028580f06a61020a05f2eebbb562"
+      "reread": "2026-12-20",
+      "readme": "bee56d0e334d024165f259ce3bd448c88272edfb"
     },
     {
       "repo": "clef",
@@ -1153,7 +1171,7 @@
       "lede": "An assembler in wolf: GNU-style AT&T assembly in, ELF objects out.",
       "about": [
         "Its output is held to GNU as: on every source in its census, drawn from PAX, muzzle and the compiler, the section contents, relocations and symbols match. Its first job was PAX's boot stubs, and it assembles what [fenrir](/projects/fenrir/) emits.",
-        "No assembler's source is read or built for it; GNU as is a black box, pinned by digest. PAX's dev image carries it, opt-in."
+        "No assembler's source is read or built for it; GNU as is a black box, pinned by digest. The tests also check the instruction forms from a PAX scanning routine. The assembler is optional in PAX's development image."
       ],
       "status": {
         "state": "Unreleased",
@@ -1215,8 +1233,8 @@
         "fenrir",
         "pax"
       ],
-      "reread": "2026-12-13",
-      "readme": "7fefb147892ba7d95046950ccdb95801150310a0"
+      "reread": "2026-12-20",
+      "readme": "8a9a03253d467fff7ff32acd8c2811d06bc68733"
     },
     {
       "repo": "ligature",
@@ -1226,7 +1244,7 @@
       "lede": "A linker written in wolf for static `x86-64` ELF on Linux and PAX, with a tested subset of `AArch64` static linking.",
       "about": [
         "It turns a program's objects, wolf's runtime and a C library into one static executable: archives read, symbols resolved, sections gathered, relocations applied, file written. What it links already includes a hello program that runs on both Linux and PAX, and PAX kernels booting under BIOS and UEFI.",
-        "PAX's dev image carries it beside lld, which stays the default there; setting `WOLF_LD` makes a wolf build link through it. Its releases page carries the musl link bundles its build fetches, not releases of the linker.",
+        "PAX offers it in the development image alongside lld. Wolf releases that select a bundled ligature can find it next to the compiler; an explicit `WOLF_LD` still selects the linker. The downloads on this project’s releases page are link inputs, not linker releases.",
         "Link provenance is optional. When requested, it can be embedded in the executable or written to a companion file."
       ],
       "status": {
@@ -1370,7 +1388,8 @@
       "lede": "An operating system in wolf that runs Linux programs as they are: a kernel speaking Linux's userspace interface, and a userspace written in wolf.",
       "about": [
         "It reimplements that interface in a clean room, from documents, with no Linux kernel source inside it, whether translated or derived. Each claim in its README is a scripted test under QEMU, and where Linux defines the behaviour, the test compares PAX byte for byte with Linux itself, booted the same way.",
-        "[The PAX page](/pax/) covers what it ships, how it boots and how its packages are signed. It is no security boundary: its permission checks assume honest programs, and no one has fuzzed or audited the kernel."
+        "[The PAX page](/pax/) covers what it ships, how it boots and how its packages are signed. It is no security boundary: its permission checks assume honest programs, and no one has fuzzed or audited the kernel.",
+        "The guided installer still defaults to `ext3`; it can also format a journalled `ext4` preview with a limited set of supported features. `paxpart` reads and checks existing partition tables without changing them. Package recovery runs before login on a managed root, but the bundled client still refuses to write to the running root."
       ],
       "status": {
         "state": "Unreleased",
@@ -1435,8 +1454,8 @@
         "alpha",
         "denward"
       ],
-      "reread": "2026-12-13",
-      "readme": "704583b34e11e5964310dbca02572dd63705e197"
+      "reread": "2026-12-20",
+      "readme": "54e11197092a2257a7fd657af3f08405a0c5a959"
     },
     {
       "repo": "alpha",
@@ -1585,7 +1604,8 @@
       "lede": "A modal terminal editor, ported to wolf and held to the C editor it came from.",
       "about": [
         "yew is a modal editor for the terminal, with a scripting language of its own, Fletch. This is its port to wolf, so that PAX's console has an editor written in PAX's own language.",
-        "The C editor, built from a pinned commit, is the oracle. The port runs that editor's tests unchanged, expected results and all: its recorded terminal sessions, and its tests of scripts, Fletch, syntax highlighting and stress cases. Where the port behaves differently on purpose, it says so."
+        "The C editor, built from a pinned commit, is the oracle. The port runs that editor's tests unchanged, expected results and all: its recorded terminal sessions, and its tests of scripts, Fletch, syntax highlighting and stress cases. Where the port behaves differently on purpose, it says so.",
+        "The editor reloads a clean buffer when its file changes on disk. If there are unsaved edits, it warns and leaves the buffer alone."
       ],
       "status": {
         "state": "Unreleased",
@@ -1647,8 +1667,8 @@
         "pelt",
         "pax"
       ],
-      "reread": "2026-12-13",
-      "readme": "8dff737bdb9bff084e600227f7c6522cc7d05cec"
+      "reread": "2026-12-20",
+      "readme": "3afda02e09d35d3e810e4d14b6391831ebe89f95"
     },
     {
       "repo": "warren",
@@ -1658,7 +1678,7 @@
       "lede": "A terminal multiplexer in wolf, built for PAX and measured on Linux and macOS from its first change.",
       "about": [
         "Its ideas come from tmux, zellij and herdr; none of their code does. A server holds sessions, panes and tabs, and a terminal client attaches to it, with a hint bar, focus and resizing by mouse, scrollback with search, and copying to the terminal's clipboard. Its emulator tests compare the drawn cells with those of a pinned reference.",
-        "Every screen it draws is compared, cell by cell, with a pinned reference terminal emulator running headless."
+        "Its headless tests compare frame cells with a pinned xterm build. The interpreter tests stage a version of the source that avoids a list operation missing from their pinned interpreter."
       ],
       "status": {
         "state": "Unreleased",
@@ -1719,8 +1739,8 @@
         "yew",
         "pelt"
       ],
-      "reread": "2026-12-13",
-      "readme": "d774fcf3a40749bab6c568f51d52a95ba37c4d53"
+      "reread": "2026-12-20",
+      "readme": "3bf5f57b5907569b1e693a1d0c7095c41e4d6580"
     },
     {
       "repo": "hoard",
@@ -1729,7 +1749,8 @@
       "group": "Tools",
       "lede": "A `tar` in wolf, held byte for byte to GNU tar.",
       "about": [
-        "It creates, lists and extracts GNU, ustar and pax archives from files or pipes. It can call an external gzip or a selected compression filter. Devices can be recorded but not created on extraction. The project compares its command cases with GNU tar and publishes deliberate differences."
+        "It creates, lists and extracts GNU, ustar and pax archives from files or pipes. It can call an external gzip or a selected compression filter. Devices can be recorded but not created on extraction. The project compares its command cases with GNU tar and publishes deliberate differences.",
+        "It can extract selected path components or write a member to standard output. When the input is a seekable uncompressed archive, listing can skip over complete padded members without reading the payload."
       ],
       "status": {
         "state": "Released",
@@ -1793,8 +1814,8 @@
         "boreutils",
         "den"
       ],
-      "reread": "2026-12-13",
-      "readme": "140f8977222b36fb2f3615c5e524e7162eae1885"
+      "reread": "2026-12-20",
+      "readme": "32d1f33784b2d5641c5ded23fc67146f6590c26b"
     },
     {
       "repo": "howl",
@@ -1803,7 +1824,7 @@
       "group": "Tools",
       "lede": "A clean-room HTTP client for the command line, written in wolf, after curl.",
       "about": [
-        "It is experimental and limited to unencrypted HTTP. It streams responses in bounded chunks and supports form posts, uploads and redirects in the measured cases. HTTPS is not available at the command line. Its reference is a signed curl build pinned by digest.",
+        "Current source handles HTTP and a limited HTTPS path, with certificate verification and redirects between both schemes. It keeps response bodies in bounded chunks. `HTTP/2`, cookies, authentication and proxy support are not implemented.",
         "Its behavioural reference is a signed curl build pinned by digest, never a system curl."
       ],
       "status": {
@@ -1859,14 +1880,19 @@
           "title": "Changelog",
           "url": "https://github.com/wolffe-lang/howl/blob/trunk/CHANGELOG.md",
           "what": "Every change, as the project records it."
+        },
+        {
+          "title": "HTTPS",
+          "url": "https://github.com/wolffe-lang/howl/blob/trunk/docs/HTTPS.md",
+          "what": "How to select a certificate bundle, what redirects do, and what HTTPS still cannot do."
         }
       ],
       "see_also": [
         "lobo",
         "den"
       ],
-      "reread": "2026-12-13",
-      "readme": "4827ef10118756740178ced82bdf91ad7d2c1aa2"
+      "reread": "2026-12-20",
+      "readme": "23670bbb04aff14a7d52028cf2d14eeadbdb28e5"
     },
     {
       "repo": "sniff",
@@ -1875,7 +1901,8 @@
       "group": "Tools",
       "lede": "A debugger in wolf for Linux, PAX and macOS, driven with GDB's commands.",
       "about": [
-        "It starts or attaches to a program, sets breakpoints, steps and reads threads, stack frames and values. It can inspect Linux ELF and macOS Mach-O core files. The Linux build serves the Debug Adapter Protocol to editors, and `sniff-server` is available on Linux and PAX for remote debugging."
+        "It starts or attaches to a program, sets breakpoints, steps and reads threads, stack frames and values. It can inspect Linux ELF and macOS Mach-O core files. The Linux build serves the Debug Adapter Protocol to editors, and `sniff-server` is available on Linux and PAX for remote debugging.",
+        "The remote-debugging tests include a multiprocessor PAX guest built from pinned inputs. They stage the kernel and source together so the comparison uses matching versions."
       ],
       "status": {
         "state": "Unreleased",
@@ -1930,8 +1957,8 @@
         "wolf-lang",
         "pax"
       ],
-      "reread": "2026-12-13",
-      "readme": "d7e089930cac91a49f6d24b1ffdbdfa41e01c6d7"
+      "reread": "2026-12-20",
+      "readme": "173e6cac3b5a134a3bccdea2c2acec408fdf20f2"
     },
     {
       "repo": "aspen",
@@ -2072,7 +2099,8 @@
       "group": "Tools",
       "lede": "A streaming gzip compressor and decompressor written in wolf, with `gunzip` and `zcat` behaviour when invoked under those names.",
       "about": [
-        "It reads and writes gzip members without keeping the whole input in memory. GNU gzip reads the members it writes, but the compressed payload need not be identical. The project documents where it differs from GNU gzip."
+        "It reads and writes gzip members without keeping the whole input in memory. GNU gzip reads the members it writes, but the compressed payload need not be identical. The project documents where it differs from GNU gzip.",
+        "During decompression it also reuses its output buffer as the history window, so copying a match does not require a separate sliding buffer."
       ],
       "status": {
         "state": "Released",
@@ -2084,7 +2112,7 @@
         {
           "where": "Homebrew",
           "state": "Available",
-          "how": "The tap installs `huddle` on Apple Silicon and Linux x86-64 without replacing system commands. Use the release archive for the newer build shown here.",
+          "how": "The tap installs `huddle` on Apple Silicon and `x86-64` Linux without replacing system commands. Use the release archive for the newer build shown here.",
           "lines": [
             "brew trust wolffe-lang/wolf",
             "brew tap wolffe-lang/wolf",
@@ -2138,8 +2166,8 @@
         "hoard",
         "boreutils"
       ],
-      "reread": "2026-12-13",
-      "readme": "0056498eccd7ee4ac8f62a7bf4a513106a003d20"
+      "reread": "2026-12-20",
+      "readme": "7aa63e2f99bd901d8a0278f9e9207a9590bc73f1"
     },
     {
       "repo": "litter",
@@ -2215,7 +2243,8 @@
       "group": "Tools",
       "lede": "A stream editor written in wolf that follows GNU sed on the commands and options the project has measured.",
       "about": [
-        "It supports address ranges, substitutions, hold space and in-place editing. It shares its regular-expression core with [scent](/projects/scent/), but adapts it to sed. Unsupported commands and escapes are refused rather than silently ignored."
+        "It supports address ranges, substitutions, hold space and in-place editing. It shares its regular-expression core with [scent](/projects/scent/), but adapts it to sed. Unsupported commands and escapes are refused rather than silently ignored.",
+        "The current source handles more nested-repeat capture cases. Outside the required comparison corpus, some nested repeats still capture different submatches even when they agree on the whole match."
       ],
       "status": {
         "state": "Released",
@@ -2227,7 +2256,7 @@
         {
           "where": "Homebrew",
           "state": "Available",
-          "how": "The tap installs `molt` on Apple Silicon and Linux x86-64 without replacing system commands. Use the release archive for the newer build shown here.",
+          "how": "The tap installs `molt` on Apple Silicon and `x86-64` Linux without replacing system commands. Use the release archive for the newer build shown here.",
           "lines": [
             "brew trust wolffe-lang/wolf",
             "brew tap wolffe-lang/wolf",
@@ -2281,8 +2310,8 @@
         "scent",
         "boreutils"
       ],
-      "reread": "2026-12-13",
-      "readme": "9c8fe70cd39cde2bdf2a12b7203c79dc33348973"
+      "reread": "2026-12-20",
+      "readme": "23efd29d0d7c90700de24334790bc26703b7a28b"
     },
     {
       "repo": "prowl",
@@ -2291,7 +2320,7 @@
       "group": "Tools",
       "lede": "A wolf implementation of `find` that compares its walks, expression results and diagnostics with GNU findutils.",
       "about": [
-        "It walks from directory descriptors instead of building one path for the whole walk. The companion `xargs` currently prints help and version information only; it does not execute commands yet."
+        "It walks from directory descriptors instead of building one path for the whole walk. The companion `xargs` can read ordinary or NUL-delimited input, assemble batches and run commands in order. Replacement mode, line limits and prompting are still refused."
       ],
       "status": {
         "state": "Unreleased",
@@ -2348,8 +2377,8 @@
         "boreutils",
         "litter"
       ],
-      "reread": "2026-12-13",
-      "readme": "3685ca25e1ea24b8a905bc1777443e1f51edd6ee"
+      "reread": "2026-12-20",
+      "readme": "690e50fbf29521fbb1757bd76c87c367ee615bf3"
     },
     {
       "repo": "sync-repos",
@@ -2416,7 +2445,7 @@
       "group": "Tools",
       "lede": "A job queue that lives in a directory and survives a crash, written by a language model trained to write wolf, under human review.",
       "about": [
-        "Separate processes can run jobs from the same directory. Each runner renews its lease while it works; if the lease expires, another runner can retry the job. A reviewer judged each phase of the work and wrote the prompt for the next.",
+        "Separate processes can work from the same directory. A runner renews its lease; another runner can retry an expired job, so commands can have external effects more than once. An idle older queue can be moved to a new directory with `jobq migrate`.",
         "A reviewer judged each phase of the work and wrote the prompt for the next."
       ],
       "status": {
@@ -2478,8 +2507,8 @@
         "spell",
         "tomlq"
       ],
-      "reread": "2026-12-13",
-      "readme": "04d276ef6a53fd9a7950551bb68c771f380e41fb"
+      "reread": "2026-12-20",
+      "readme": "589f9313baec4c226410fcbc805f62b04d041b20"
     },
     {
       "repo": "mk",
@@ -2488,7 +2517,7 @@
       "group": "Tools",
       "lede": "A `make` for the plain Makefile subset of GNU make, written by a language model trained to write wolf, under human review.",
       "about": [
-        "It covers targets and prerequisites, recipes, every flavour of variable, the automatic variables, rebuilding by modification time, `-n`, `-k`, `-j`, `include`, conditionals, `define` and GNU make's functions. Whatever it refuses, it names, and where it differs, it says so. Its tests run each case next to GNU make and compare what each prints, its exit status and the files it writes.",
+        "It covers the common targets, prerequisites, variables and recipes of a Makefile without promising every GNU feature. Supported command-line assignments retain precedence when passed to recursive builds. The tests compare output, exit status and written files with GNU make.",
         "A reviewer judged each phase of the work and wrote the prompt for the next."
       ],
       "status": {
@@ -2550,8 +2579,8 @@
         "spell",
         "tomlq"
       ],
-      "reread": "2026-12-13",
-      "readme": "e17c6b7f4b12659dc141fadc30764697ccea6821"
+      "reread": "2026-12-20",
+      "readme": "3bf53ba2a98525bf94091cca9c87c259350316e9"
     },
     {
       "repo": "spell",
@@ -2637,7 +2666,7 @@
       "group": "Tools",
       "lede": "A TOML parser and query tool, written by a language model trained to write wolf, under human review.",
       "about": [
-        "It reads TOML, answers queries over it, and is scored against the `toml-test` corpus by a runner of its own.",
+        "Paths can use quoted keys and array indexes. An invalid path and a valid path with no result are reported separately.",
         "A reviewer judged each phase of the work and wrote the prompt for the next."
       ],
       "status": {
@@ -2694,8 +2723,8 @@
         "mk",
         "spell"
       ],
-      "reread": "2026-12-13",
-      "readme": "1e76d39337827a2459f641b3d32ae7a858a6f03f"
+      "reread": "2026-12-20",
+      "readme": "d3e99f1906bcb5bd802ba1315565daf83212ae67"
     },
     {
       "repo": "lair",
@@ -3124,9 +3153,9 @@
       "name": "homebrew-wolf",
       "section": "7",
       "group": "This project",
-      "lede": "The Homebrew tap for wolf: formulae for the compiler, the interpreter and the web server.",
+      "lede": "The Homebrew tap for the wolf compiler, its reference interpreter and programs written in wolf.",
       "about": [
-        "Homebrew will not load a third-party tap until it is told to trust it, and the error it prints instead looks like a syntax error but is not one: run `brew trust` first, and the tap loads. The compiler's and the interpreter's formulae build from a tagged source."
+        "Trust the tap before adding it. The compiler and interpreter build from tagged source; the web server, stream editor, gzip tool and POSIX shell install published binaries."
       ],
       "status": {
         "state": "Unreleased",
@@ -3172,10 +3201,13 @@
       "see_also": [
         "wolf-lang",
         "wolf-interp",
-        "lobo"
+        "lobo",
+        "molt",
+        "huddle",
+        "pelt"
       ],
-      "reread": "2026-12-13",
-      "readme": "e4a977bba9c6f8c5104d8cec7aad41207089fea2"
+      "reread": "2026-12-20",
+      "readme": "c4e417d7228b6c2c7f6e86742124af33e1434a82"
     }
   ],
   "listed": [
