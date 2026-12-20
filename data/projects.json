@@ -46,7 +46,7 @@
       ],
       "pax": {
         "state": "Dev image",
-        "note": "The dev image's compiler, `/usr/bin/wolf`."
+        "note": "The dev image's compiler, `/usr/bin/wolf`. The package repository also lists it."
       },
       "platforms": "Linux x86-64 and arm64, macOS arm64, Windows x86-64; PAX, in the dev image",
       "licence": "GPL-3.0-or-later",
@@ -130,7 +130,7 @@
       ],
       "pax": {
         "state": "In the image",
-        "note": "`/bin/lupin`, with the standard library beside it."
+        "note": "`/bin/lupin`, with the standard library beside it. The package repository also lists it."
       },
       "platforms": "Linux x86-64, arm64 and static musl, macOS arm64, Windows x86-64; PAX",
       "licence": "GPL-3.0-or-later",
@@ -211,7 +211,7 @@
       ],
       "pax": {
         "state": "In the image",
-        "note": "The web server, with its own service account."
+        "note": "The web server, with its own service account. The package repository also lists it."
       },
       "platforms": "Linux x86-64, macOS arm64; PAX",
       "licence": "GPL-3.0-or-later",
@@ -267,8 +267,8 @@
       ],
       "status": {
         "state": "Preview",
-        "version": "0.3.0",
-        "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.3.0",
+        "version": "0.4.0",
+        "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.4.0",
         "note": "A prerelease; the project calls itself experimental."
       },
       "channels": [
@@ -288,7 +288,7 @@
           "where": "Release archive",
           "state": "Available",
           "how": "The prerelease's archives, each with its checksum.",
-          "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.3.0"
+          "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.4.0"
         }
       ],
       "pax": {
@@ -422,8 +422,8 @@
       ],
       "status": {
         "state": "Released",
-        "version": "0.2.0",
-        "url": "https://github.com/wolffe-lang/scent/releases/tag/v0.2.0",
+        "version": "0.2.1",
+        "url": "https://github.com/wolffe-lang/scent/releases/tag/v0.2.1",
         "note": "A source tag, with no archive."
       },
       "channels": [
@@ -441,12 +441,12 @@
           "where": "Release archive",
           "state": "None",
           "how": "The release is a source tag; build it from source.",
-          "url": "https://github.com/wolffe-lang/scent/releases/tag/v0.2.0"
+          "url": "https://github.com/wolffe-lang/scent/releases/tag/v0.2.1"
         }
       ],
       "pax": {
         "state": "In the image",
-        "note": "`/bin/scent`, with `grep` a link to it. The image pin can lag newer source features."
+        "note": "`/bin/scent`, with `grep` a link to it. The image pin can lag newer source features. The package repository also lists it."
       },
       "platforms": "Linux x86-64, macOS arm64; PAX",
       "licence": "GPL-3.0-or-later",
@@ -524,7 +524,7 @@
       ],
       "pax": {
         "state": "In the image",
-        "note": "`/bin/den`, with `git` a link to it."
+        "note": "`/bin/den`, with `git` a link to it. The package repository also lists it."
       },
       "platforms": "Linux x86-64, macOS arm64; PAX",
       "licence": "GPL-3.0-or-later",
@@ -580,9 +580,14 @@
       "channels": [
         {
           "where": "Homebrew",
-          "state": "Prepared",
-          "how": "A packaging recipe is prepared, but the formula is not published.",
-          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/packaging/products/pelt.json"
+          "state": "Available",
+          "how": "The tap installs `pelt` on Apple Silicon and Linux x86-64 without replacing system commands.",
+          "lines": [
+            "brew trust wolffe-lang/wolf",
+            "brew tap wolffe-lang/wolf",
+            "brew install pelt"
+          ],
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/Formula/pelt.rb"
         },
         {
           "where": "AUR",
@@ -599,7 +604,7 @@
       ],
       "pax": {
         "state": "In the image",
-        "note": "The shell, and the first process at the console of the dev and release images."
+        "note": "The shell, and the first process at the console of the dev and release images. The package repository also lists it."
       },
       "platforms": "Linux x86-64, macOS arm64; PAX",
       "licence": "GPL-3.0-or-later",
@@ -658,9 +663,9 @@
       ],
       "status": {
         "state": "Released",
-        "version": "0.1.1",
-        "url": "https://github.com/wolffe-lang/boreutils/releases/tag/v0.1.1",
-        "note": "The project's first published release."
+        "version": "0.1.2",
+        "url": "https://github.com/wolffe-lang/boreutils/releases/tag/v0.1.2",
+        "note": "Linux and macOS archives come with checksums."
       },
       "channels": [
         {
@@ -679,12 +684,12 @@
           "where": "Release archive",
           "state": "Available",
           "how": "An archive for each platform under Builds on, beside its checksum file.",
-          "url": "https://github.com/wolffe-lang/boreutils/releases/tag/v0.1.1"
+          "url": "https://github.com/wolffe-lang/boreutils/releases/tag/v0.1.2"
         }
       ],
       "pax": {
         "state": "In the image",
-        "note": "The utilities, in `/bin`."
+        "note": "The utilities, in `/bin`. The package repository also lists it."
       },
       "platforms": "Linux x86-64, macOS arm64; PAX",
       "licence": "GPL-3.0-or-later",
@@ -1247,7 +1252,7 @@
       ],
       "pax": {
         "state": "Dev image",
-        "note": "At `/usr/bin/ligature`, beside lld."
+        "note": "At `/usr/bin/ligature`, beside lld. The package repository also lists it."
       },
       "platforms": "Linux x86-64; PAX, in the dev image",
       "licence": "GPL-3.0-only",
@@ -1727,8 +1732,10 @@
         "It creates, lists and extracts GNU, ustar and pax archives from files or pipes. It can call an external gzip or a selected compression filter. Devices can be recorded but not created on extraction. The project compares its command cases with GNU tar and publishes deliberate differences."
       ],
       "status": {
-        "state": "Unreleased",
-        "note": "No release is published yet."
+        "state": "Released",
+        "note": "The release has source only; build it or use the PAX package.",
+        "version": "0.1.0",
+        "url": "https://github.com/wolffe-lang/hoard/releases/tag/v0.1.0"
       },
       "channels": [
         {
@@ -1744,12 +1751,13 @@
         {
           "where": "Release archive",
           "state": "None",
-          "how": "No release is published yet."
+          "how": "The release has source only; build it or use the PAX package.",
+          "url": "https://github.com/wolffe-lang/hoard/releases/tag/v0.1.0"
         }
       ],
       "pax": {
-        "state": "None",
-        "note": "Not in the images."
+        "state": "Package",
+        "note": "The package repository lists `hoard` separately; it is not in the default image."
       },
       "platforms": "Linux x86-64, macOS arm64",
       "licence": "GPL-3.0",
@@ -2068,15 +2076,21 @@
       ],
       "status": {
         "state": "Released",
-        "version": "0.1.0",
-        "url": "https://github.com/wolffe-lang/huddle/releases/tag/v0.1.0",
+        "version": "0.1.1",
+        "url": "https://github.com/wolffe-lang/huddle/releases/tag/v0.1.1",
         "note": "Binary archives with checksums for Linux and macOS."
       },
       "channels": [
         {
           "where": "Homebrew",
-          "state": "None",
-          "how": "Not packaged."
+          "state": "Available",
+          "how": "The tap installs `huddle` on Apple Silicon and Linux x86-64 without replacing system commands. Use the release archive for the newer build shown here.",
+          "lines": [
+            "brew trust wolffe-lang/wolf",
+            "brew tap wolffe-lang/wolf",
+            "brew install huddle"
+          ],
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/Formula/huddle.rb"
         },
         {
           "where": "AUR",
@@ -2087,12 +2101,12 @@
           "where": "Release archive",
           "state": "Available",
           "how": "Each archive includes `huddle` and a separate checksum is provided. It does not install `gzip`, `gunzip` or `zcat` command names.",
-          "url": "https://github.com/wolffe-lang/huddle/releases/tag/v0.1.0"
+          "url": "https://github.com/wolffe-lang/huddle/releases/tag/v0.1.1"
         }
       ],
       "pax": {
-        "state": "None",
-        "note": "Not in the images."
+        "state": "Package",
+        "note": "The package repository lists `huddle` separately; it is not in the default image."
       },
       "platforms": "Linux x86-64, macOS arm64",
       "licence": "GPL-3.0",
@@ -2205,15 +2219,21 @@
       ],
       "status": {
         "state": "Released",
-        "version": "0.1.0",
-        "url": "https://github.com/wolffe-lang/molt/releases/tag/v0.1.0",
+        "version": "0.1.1",
+        "url": "https://github.com/wolffe-lang/molt/releases/tag/v0.1.1",
         "note": "Binary archives with checksums for Linux and macOS."
       },
       "channels": [
         {
           "where": "Homebrew",
-          "state": "None",
-          "how": "Not packaged."
+          "state": "Available",
+          "how": "The tap installs `molt` on Apple Silicon and Linux x86-64 without replacing system commands. Use the release archive for the newer build shown here.",
+          "lines": [
+            "brew trust wolffe-lang/wolf",
+            "brew tap wolffe-lang/wolf",
+            "brew install molt"
+          ],
+          "url": "https://github.com/wolffe-lang/homebrew-wolf/blob/trunk/Formula/molt.rb"
         },
         {
           "where": "AUR",
@@ -2224,12 +2244,12 @@
           "where": "Release archive",
           "state": "Available",
           "how": "Download the archive for your platform and check it against its accompanying checksum.",
-          "url": "https://github.com/wolffe-lang/molt/releases/tag/v0.1.0"
+          "url": "https://github.com/wolffe-lang/molt/releases/tag/v0.1.1"
         }
       ],
       "pax": {
-        "state": "None",
-        "note": "Intended for PAX as `sed`; the static build has not been qualified on the PAX kernel."
+        "state": "Package",
+        "note": "The package repository lists `molt` separately; it is not in the default image."
       },
       "platforms": "Linux x86-64, macOS arm64; a static Linux build is tested for PAX use",
       "licence": "GPL-3.0-or-later",
@@ -3159,6 +3179,12 @@
     }
   ],
   "listed": [
+    {
+      "repo": "cal",
+      "name": "cal",
+      "group": "Tools",
+      "note": "This repository has no README yet."
+    },
     {
       "repo": "pantry",
       "name": "pantry",
