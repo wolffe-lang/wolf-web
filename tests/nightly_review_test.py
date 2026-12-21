@@ -24,7 +24,9 @@ exit 0
 '''
 
 
-def run(review=BODY, complete='true', existing='', edit_fails=False):
+def run(review=BODY, state=None, existing='', edit_fails=False):
+    if state is None:
+        state = 'pending' if review else 'clear'
     with tempfile.TemporaryDirectory() as d:
         gh = Path(d, 'gh')
         gh.write_text(STAND_IN)
@@ -32,7 +34,7 @@ def run(review=BODY, complete='true', existing='', edit_fails=False):
         log = Path(d, 'calls')
         env = {'PATH': '%s:/usr/bin:/bin' % d, 'GH_LOG': str(log), 'GH_OPEN': existing,
                'REPO': 'example-org/example-repo', 'RUN_URL': RUN_URL,
-               'REVIEW_BODY': review, 'REVIEW_COMPLETE': complete, 'GH_EDIT_FAILS': '1' if edit_fails else '',
+               'REVIEW_BODY': review, 'REVIEW_STATE': state, 'GH_EDIT_FAILS': '1' if edit_fails else '',
                'HOME': d, 'SHELL': '/bin/sh'}
         r = subprocess.run(['bash', str(ROOT / 'ci/registry-readme-review.sh')], env=env, capture_output=True, text=True)
         calls = [call.split('\0') for call in log.read_text().strip('\0').split('\0\0')] if log.exists() else []
@@ -79,8 +81,14 @@ class NightlyReview(unittest.TestCase):
         self.assertEqual([c[:2] for c in calls], [['issue', 'list']])
 
     def test_incomplete_check_does_not_touch_the_previous_issue(self):
-        r, calls = run(review='', complete='', existing='176 OPEN')
+        r, calls = run(review='', state='', existing='176 OPEN')
         self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(calls, [])
+
+    def test_missing_pending_body_never_means_clear(self):
+        r, calls = run(review='', state='pending', existing='176 OPEN')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('pending digest has no listing', r.stderr)
         self.assertEqual(calls, [])
 
     def test_complete_empty_batch_closes_only_an_existing_issue(self):
@@ -106,11 +114,11 @@ class NightlyReview(unittest.TestCase):
         self.assertIn('contents: read', live)
         self.assertNotIn('issues: write', live)
         self.assertIn('--github-output "$GITHUB_OUTPUT"', live)
-        for output in ('review_complete', 'review_body'):
+        for output in ('review_state', 'review_body'):
             self.assertIn("%s: ${{ steps.live.outputs.%s }}" % (output, output), live)
         issue = jobs['registry-readme-review']
         self.assertIn('needs: registry-live', issue)
-        self.assertIn("!cancelled() && github.event_name == 'schedule' && needs.registry-live.outputs.review_complete == 'true'", issue)
+        self.assertIn("!cancelled() && github.event_name == 'schedule' && needs.registry-live.outputs.review_state != ''", issue)
         self.assertIn('issues: write', issue)
         self.assertIn('group: registry-readme-review', issue)
         self.assertIn('cancel-in-progress: false', issue)

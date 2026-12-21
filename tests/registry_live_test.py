@@ -190,7 +190,7 @@ class Live(unittest.TestCase):
                     ('a' * 40, 'c' * 40, 'a' * 40, 'c' * 40),
                 '- `beta`: [review %s to %s](https://github.com/wolffe-lang/beta/compare/%s...%s)' %
                     ('b' * 40, 'd' * 40, 'b' * 40, 'd' * 40),
-                'README_REVIEW', 'review_complete=true',
+                'README_REVIEW', 'review_state=pending',
             ])
             path.unlink()
             code, lines = run(answers=moved_readmes(), review=save, down=(BETA_README,))
@@ -198,7 +198,7 @@ class Live(unittest.TestCase):
             self.assertFalse(path.exists(), 'incomplete reads must not replace the public digest')
             code, lines = run(answers=RECORDED, review=save)
             self.assertEqual(code, 0, lines)
-            self.assertEqual(path.read_text().splitlines(), ['review_body<<README_REVIEW', 'README_REVIEW', 'review_complete=true'])
+            self.assertEqual(path.read_text().splitlines(), ['review_state=clear'])
 
     def test_the_sites_own_readme_is_not_chased(self):
         data = world()
