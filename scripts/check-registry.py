@@ -376,7 +376,7 @@ def live(registry, fetch, out=print, review=None):
                 red.append(('%s readme' % repo, 'invalid recorded README reference'))
                 review_valid = False
             elif newest != old and repo in public:
-                pending.append((repo, old, newest))
+                pass
     # the tap
     brew = {e['name']: e['repo'] for e in entries
             for c in e['channels'] if c['where'] == 'Homebrew' and c['state'] == 'Available'}
