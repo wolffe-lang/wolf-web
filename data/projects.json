@@ -579,19 +579,19 @@
       "lede": "A POSIX shell in wolf: `/bin/sh` on PAX and the prompt it boots to, and a plain program on Linux and macOS.",
       "about": [
         "It targets the POSIX Shell Command Language first, and adds anything of its own only after that. Every behaviour is recorded from `dash` and checked against `bash --posix`, and no shell's source is read.",
-        "How much of the standard it meets is measured in [the census](https://github.com/wolffe-lang/pelt/blob/trunk/docs/CENSUS.md). The current source offers an experimental Bash mode selector; its planned Bash features are not implemented and it does not change the default POSIX language."
+        "The [census](https://github.com/wolffe-lang/pelt/blob/trunk/docs/CENSUS.md) measures POSIX coverage. The release also offers an opt-in Bash subset with indexed arrays, basic `[[ ]]` tests, arithmetic loops and process substitution. Timed `read`, associative arrays and other Bash features are still outside that subset. Default invocation keeps its POSIX behavior."
       ],
       "status": {
         "state": "Released",
-        "version": "0.1.0",
-        "url": "https://github.com/wolffe-lang/pelt/releases/tag/v0.1.0",
+        "version": "0.2.0",
+        "url": "https://github.com/wolffe-lang/pelt/releases/tag/v0.2.0",
         "note": "Binary archives with checksums for Linux and macOS."
       },
       "channels": [
         {
           "where": "Homebrew",
           "state": "Available",
-          "how": "The tap installs `pelt` on Apple Silicon and `x86-64` Linux without replacing system commands.",
+          "how": "The tap installs `pelt` on Apple Silicon and `x86-64` Linux without replacing system commands. Use the release archive for the newer build shown here.",
           "lines": [
             "brew trust wolffe-lang/wolf",
             "brew tap wolffe-lang/wolf",
@@ -609,7 +609,7 @@
           "where": "Release archive",
           "state": "Available",
           "how": "Download the archive for your platform and verify its checksum before unpacking.",
-          "url": "https://github.com/wolffe-lang/pelt/releases/tag/v0.1.0"
+          "url": "https://github.com/wolffe-lang/pelt/releases/tag/v0.2.0"
         }
       ],
       "pax": {
@@ -649,13 +649,13 @@
         },
         {
           "title": "Changelog",
-          "url": "https://github.com/wolffe-lang/pelt/blob/trunk/docs/CHANGELOG.md",
+          "url": "https://github.com/wolffe-lang/pelt/blob/trunk/CHANGELOG.md",
           "what": "Every change, as the project records it."
         },
         {
           "title": "Bash differences",
           "url": "https://github.com/wolffe-lang/pelt/blob/trunk/docs/BASH-DIFFERENCES.md",
-          "what": "What the experimental mode does today and what remains outside it."
+          "what": "Which Bash features the experimental mode supports and which it leaves out."
         }
       ],
       "see_also": [
@@ -663,8 +663,8 @@
         "boreutils",
         "scent"
       ],
-      "reread": "2026-12-20",
-      "readme": "e180b16f6ad72b1bb85a7b226fa089fd0d45c26e"
+      "reread": "2026-12-21",
+      "readme": "ab2dfd2fd7245752f74f535a0d8eb77a409114be"
     },
     {
       "repo": "boreutils",
