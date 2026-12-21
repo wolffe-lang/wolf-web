@@ -55,7 +55,7 @@ class NightlyReview(unittest.TestCase):
 
     def test_a_second_batch_replaces_the_same_issue_and_does_not_open_another(self):
         batch = BODY.splitlines()[1]
-        r, calls = run(review=batch, existing='176')
+        r, calls = run(review=batch, existing='176 OPEN')
         self.assertEqual(r.returncode, 0, r.stderr)
         edits = [c for c in calls if c[:2] == ['issue', 'edit']]
         self.assertEqual(len(edits), 1, calls)
@@ -65,21 +65,37 @@ class NightlyReview(unittest.TestCase):
         self.assertNotIn('alpha-lang', body)
         self.assertFalse(any(c[:2] == ['issue', 'create'] for c in calls), calls)
 
+    def test_a_new_batch_reuses_the_closed_review_issue(self):
+        r, calls = run(existing='176 CLOSED')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual([c[:3] for c in calls if c[1] != 'list'],
+                         [['issue', 'edit', '176'], ['issue', 'reopen', '176']])
+        self.assertIn('registry-readme-review: reopened #176', r.stdout)
+
+    def test_duplicate_matches_do_not_spawn_another_issue(self):
+        r, calls = run(existing='176 OPEN\n177 CLOSED')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('expected at most one review issue', r.stderr)
+        self.assertEqual([c[:2] for c in calls], [['issue', 'list']])
+
     def test_incomplete_check_does_not_touch_the_previous_issue(self):
-        r, calls = run(review='', complete='', existing='176')
+        r, calls = run(review='', complete='', existing='176 OPEN')
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(calls, [])
 
     def test_complete_empty_batch_closes_only_an_existing_issue(self):
-        r, calls = run(review='', existing='176')
+        r, calls = run(review='', existing='176 OPEN')
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertTrue(any(c[:3] == ['issue', 'close', '176'] for c in calls), calls)
+        r, calls = run(review='', existing='176 CLOSED')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual([c[:2] for c in calls], [['issue', 'list']])
         r, calls = run(review='')
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual([c[:2] for c in calls], [['issue', 'list']])
 
     def test_edit_failure_does_not_retry_as_create(self):
-        r, calls = run(existing='176', edit_fails=True)
+        r, calls = run(existing='176 OPEN', edit_fails=True)
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse(any(c[:2] == ['issue', 'create'] for c in calls), calls)
 
