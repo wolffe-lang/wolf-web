@@ -47,17 +47,19 @@ only), the AUR's RPC and pkg.lupp.us's signed metadata, and holds:
   is there and is another project's;
 - each entry whose PAX state is Package is in the signed targets list
   (timestamp, then snapshot, then targets: a listing, not a trust decision);
-- each entry's `readme` commit is still the newest to touch its README.md, so
-  a README edited since the entry was re-read reds until it is re-read.
+- each entry's `readme` commit is compared with the newest to touch its
+  README.md. A move is pending review, not a failed fact check. It stays
+  pending until a reviewed registry change records that commit.
 
 A read that does not come back after three tries is NOT MEASURED, and a run
-with anything not measured is never green.
+with anything not measured is never green. With `--github-output FILE`, a
+complete observation appends the batched README comparison links as job
+outputs. An incomplete read must not replace or clear the previous digest.
 
-Prints `FAIL registry-schema <where>: <why>` (offline) or
-`FAIL registry-live <where>: <why>` and `NOT MEASURED registry-live <url>:
-<why>` (live) per finding, and a summary line. Exit status, offline: 1 on any
-finding, 0 otherwise; live: 1 on any finding, else 3 if anything was not
-measured, else 0.
+Prints `FAIL registry-schema <where>: <why>` (offline) or `FAIL`,
+`NOT MEASURED`, and `PENDING` records (live), and a summary line. Exit
+status, offline: 1 on any finding, 0 otherwise; live: 1 on hard drift,
+else 3 if anything was not measured, else 0 even with pending reviews.
 """
 import importlib.util
 import json
@@ -285,10 +287,30 @@ def http_fetch(url, tries=3):
     raise NotMeasured(url, why)
 
 
-def live(registry, fetch, out=print):
-    """The nightly's half over FETCH (url -> JSON, None for a 404, NotMeasured for no answer)."""
+SHA = re.compile(r'[0-9a-f]{40}')
+REPO_NAME = re.compile(r'[a-z0-9][a-z0-9-]*')
+
+
+def compare_url(repo, old, new):
+    return 'https://github.com/%s/%s/compare/%s...%s' % (ORG, repo, old, new)
+
+
+def github_review_output(path, pending):
+    """Append a complete review batch to the Actions step outputs; None is not a clear batch."""
+    if pending is None:
+        return
+    with path.open('a', encoding='utf-8') as f:
+        print('review_body<<README_REVIEW', file=f)
+        for repo, old, new in pending:
+            print('- `%s`: [review %s to %s](%s)' % (repo, old, new, compare_url(repo, old, new)), file=f)
+        print('README_REVIEW\nreview_complete=true', file=f)
+
+
+def live(registry, fetch, out=print, review=None):
+    """Check FETCH (url -> JSON, None for 404, NotMeasured for no answer), reporting a complete batch to REVIEW."""
     entries, listed = registry.get('entries', []), registry.get('listed', [])
-    red, gaps, notes = [], [], []
+    red, gaps, notes, pending = [], [], [], []
+    review_valid = True
 
     def ask(url):
         try:
@@ -306,7 +328,7 @@ def live(registry, fetch, out=print):
             break
         if not got:
             break
-        public |= {r['name'] for r in got if not r.get('private')}
+        public |= {r['name'] for r in got if not r.get('private') and r.get('visibility', 'public') == 'public'}
         page += 1
     named = {e['repo'] for e in entries} | {x['repo'] for x in listed}
     if whole:
@@ -318,6 +340,9 @@ def live(registry, fetch, out=print):
                         % (stray, 'y' if stray == 1 else 'ies', 'is' if stray == 1 else 'are')))
     for e in entries:
         repo, status = e['repo'], e['status']
+        # A known non-public entry is already a coverage failure; do not read or name it here.
+        if whole and repo not in public:
+            continue
         releases, ok = ask('%s/repos/%s/%s/releases?per_page=100' % (GITHUB, ORG, repo))
         if ok:
             published = [r for r in (releases or []) if not r.get('draft')]
@@ -340,12 +365,18 @@ def live(registry, fetch, out=print):
         if repo == SELF:
             notes.append('%s: its README is this repository\'s own, so its newest commit is not chased' % repo)
             continue
-        head, ok = ask('%s/repos/%s/%s/commits?path=README.md&per_page=1' % (GITHUB, ORG, repo))
+        readme_url = '%s/repos/%s/%s/commits?path=README.md&per_page=1' % (GITHUB, ORG, repo)
+        head, ok = ask(readme_url)
         if ok:
-            newest = head[0]['sha'] if head else None
-            if newest != e.get('readme'):
-                red.append(('%s readme' % repo, 'its README.md changed since the re-read (%s, now %s); re-read it'
-                            % (str(e.get('readme'))[:12], str(newest)[:12])))
+            newest = head[0].get('sha') if isinstance(head, list) and head and isinstance(head[0], dict) else None
+            old = e.get('readme')
+            if not isinstance(newest, str) or not SHA.fullmatch(newest):
+                gaps.append((readme_url, 'no valid README commit returned'))
+            elif not isinstance(old, str) or not SHA.fullmatch(old) or not REPO_NAME.fullmatch(repo):
+                red.append(('%s readme' % repo, 'invalid recorded README reference'))
+                review_valid = False
+            elif newest != old and repo in public:
+                pending.append((repo, old, newest))
     # the tap
     brew = {e['name']: e['repo'] for e in entries
             for c in e['channels'] if c['where'] == 'Homebrew' and c['state'] == 'Available'}
@@ -406,12 +437,17 @@ def live(registry, fetch, out=print):
         out('FAIL registry-live %s: %s' % (where, why))
     for url, why in gaps:
         out('NOT MEASURED registry-live %s: %s' % (url, why))
+    pending.sort()
+    for repo, old, new in pending:
+        out('PENDING registry-live %s readme: %s -> %s; %s' % (repo, old, new, compare_url(repo, old, new)))
     for note in notes:
         out('NOTE registry-live %s' % note)
     # A listing that never came back is no count of 0.
     seen = '%d public repositories' % len(public) if whole else 'the public repositories not read'
-    out('registry-live: %s, %d in the registry (%d with a page, %d listed); %d red, %d not measured'
-        % (seen, len(named), len(entries), len(listed), len(red), len(gaps)))
+    out('registry-live: %s, %d in the registry (%d with a page, %d listed); %d red, %d not measured, %d pending README reviews'
+        % (seen, len(named), len(entries), len(listed), len(red), len(gaps), len(pending)))
+    if review is not None:
+        review(pending if whole and not gaps and review_valid else None)
     return 1 if red else 3 if gaps else 0
 
 
@@ -422,9 +458,15 @@ def main(argv):
         except (OSError, ValueError) as err:
             print('FAIL registry-live %s: cannot be read as JSON: %s' % (REGISTRY.relative_to(ROOT), err))
             return 1
+        if '--github-output' in argv:
+            i = argv.index('--github-output') + 1
+            if i >= len(argv):
+                sys.exit('--github-output requires a file')
+            path = Path(argv[i])
+            return live(data, http_fetch, review=lambda pending: github_review_output(path, pending))
         return live(data, http_fetch)
     if '--offline' not in argv:
-        sys.exit('usage: check-registry.py --offline [--index DIST/projects/index.json] | --live')
+        sys.exit('usage: check-registry.py --offline [--index DIST/projects/index.json] | --live [--github-output FILE]')
     index = argv[argv.index('--index') + 1] if '--index' in argv else None
     return check(index)
 

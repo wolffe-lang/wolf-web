@@ -63,7 +63,7 @@ class Live(unittest.TestCase):
         code, lines = run()
         self.assertEqual(code, 0, lines)
         self.assertTrue(lines[-1].startswith('registry-live: 3 public repositories, 3 in the registry (2 with a page, 1 listed)'), lines)
-        self.assertTrue(lines[-1].endswith('0 red, 0 not measured'), lines)
+        self.assertTrue(lines[-1].endswith('0 red, 0 not measured, 0 pending README reviews'), lines)
 
     def test_a_tap_without_a_formula_the_registry_calls_available_reds(self):
         answers = copy.deepcopy(RECORDED)
@@ -232,7 +232,7 @@ class Live(unittest.TestCase):
         code, lines = run(down=down)
         self.assertEqual(code, 3)
         self.assertIn('NOT MEASURED registry-live %s: connection refused' % down[0], lines)
-        self.assertTrue(lines[-1].endswith('0 red, 1 not measured'), lines)
+        self.assertTrue(lines[-1].endswith('0 red, 1 not measured, 0 pending README reviews'), lines)
         answers = copy.deepcopy(RECORDED)
         answers[G + '/repos/wolffe-lang/homebrew-wolf/contents/Formula'] = []
         code, lines = run(answers=answers, down=down)
