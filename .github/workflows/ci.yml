@@ -356,7 +356,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      review_complete: ${{ steps.live.outputs.review_complete }}
+      review_state: ${{ steps.live.outputs.review_state }}
       review_body: ${{ steps.live.outputs.review_body }}
     steps:
       - uses: actions/checkout@v5
@@ -372,7 +372,7 @@ jobs:
     name: publish pending README reviews
     needs: registry-live
     # A complete batch is usable even if a separate, measured fact failed.
-    if: ${{ !cancelled() && github.event_name == 'schedule' && needs.registry-live.outputs.review_complete == 'true' }}
+    if: ${{ !cancelled() && github.event_name == 'schedule' && needs.registry-live.outputs.review_state != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     concurrency:
@@ -388,7 +388,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          REVIEW_COMPLETE: ${{ needs.registry-live.outputs.review_complete }}
+          REVIEW_STATE: ${{ needs.registry-live.outputs.review_state }}
           REVIEW_BODY: ${{ needs.registry-live.outputs.review_body }}
         run: ci/registry-readme-review.sh
 

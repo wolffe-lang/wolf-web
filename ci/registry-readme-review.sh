@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
 # Maintain a single issue with the current batch from a complete nightly read.
 set -euo pipefail
-if [[ ${REVIEW_COMPLETE:-} != true ]]; then
-  echo 'registry-readme-review: incomplete read; leaving the issue unchanged'
-  exit 0
-fi
+case ${REVIEW_STATE:-} in
+  '')
+    echo 'registry-readme-review: incomplete read; leaving the issue unchanged'
+    exit 0 ;;
+  pending)
+    if [[ -z ${REVIEW_BODY:-} ]]; then
+      echo 'registry-readme-review: pending digest has no listing' >&2
+      exit 1
+    fi ;;
+  clear) ;;
+  *) echo 'registry-readme-review: unknown review state' >&2; exit 1 ;;
+esac
 : "${REPO:?REPO is unset}" "${RUN_URL:?RUN_URL is unset}"
 label=readme-review
 title='Project README reviews pending'
@@ -22,7 +30,7 @@ if [[ -n $existing ]]; then
   number=${BASH_REMATCH[1]} state=${BASH_REMATCH[2]}
 fi
 
-if [[ -z ${REVIEW_BODY:-} ]]; then
+if [[ $REVIEW_STATE == clear ]]; then
   if [[ $state == OPEN ]]; then
     gh issue edit "$number" --repo "$REPO" --body "No README reviews are pending in this scheduled check: $RUN_URL"
     gh issue close "$number" --repo "$REPO"

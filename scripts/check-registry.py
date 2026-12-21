@@ -300,10 +300,13 @@ def github_review_output(path, pending):
     if pending is None:
         return
     with path.open('a', encoding='utf-8') as f:
+        if not pending:
+            print('review_state=clear', file=f)
+            return
         print('review_body<<README_REVIEW', file=f)
         for repo, old, new in pending:
             print('- `%s`: [review %s to %s](%s)' % (repo, old, new, compare_url(repo, old, new)), file=f)
-        print('README_REVIEW\nreview_complete=true', file=f)
+        print('README_REVIEW\nreview_state=pending', file=f)
 
 
 def live(registry, fetch, out=print, review=None):
