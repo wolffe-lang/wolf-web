@@ -266,7 +266,7 @@
       "lede": "The package manager for PAX, and experimental by its own word: it checks, plans and installs signed packages, and publishes the repositories they come from.",
       "about": [
         "It never holds a production signing key. Its commands write the bytes to be signed, a separate signer signs them, and it checks the signature before attaching it.",
-        "On its tested journalled Linux filesystems, package transactions are recoverable after a crash. The experimental HTTPS client has installed to a disposable Linux root. The new client can write the PAX live root only from an authenticated maintenance boot using a local repository. That does not qualify network installation on PAX.",
+        "On its tested journalled Linux filesystems, package transactions are recoverable after a crash. The HTTPS client has installed into a disposable Linux root. The published preview writes to a running PAX root from a local repository, and only after logging into maintenance mode. Unreleased source adds enrollment and installs from the official HTTPS origin when the boot and recovery support is present. In that source, install changes only the packages requested. Upgrading the client without the necessary image support is not enough.",
         "A daily check installs and removes a package in a throwaway root on Ubuntu and macOS. Ubuntu also runs the installed program; on macOS the check compares the Linux package files without trying to run them."
       ],
       "status": {
@@ -338,8 +338,8 @@
         "pelt",
         "boreutils"
       ],
-      "reread": "2026-12-20",
-      "readme": "9c3cca1e7c13cbba5508f5f67896251f872b0664"
+      "reread": "2026-12-21",
+      "readme": "dfcdc8a57fd432e9d589f9b615dc6ea5e181b518"
     },
     {
       "repo": "burrow",
@@ -1389,7 +1389,7 @@
       "about": [
         "It reimplements that interface in a clean room, from documents, with no Linux kernel source inside it, whether translated or derived. Each claim in its README is a scripted test under QEMU, and where Linux defines the behaviour, the test compares PAX byte for byte with Linux itself, booted the same way.",
         "[The PAX page](/pax/) covers what it ships, how it boots and how its packages are signed. It is no security boundary: its permission checks assume honest programs, and no one has fuzzed or audited the kernel.",
-        "The guided installer still defaults to `ext3`; it can also format a journalled `ext4` preview with a limited set of supported features. `paxpart` reads and checks existing partition tables without changing them. Package recovery runs before login on a managed root, but the bundled client still refuses to write to the running root."
+        "The guided installer defaults to `ext3` and offers a limited journalled `ext4` preview. `paxpart` inspects existing tables and can preview the standard GPT installation layout without applying changes. Package recovery precedes login on a managed root, but the bundled client still refuses to write to the running root."
       ],
       "status": {
         "state": "Unreleased",
@@ -1454,8 +1454,8 @@
         "alpha",
         "denward"
       ],
-      "reread": "2026-12-20",
-      "readme": "54e11197092a2257a7fd657af3f08405a0c5a959"
+      "reread": "2026-12-21",
+      "readme": "8e6cbd6379d94d21b9df275a5807428b8093bf0b"
     },
     {
       "repo": "alpha",
@@ -1605,7 +1605,7 @@
       "about": [
         "yew is a modal editor for the terminal, with a scripting language of its own, Fletch. This is its port to wolf, so that PAX's console has an editor written in PAX's own language.",
         "The C editor, built from a pinned commit, is the oracle. The port runs that editor's tests unchanged, expected results and all: its recorded terminal sessions, and its tests of scripts, Fletch, syntax highlighting and stress cases. Where the port behaves differently on purpose, it says so.",
-        "The editor reloads a clean buffer when its file changes on disk. If there are unsaved edits, it warns and leaves the buffer alone."
+        "The editor reloads clean buffers when files change outside the editor and asks before discarding unsaved work. It journals edits for crash recovery and can jump to a definition when the language server resolves it."
       ],
       "status": {
         "state": "Unreleased",
@@ -1667,8 +1667,8 @@
         "pelt",
         "pax"
       ],
-      "reread": "2026-12-20",
-      "readme": "3afda02e09d35d3e810e4d14b6391831ebe89f95"
+      "reread": "2026-12-21",
+      "readme": "34117541aac264ebcfdb8082fd10ac299ece5263"
     },
     {
       "repo": "warren",
