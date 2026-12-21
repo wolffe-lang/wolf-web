@@ -198,16 +198,25 @@ The scheduled run (`ci.yml`, daily) builds and checks the site as a push
 does, without deploying, and reads the world the registry describes:
 `python3 scripts/check-registry.py --live` holds each entry against the
 published releases, the tap's formulae, the AUR, the package repository's
-signed targets list and the newest commit to touch its README. It exits 0
-green, 1 on drift (each named), and 3 when a read did not come back, which is
-never green. The site's own README is left out of the last check, because it
-changes in the same reviewed pull requests as its entry.
+signed targets list and the newest commit to touch its README. Fact drift,
+including a missing public entry or an entry that is not public, exits 1. An
+incomplete read exits 3 if there is no hard drift. A changed README, by
+itself, shows as `PENDING` with both commits and a comparison link and exits
+0. The site's own README is left out of this check, because it changes in the
+same reviewed pull requests as its entry.
 
-A red scheduled run opens one issue, "nightly red: CI on trunk", labelled
-`nightly-red`, or comments on the one already open (`ci/nightly-red.sh`,
-lobo's script; the organization's red nightlies carry that label). It is
-closed by hand once a nightly is green again. A README edited since its entry
-was re-read is fixed by re-reading the entry and moving its `readme` commit.
+On a schedule, a complete check opens or updates one `readme-review` issue,
+“Project README reviews pending”, with the current list of changes. A
+complete check with no pending rows closes it, and a later batch reopens the
+same issue. An incomplete check leaves the previous list alone, and manual
+runs never write the issue. A pending review
+clears when a reviewed registry change records the current README commit.
+Read the changes and revise any affected claims before advancing `readme`
+and `reread`; passing the independent-wording check does not review a claim.
+
+A failed scheduled check opens one separate issue, “nightly red: CI on
+trunk”, labelled `nightly-red`, or comments on the one already open
+(`ci/nightly-red.sh`). Close it by hand once a nightly is green again.
 
 ## First-time nginx setup
 
