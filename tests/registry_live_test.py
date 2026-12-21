@@ -1,9 +1,10 @@
 """The nightly registry check (check-registry.py --live), over recorded responses for the invented test registry:
-no network, every build. The recorded world agrees with the registry; each case changes one answer and reds by
-name, and a read that never came back is "not measured", never green."""
+no network, every build. Predict that README movement remains visible as pending without blocking the gate;
+real drift and unread evidence still block, even when a README is pending."""
 import copy
 import importlib.util
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -15,6 +16,18 @@ spec.loader.exec_module(registry)
 DATA = json.loads((ROOT / 'tests/fixtures/projects-sample.json').read_text())
 RECORDED = json.loads((ROOT / 'tests/fixtures/registry-live.json').read_text())
 G = 'https://api.github.com'
+ALPHA_README = G + '/repos/wolffe-lang/alpha-lang/commits?path=README.md&per_page=1'
+BETA_README = G + '/repos/wolffe-lang/beta/commits?path=README.md&per_page=1'
+ALPHA_RELEASE = G + '/repos/wolffe-lang/alpha-lang/releases?per_page=100'
+PUBLIC = G + '/orgs/wolffe-lang/repos?type=public&per_page=100&page=1'
+TARGETS = 'https://pkg.lupp.us/pax/metadata/5.targets.json'
+
+
+def moved_readmes():
+    answers = copy.deepcopy(RECORDED)
+    answers[ALPHA_README] = [{'sha': 'c' * 40}]
+    answers[BETA_README] = [{'sha': 'd' * 40}]
+    return answers
 
 
 def world():
@@ -30,7 +43,7 @@ def world():
     return data
 
 
-def run(data=None, answers=None, down=()):
+def run(data=None, answers=None, down=(), review=None):
     answers = copy.deepcopy(RECORDED) if answers is None else answers
 
     def fetch(url):
@@ -40,7 +53,8 @@ def run(data=None, answers=None, down=()):
             raise AssertionError('the check asked for a URL nothing recorded: %s' % url)
         return answers[url]
     lines = []
-    code = registry.live(world() if data is None else data, fetch, out=lines.append)
+    kwargs = {} if review is None else {'review': review}
+    code = registry.live(world() if data is None else data, fetch, out=lines.append, **kwargs)
     return code, lines
 
 
@@ -102,12 +116,89 @@ class Live(unittest.TestCase):
         code, lines = run(answers=answers)
         self.assertIn('FAIL registry-live alpha-lang AUR: no AUR package alpha-bin', lines)
 
-    def test_a_readme_edited_since_its_reread_reds(self):
-        answers = copy.deepcopy(RECORDED)
-        answers[G + '/repos/wolffe-lang/beta/commits?path=README.md&per_page=1'] = [{'sha': 'c' * 40}]
-        code, lines = run(answers=answers)
-        self.assertEqual(code, 1)
-        self.assertIn('FAIL registry-live beta readme: its README.md changed since the re-read (bbbbbbbbbbbb, now cccccccccccc); re-read it', lines)
+    def test_readme_only_move_is_pending_not_silently_green(self):
+        answers = moved_readmes()
+        data = world()
+        original = copy.deepcopy(data)
+        code, lines = run(data=data, answers=answers)
+        compare = 'https://github.com/wolffe-lang/beta/compare/%s...%s' % ('b' * 40, 'd' * 40)
+        self.assertEqual(code, 0, lines)
+        self.assertIn('PENDING registry-live beta readme: %s -> %s; %s' % ('b' * 40, 'd' * 40, compare), lines)
+        self.assertTrue(lines[-1].endswith('0 red, 0 not measured, 2 pending README reviews'), lines)
+        self.assertEqual(data, original, 'a pending review never marks itself reviewed')
+        self.assertEqual(run(data=data, answers=answers), (code, lines), 'a later check still reports both')
+
+    def test_advancing_reviewed_commit_clears_only_that_entry(self):
+        data = world()
+        data['entries'][1]['readme'] = 'd' * 40
+        code, lines = run(data=data, answers=moved_readmes())
+        self.assertEqual(code, 0, lines)
+        self.assertEqual([line.split()[2] for line in lines if line.startswith('PENDING ')], ['alpha-lang'])
+
+    def test_pending_does_not_mask_a_hard_drift_or_failed_read(self):
+        for kind, url, mutate, expected, witness in (
+            ('release', ALPHA_RELEASE, lambda rows: rows[0].update(tag_name='v9.9.9'), 1, 'FAIL registry-live alpha-lang status:'),
+            ('coverage', PUBLIC, lambda rows: rows.append({'name': 'delta', 'private': False}), 1, 'FAIL registry-live coverage:'),
+            ('visibility', PUBLIC, lambda rows: rows.pop(1), 1, 'in the registry is not public (not named)'),
+            ('package', TARGETS, lambda row: row['signed']['targets'].clear(), 1, 'FAIL registry-live alpha-lang PAX:'),
+            ('failed read', BETA_README, None, 3, 'NOT MEASURED registry-live'),
+        ):
+            with self.subTest(kind=kind):
+                data, answers = world(), moved_readmes()
+                data['entries'][0]['pax'] = {'state': 'Package', 'note': 'A package in the repository.'}
+                if mutate:
+                    mutate(answers[url])
+                code, lines = run(data=data, answers=answers, down=() if mutate else (url,))
+                self.assertEqual(code, expected, lines)
+                self.assertTrue(any(witness in line for line in lines), lines)
+                self.assertTrue(any(line.startswith('PENDING registry-live alpha-lang readme:') for line in lines), lines)
+                if kind == 'visibility':
+                    self.assertFalse(any('beta readme:' in line or '/beta/compare/' in line for line in lines), lines)
+
+    def test_digest_keeps_every_pending_row_and_an_incomplete_read_keeps_the_previous_digest(self):
+        reviews = []
+        code, lines = run(answers=moved_readmes(), review=reviews.append)
+        self.assertEqual(code, 0, lines)
+        self.assertEqual(reviews, [[('alpha-lang', 'a' * 40, 'c' * 40), ('beta', 'b' * 40, 'd' * 40)]])
+        code, lines = run(answers=moved_readmes(), down=(BETA_README,), review=reviews.append)
+        self.assertEqual(code, 3, lines)
+        self.assertIsNone(reviews[-1])
+        code, lines = run(answers=RECORDED, review=reviews.append)
+        self.assertEqual(code, 0, lines)
+        self.assertEqual(reviews[-1], [])
+
+    def test_a_missing_or_malformed_readme_commit_does_not_emit_a_broken_compare(self):
+        for value in (None, [], [{'sha': 'malformed'}]):
+            with self.subTest(value=value):
+                answers = moved_readmes()
+                answers[BETA_README] = value
+                reviews = []
+                code, lines = run(answers=answers, review=reviews.append)
+                self.assertEqual(code, 3, lines)
+                self.assertFalse(any('/beta/compare/' in line for line in lines), lines)
+                self.assertEqual(reviews, [None])
+
+    def test_github_output_carries_a_complete_batch_or_a_distinct_empty_batch(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / 'output'
+            save = lambda pending: registry.github_review_output(path, pending)
+            code, lines = run(answers=moved_readmes(), review=save)
+            self.assertEqual(code, 0, lines)
+            self.assertEqual(path.read_text().splitlines(), [
+                'review_body<<README_REVIEW',
+                '- `alpha-lang`: [review %s to %s](https://github.com/wolffe-lang/alpha-lang/compare/%s...%s)' %
+                    ('a' * 40, 'c' * 40, 'a' * 40, 'c' * 40),
+                '- `beta`: [review %s to %s](https://github.com/wolffe-lang/beta/compare/%s...%s)' %
+                    ('b' * 40, 'd' * 40, 'b' * 40, 'd' * 40),
+                'README_REVIEW', 'review_complete=true',
+            ])
+            path.unlink()
+            code, lines = run(answers=moved_readmes(), review=save, down=(BETA_README,))
+            self.assertEqual(code, 3, lines)
+            self.assertFalse(path.exists(), 'incomplete reads must not replace the public digest')
+            code, lines = run(answers=RECORDED, review=save)
+            self.assertEqual(code, 0, lines)
+            self.assertEqual(path.read_text().splitlines(), ['review_body<<README_REVIEW', 'README_REVIEW', 'review_complete=true'])
 
     def test_the_sites_own_readme_is_not_chased(self):
         data = world()
