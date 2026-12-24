@@ -1,5 +1,4 @@
-"""The registry's own rules (registry-schema), beyond what its schema says, over a small invented
-registry: the real one is the row's to hold, so a bad entry there reds the row, not these cases."""
+"""Registry rules over invented data, and the published directory's coverage."""
 import copy
 import importlib.util
 import json
@@ -25,6 +24,11 @@ def whys(entries):
 
 
 class Registry(unittest.TestCase):
+    def test_the_public_top_repository_is_in_the_project_directory(self):
+        data = json.loads((ROOT / 'data/projects.json').read_text())
+        repos = [row['repo'] for row in data['entries'] + data.get('listed', [])]
+        self.assertEqual(repos.count('top'), 1)
+
     def test_the_sample_holds_the_schema_and_the_rules(self):
         self.assertEqual(registry.validate(DATA, SCHEMA, 'registry'), [])
         self.assertEqual(whys(DATA['entries']), [])
