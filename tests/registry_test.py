@@ -29,6 +29,18 @@ class Registry(unittest.TestCase):
         repos = [row['repo'] for row in data['entries'] + data.get('listed', [])]
         self.assertEqual(repos.count('top'), 1)
 
+    def test_the_public_desktop_and_text_projects_are_in_the_directory(self):
+        data = json.loads((ROOT / 'data/projects.json').read_text())
+        repos = [row['repo'] for row in data['entries'] + data.get('listed', [])]
+        expected = {'canopy', 'filecore', 'glade', 'glyph', 'hollow', 'horizon',
+                    'pigment', 'rend', 'timber'}
+        self.assertEqual({repo for repo in expected if repos.count(repo) != 1}, set())
+
+    def test_howl_has_a_released_status(self):
+        data = json.loads((ROOT / 'data/projects.json').read_text())
+        howl = next(row for row in data['entries'] if row['repo'] == 'howl')
+        self.assertEqual(howl['status']['state'], 'Released')
+
     def test_the_sample_holds_the_schema_and_the_rules(self):
         self.assertEqual(registry.validate(DATA, SCHEMA, 'registry'), [])
         self.assertEqual(whys(DATA['entries']), [])
