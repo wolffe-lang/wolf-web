@@ -1597,6 +1597,433 @@
       "readme": "e330bd72146cca86b0b53199e5a1c4242213a069"
     },
     {
+      "repo": "filecore",
+      "name": "filecore",
+      "section": "3",
+      "group": "The operating system",
+      "lede": "A library with file support shared by glade and quarry.",
+      "about": [
+        "The repository documents the intended consumers, not a public installation or platform guarantee."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No archive is published."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not supplied by the PAX package repository."
+      },
+      "platforms": "Not stated",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/filecore/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "From the project’s README",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/filecore",
+          "cd filecore"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/filecore#readme",
+          "what": "Current status and how to work with the code."
+        }
+      ],
+      "see_also": [
+        "glade"
+      ],
+      "reread": "2026-12-28",
+      "readme": "6b7f500018455e1094444efa6fbde5e91dbb0206"
+    },
+    {
+      "repo": "glade",
+      "name": "glade",
+      "section": "1",
+      "group": "The operating system",
+      "lede": "The file manager being built for the Aurora desktop on PAX.",
+      "about": [
+        "The early code orders folder entries, tracks selection and reads folders in a separate process. It does not open a window yet."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No archive is published."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not supplied by the PAX package repository."
+      },
+      "platforms": "See the project README",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/glade/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "From the project’s README",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/glade",
+          "cd glade",
+          "python3 -I tools/fetch-toolchain",
+          "python3 -I tools/fetch-libraries",
+          "python3 -I tools/check-rows"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/glade#readme",
+          "what": "Current status and how to work with the code."
+        }
+      ],
+      "see_also": [
+        "filecore",
+        "pax",
+        "timber"
+      ],
+      "reread": "2026-12-28",
+      "readme": "7a5b4ec5a8b847d41fa3e9ba6b641564407aa6b0"
+    },
+    {
+      "repo": "glyph",
+      "name": "glyph",
+      "section": "3",
+      "group": "The operating system",
+      "lede": "Aurora’s font reader, text layout and rasterizer.",
+      "about": [
+        "It reads outlines and metrics from TrueType files, places text and draws it with pigment, without executing font instructions."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No archive is published."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not supplied by the PAX package repository."
+      },
+      "platforms": "See the project README",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/glyph/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "From the project’s README",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/glyph",
+          "cd glyph",
+          "python3 -I tools/fetch-toolchain",
+          "python3 -I tools/fetch-pigment",
+          "python3 -I tools/check-rows"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/glyph#readme",
+          "what": "Current status and how to work with the code."
+        }
+      ],
+      "see_also": [
+        "pigment",
+        "timber"
+      ],
+      "reread": "2026-12-28",
+      "readme": "9dcd02385575eb41720e1d53191aebfb45d1c097"
+    },
+    {
+      "repo": "hollow",
+      "name": "hollow",
+      "section": "1",
+      "group": "The operating system",
+      "lede": "The terminal being built for the Aurora desktop on PAX.",
+      "about": [
+        "The early window draws a shell’s cells, forwards keys and reports its size. A headless display server exercises the window; the project does not yet report a PAX run."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No archive is published."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not supplied by the PAX package repository."
+      },
+      "platforms": "Headless desktop development; PAX not yet tested",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/hollow/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "From the project’s README",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/hollow",
+          "cd hollow",
+          "python3 -I tools/fetch-toolchain",
+          "python3 -I tools/fetch-pigment",
+          "python3 -I tools/check-rows"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/hollow#readme",
+          "what": "Current status and how to work with the code."
+        }
+      ],
+      "see_also": [
+        "horizon",
+        "pax",
+        "yew"
+      ],
+      "reread": "2026-12-28",
+      "readme": "1a74413386300c14261c9fcb30b7dbee279f1c60"
+    },
+    {
+      "repo": "horizon",
+      "name": "horizon",
+      "section": "7",
+      "group": "The operating system",
+      "lede": "Aurora’s display protocol and the groundwork for its compositor.",
+      "about": [
+        "The generator writes the message codec and tests, and a client can use the codec over a socket. The compositor is not yet available, and the protocol is distinct from X11 and Wayland."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No archive is published."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not supplied by the PAX package repository."
+      },
+      "platforms": "Linux x86-64 and macOS arm64 for the current checks",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/horizon/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "From the project’s README",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/horizon",
+          "cd horizon",
+          "tools/fetch-toolchain",
+          "tools/build",
+          "tools/test"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/horizon#readme",
+          "what": "Current status and how to work with the code."
+        }
+      ],
+      "see_also": [
+        "hollow",
+        "pax",
+        "timber"
+      ],
+      "reread": "2026-12-28",
+      "readme": "d7574cb85ba0828067795f92586bdf9b1bf433f3"
+    },
+    {
+      "repo": "pigment",
+      "name": "pigment",
+      "section": "3",
+      "group": "The operating system",
+      "lede": "Aurora’s library for drawing pixels and compositing images.",
+      "about": [
+        "The early library provides clipped drawing, masks, fills and blends. Its drawing tests compare exact results across the wolf engines."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No archive is published."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not supplied by the PAX package repository."
+      },
+      "platforms": "See the project README",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/pigment/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "From the project’s README",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/pigment",
+          "cd pigment",
+          "python3 -I tools/fetch-toolchain",
+          "python3 -I tools/check-rows"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/pigment#readme",
+          "what": "Current status and how to work with the code."
+        }
+      ],
+      "see_also": [
+        "glyph",
+        "timber"
+      ],
+      "reread": "2026-12-28",
+      "readme": "a42612ebe2b09d2aab45396812b35aafa3d514f5"
+    },
+    {
+      "repo": "timber",
+      "name": "timber",
+      "section": "3",
+      "group": "The operating system",
+      "lede": "The toolkit being built for Aurora’s desktop programs.",
+      "about": [
+        "The early toolkit opens a window through horizon and draws controls from a description. Its interface is still changing and it has not run on PAX."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No archive is published."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not supplied by the PAX package repository."
+      },
+      "platforms": "Headless desktop development; PAX not yet tested",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/timber/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "From the project’s README",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/timber",
+          "cd timber",
+          "python3 -I tools/fetch-toolchain",
+          "python3 -I tools/fetch-pigment",
+          "python3 -I tools/check-rows"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/timber#readme",
+          "what": "Current status and how to work with the code."
+        }
+      ],
+      "see_also": [
+        "glyph",
+        "horizon",
+        "pax",
+        "pigment"
+      ],
+      "reread": "2026-12-28",
+      "readme": "2d852624fa24fe8688d0ed6938aa4f38c339095f"
+    },
+    {
       "repo": "yew",
       "name": "yew",
       "section": "1",
@@ -1824,12 +2251,14 @@
       "group": "Tools",
       "lede": "A clean-room HTTP client for the command line, written in wolf, after curl.",
       "about": [
-        "Current source handles HTTP and a limited HTTPS path, with certificate verification and redirects between both schemes. It keeps response bodies in bounded chunks. `HTTP/2`, cookies, authentication and proxy support are not implemented.",
+        "It streams bodies over HTTP and a limited verified HTTPS path. Redirects into HTTPS are supported; redirects back to HTTP are refused. HTTP/2, cookies, authentication and proxies are not implemented.",
         "Its behavioural reference is a signed curl build pinned by digest, never a system curl."
       ],
       "status": {
-        "state": "Unreleased",
-        "note": "No release is published yet."
+        "state": "Preview",
+        "version": "0.1.0",
+        "url": "https://github.com/wolffe-lang/howl/releases/tag/v0.1.0",
+        "note": "This prerelease has archives and checksum files for Linux and macOS."
       },
       "channels": [
         {
@@ -1844,8 +2273,9 @@
         },
         {
           "where": "Release archive",
-          "state": "None",
-          "how": "No release is published yet."
+          "state": "Available",
+          "how": "Choose the archive for your platform and check its accompanying checksum before unpacking.",
+          "url": "https://github.com/wolffe-lang/howl/releases/tag/v0.1.0"
         }
       ],
       "pax": {
@@ -1891,8 +2321,8 @@
         "lobo",
         "den"
       ],
-      "reread": "2026-12-20",
-      "readme": "23670bbb04aff14a7d52028cf2d14eeadbdb28e5"
+      "reread": "2026-12-28",
+      "readme": "23eb5c237ccacc43204ae9b32195c863ec654a48"
     },
     {
       "repo": "sniff",
@@ -2727,6 +3157,68 @@
       "readme": "d3e99f1906bcb5bd802ba1315565daf83212ae67"
     },
     {
+      "repo": "rend",
+      "name": "rend",
+      "section": "1",
+      "group": "Tools",
+      "lede": "An awk implementation in wolf, compared with GNU awk.",
+      "about": [
+        "It reads awk programs and runs many of the usual operations on records, fields and arrays. Its test suite records differences from the reference; this is not a complete replacement."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No archive is published."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not supplied by the PAX package repository."
+      },
+      "platforms": "Linux x86-64; build and unit checks on macOS arm64; replay on PAX",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/rend/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "From the project’s README",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/rend",
+          "cd rend",
+          "tools/fetch-toolchain",
+          "tools/build --all",
+          "tools/check-test"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/rend#readme",
+          "what": "Current status and how to work with the code."
+        }
+      ],
+      "see_also": [
+        "boreutils",
+        "pelt",
+        "scent"
+      ],
+      "reread": "2026-12-28",
+      "readme": "5b703376fab9e2e09a442aa17bb5f9a3093c6045"
+    },
+    {
       "repo": "lair",
       "name": "lair",
       "section": "6",
@@ -3216,6 +3708,12 @@
       "name": "cal",
       "group": "Tools",
       "note": "This repository has no README yet."
+    },
+    {
+      "repo": "canopy",
+      "name": "canopy",
+      "group": "The operating system",
+      "note": "The planned PAX desktop shell. This repository has no README yet."
     },
     {
       "repo": "pantry",
