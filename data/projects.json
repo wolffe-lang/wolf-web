@@ -2251,7 +2251,7 @@
       "group": "Tools",
       "lede": "A clean-room HTTP client for the command line, written in wolf, after curl.",
       "about": [
-        "It streams bodies over HTTP and a limited verified HTTPS path. Redirects into HTTPS are supported; redirects back to HTTP are refused. `HTTP/2`, cookies, authentication and proxies are not implemented.",
+        "It streams HTTP response bodies and offers verified HTTPS for a limited set of transfers. Redirects into HTTPS are supported; redirects back to HTTP are refused. `HTTP/2`, cookies, authentication and proxies are not implemented.",
         "Its behavioural reference is a signed curl build pinned by digest, never a system curl."
       ],
       "status": {
