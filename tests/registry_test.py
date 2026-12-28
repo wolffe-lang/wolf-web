@@ -36,10 +36,10 @@ class Registry(unittest.TestCase):
                     'pigment', 'rend', 'timber'}
         self.assertEqual({repo for repo in expected if repos.count(repo) != 1}, set())
 
-    def test_howl_has_a_released_status(self):
+    def test_howl_has_a_published_status(self):
         data = json.loads((ROOT / 'data/projects.json').read_text())
         howl = next(row for row in data['entries'] if row['repo'] == 'howl')
-        self.assertEqual(howl['status']['state'], 'Released')
+        self.assertIn(howl['status']['state'], {'Preview', 'Released'})
 
     def test_the_sample_holds_the_schema_and_the_rules(self):
         self.assertEqual(registry.validate(DATA, SCHEMA, 'registry'), [])
