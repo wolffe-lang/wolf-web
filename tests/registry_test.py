@@ -41,6 +41,11 @@ class Registry(unittest.TestCase):
         howl = next(row for row in data['entries'] if row['repo'] == 'howl')
         self.assertIn(howl['status']['state'], {'Preview', 'Released'})
 
+    def test_lope_has_a_published_status(self):
+        data = json.loads((ROOT / 'data/projects.json').read_text())
+        lope = next(row for row in data['entries'] if row['repo'] == 'lope')
+        self.assertIn(lope['status']['state'], {'Preview', 'Released'})
+
     def test_the_sample_holds_the_schema_and_the_rules(self):
         self.assertEqual(registry.validate(DATA, SCHEMA, 'registry'), [])
         self.assertEqual(whys(DATA['entries']), [])

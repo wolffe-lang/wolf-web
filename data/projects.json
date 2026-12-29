@@ -749,8 +749,10 @@
         "It is a port of gump, renamed, and held to gump's behaviour: every message and exit status matches a recording of gump."
       ],
       "status": {
-        "state": "Unreleased",
-        "note": "No release is published yet."
+        "state": "Preview",
+        "version": "0.1.0",
+        "url": "https://github.com/wolffe-lang/lope/releases/tag/v0.1.0",
+        "note": "A first, experimental prerelease, with archives and checksum files for Linux and macOS."
       },
       "channels": [
         {
@@ -765,15 +767,16 @@
         },
         {
           "where": "Release archive",
-          "state": "None",
-          "how": "No release is published yet."
+          "state": "Available",
+          "how": "Choose the archive for your platform and check its accompanying checksum before unpacking. Then add the line for your shell to its startup file.",
+          "url": "https://github.com/wolffe-lang/lope/releases/tag/v0.1.0"
         }
       ],
       "pax": {
         "state": "In the image",
         "note": "The directory jumper."
       },
-      "platforms": "Linux x86-64; PAX",
+      "platforms": "Linux x86-64, macOS arm64; PAX",
       "licence": "GPL-3.0-or-later",
       "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/lope/blob/trunk/LICENSE-TRAINING-DATA)",
       "held_to": "gump, the program it ports",
@@ -802,7 +805,7 @@
       "see_also": [
         "pelt"
       ],
-      "reread": "2026-12-13",
+      "reread": "2026-12-29",
       "readme": "4310e4bbb3d9f6b90ac5beeb6e6414e741f06db1"
     },
     {
