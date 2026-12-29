@@ -1534,6 +1534,70 @@
       "readme": "920892592aa8ead6357ffa4d45ecde0e6a4114b4"
     },
     {
+      "repo": "bough",
+      "name": "bough",
+      "section": "1",
+      "group": "The operating system",
+      "lede": "The bar along the top of the screen in Aurora, the desktop being built for PAX. It shows the time.",
+      "about": [
+        "This is an early version. The bar keeps its strip of the screen free of other windows and leaves the keyboard and the mouse to them. The clock is drawn again only when the minute changes.",
+        "It has no launcher, no controls and no list of programs yet. Its tests use a session without a screen, on Linux and macOS."
+      ],
+      "status": {
+        "state": "Unreleased",
+        "note": "No release is published."
+      },
+      "channels": [
+        {
+          "where": "Homebrew",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "AUR",
+          "state": "None",
+          "how": "Not packaged."
+        },
+        {
+          "where": "Release archive",
+          "state": "None",
+          "how": "No archive is published."
+        }
+      ],
+      "pax": {
+        "state": "None",
+        "note": "Not in the images. A static build for PAX links, but has not been shown to run there."
+      },
+      "platforms": "Linux x86-64 and macOS arm64 for the current checks",
+      "licence": "GPL-3.0-or-later",
+      "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/bough/blob/trunk/LICENSE-TRAINING-DATA)",
+      "source": {
+        "caption": "From the project’s README",
+        "lines": [
+          "git clone https://github.com/wolffe-lang/bough",
+          "cd bough",
+          "tools/fetch-deps",
+          "tools/build",
+          "tools/test"
+        ]
+      },
+      "docs": [
+        {
+          "title": "README",
+          "url": "https://github.com/wolffe-lang/bough#readme",
+          "what": "Current status and how to work with the code."
+        }
+      ],
+      "see_also": [
+        "horizon",
+        "pax",
+        "pigment",
+        "timber"
+      ],
+      "reread": "2026-12-29",
+      "readme": "2566bcb93504c5bf3d27256df94447fa82af0a4d"
+    },
+    {
       "repo": "denward",
       "name": "denward",
       "section": "8",

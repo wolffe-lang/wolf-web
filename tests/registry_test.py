@@ -32,7 +32,7 @@ class Registry(unittest.TestCase):
     def test_the_public_desktop_and_text_projects_are_in_the_directory(self):
         data = json.loads((ROOT / 'data/projects.json').read_text())
         repos = [row['repo'] for row in data['entries'] + data.get('listed', [])]
-        expected = {'canopy', 'filecore', 'glade', 'glyph', 'hollow', 'horizon',
+        expected = {'bough', 'canopy', 'filecore', 'glade', 'glyph', 'hollow', 'horizon',
                     'pigment', 'rend', 'timber'}
         self.assertEqual({repo for repo in expected if repos.count(repo) != 1}, set())
 
