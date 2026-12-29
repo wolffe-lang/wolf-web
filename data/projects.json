@@ -265,14 +265,14 @@
       "group": "The operating system",
       "lede": "The package manager for PAX, and experimental by its own word: it checks, plans and installs signed packages, and publishes the repositories they come from.",
       "about": [
-        "It never holds a production signing key. Its commands write the bytes to be signed, a separate signer signs them, and it checks the signature before attaching it.",
-        "On its tested journalled Linux filesystems, package transactions are recoverable after a crash. The HTTPS client has installed into a disposable Linux root. The published preview writes to a running PAX root from a local repository, and only after logging into maintenance mode. Unreleased source adds enrollment and installs from the official HTTPS origin when the boot and recovery support is present. In that source, install changes only the packages requested. Upgrading the client without the necessary image support is not enough.",
+        "It never holds a production signing key. Its commands write the bytes to be signed, a separate signer signs them, and it checks the signature before attaching it. On its tested journalled Linux filesystems, package transactions are recoverable after a crash.",
+        "On PAX, the running system changes its packages only in maintenance mode, after root's password, and only when its image was made for that. There the client can replace itself as well: the next start tries the new one, and the old one comes back when it fails. This works in PAX guests, against a repository made for the test. It has not yet been done from the public repository.",
         "A daily check installs and removes a package in a throwaway root on Ubuntu and macOS. Ubuntu also runs the installed program; on macOS the check compares the Linux package files without trying to run them."
       ],
       "status": {
         "state": "Preview",
-        "version": "0.4.0",
-        "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.4.0",
+        "version": "0.6.1",
+        "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.6.1",
         "note": "A prerelease; the project calls itself experimental."
       },
       "channels": [
@@ -292,12 +292,12 @@
           "where": "Release archive",
           "state": "Available",
           "how": "The prerelease's archives, each with its checksum.",
-          "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.4.0"
+          "url": "https://github.com/wolffe-lang/paxage/releases/tag/v0.6.1"
         }
       ],
       "pax": {
         "state": "In the image",
-        "note": "PAX images bundle `/bin/pxg` at an older pin that refuses the live root."
+        "note": "PAX images bundle `/bin/pxg` at an older pin, which cannot replace itself. The package repository also lists it."
       },
       "platforms": "Linux x86-64, macOS arm64; PAX",
       "licence": "GPL-3.0-or-later",
@@ -338,8 +338,8 @@
         "pelt",
         "boreutils"
       ],
-      "reread": "2026-12-21",
-      "readme": "dfcdc8a57fd432e9d589f9b615dc6ea5e181b518"
+      "reread": "2026-12-29",
+      "readme": "d3cb57ead81ff25c6aa514f4dbe95dcb6bf9717f"
     },
     {
       "repo": "burrow",
