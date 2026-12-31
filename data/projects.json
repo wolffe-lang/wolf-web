@@ -2467,8 +2467,10 @@
         "It ports an earlier C implementation of tree, and is held to that program's golden suite and to tree itself, run as a black box, on output, errors and exit status. PAX carries it as the system's `tree`."
       ],
       "status": {
-        "state": "Unreleased",
-        "note": "No release is published yet."
+        "state": "Preview",
+        "version": "0.1.0",
+        "url": "https://github.com/wolffe-lang/aspen/releases/tag/v0.1.0",
+        "note": "A first, experimental prerelease, with archives and checksum files for Linux and macOS."
       },
       "channels": [
         {
@@ -2483,8 +2485,9 @@
         },
         {
           "where": "Release archive",
-          "state": "None",
-          "how": "No release is published yet."
+          "state": "Available",
+          "how": "Choose the archive for your platform and check its accompanying checksum before unpacking. The archives install `aspen`, not a replacement for `tree`.",
+          "url": "https://github.com/wolffe-lang/aspen/releases/tag/v0.1.0"
         }
       ],
       "pax": {
@@ -2676,8 +2679,10 @@
         "The tests compare output, exit status and resulting files against the corresponding GNU or util-linux programs. Open-file-description locking is not implemented, and the utilities have their own help and version text."
       ],
       "status": {
-        "state": "Unreleased",
-        "note": "No release is published yet."
+        "state": "Preview",
+        "version": "0.1.0",
+        "url": "https://github.com/wolffe-lang/litter/releases/tag/v0.1.0",
+        "note": "A first, experimental prerelease, with archives and checksum files for Linux and macOS."
       },
       "channels": [
         {
@@ -2692,15 +2697,16 @@
         },
         {
           "where": "Release archive",
-          "state": "None",
-          "how": "Build from source."
+          "state": "Available",
+          "how": "Choose the archive for your platform and check its accompanying checksum before unpacking.",
+          "url": "https://github.com/wolffe-lang/litter/releases/tag/v0.1.0"
         }
       ],
       "pax": {
         "state": "None",
         "note": "Intended for PAX, but not in the images."
       },
-      "platforms": "Linux x86-64; intended for PAX",
+      "platforms": "Linux x86-64, macOS arm64; intended for PAX",
       "licence": "GPL-3.0-or-later",
       "licence_also": "with [the wolf Training Data Permission](https://github.com/wolffe-lang/litter/blob/trunk/LICENSE-TRAINING-DATA)",
       "held_to": "GNU which and util-linux getopt and flock",
