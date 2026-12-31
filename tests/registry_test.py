@@ -46,6 +46,16 @@ class Registry(unittest.TestCase):
         lope = next(row for row in data['entries'] if row['repo'] == 'lope')
         self.assertIn(lope['status']['state'], {'Preview', 'Released'})
 
+    def test_aspen_has_a_published_status(self):
+        data = json.loads((ROOT / 'data/projects.json').read_text())
+        aspen = next(row for row in data['entries'] if row['repo'] == 'aspen')
+        self.assertIn(aspen['status']['state'], {'Preview', 'Released'})
+
+    def test_litter_has_a_published_status(self):
+        data = json.loads((ROOT / 'data/projects.json').read_text())
+        litter = next(row for row in data['entries'] if row['repo'] == 'litter')
+        self.assertIn(litter['status']['state'], {'Preview', 'Released'})
+
     def test_the_sample_holds_the_schema_and_the_rules(self):
         self.assertEqual(registry.validate(DATA, SCHEMA, 'registry'), [])
         self.assertEqual(whys(DATA['entries']), [])
