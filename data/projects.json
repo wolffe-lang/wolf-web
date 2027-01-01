@@ -3777,6 +3777,12 @@
   ],
   "listed": [
     {
+      "repo": "birch",
+      "name": "birch",
+      "group": "The operating system",
+      "note": "This repository is empty, so it has no page here. A reader for the PAX desktop is planned."
+    },
+    {
       "repo": "cal",
       "name": "cal",
       "group": "Tools",
@@ -3789,6 +3795,12 @@
       "note": "The planned PAX desktop shell. This repository has no README yet."
     },
     {
+      "repo": "dapple",
+      "name": "dapple",
+      "group": "The operating system",
+      "note": "This repository is empty, so it has no page here. Picture decoders in wolf are planned."
+    },
+    {
       "repo": "pantry",
       "name": "pantry",
       "group": "The operating system",
@@ -3799,6 +3811,18 @@
       "name": "quarry",
       "group": "This project",
       "note": "It has no README yet, so it has no page here."
+    },
+    {
+      "repo": "settle",
+      "name": "settle",
+      "group": "The operating system",
+      "note": "The graphical installer for PAX. It installs nothing yet, and has no page here."
+    },
+    {
+      "repo": "thicket",
+      "name": "thicket",
+      "group": "The operating system",
+      "note": "This repository is empty, so it has no page here. A document engine in wolf is planned."
     },
     {
       "repo": "top",
