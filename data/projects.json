@@ -3822,7 +3822,13 @@
       "repo": "thicket",
       "name": "thicket",
       "group": "The operating system",
-      "note": "This repository is empty, so it has no page here. A document engine in wolf is planned."
+      "note": "A document engine in wolf. It has no page here yet."
+    },
+    {
+      "repo": "settings",
+      "name": "settings",
+      "group": "The operating system",
+      "note": "The settings program for the PAX desktop. It has no page here yet."
     },
     {
       "repo": "top",
